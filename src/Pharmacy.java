@@ -9,7 +9,6 @@ public class Pharmacy {
     private double latitude;
     private double longitude;
 
-    // Empty constructor
     public Pharmacy() {
     }
 
@@ -27,7 +26,6 @@ public class Pharmacy {
         this.longitude = longitude;
     }
 
-    // Getters and setters
     public int getPharmacyId() { return pharmacyId; }
     public void setPharmacyId(int pharmacyId) {
         this.pharmacyId = pharmacyId;
