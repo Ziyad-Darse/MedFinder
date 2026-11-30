@@ -7,7 +7,7 @@ public Customer(int customerId, int userId, String address){
   this.userId = userId;
   this.address = address;
 }
-        //getter 
+      
 public int getCustomerId(){
   return customerId;
 }
@@ -17,7 +17,7 @@ public int getUserId(){
 public String getAddress(){
   return address;
 }
-        // setter
+    
 public void setCustomerId(int customerId){
   this.customerId = customerId;
 }
