@@ -11,13 +11,14 @@ public class User {
     public User(int userId, String username, String email,
                 String password, String role) {
         this.userId = userId;
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.role = role;
+        // Use setters so validation rules are applied on creation
+        setUsername(username);
+        setEmail(email);
+        setPassword(password);
+        setRole(role);
     }
 
-    // Getters
+    // Getters (userId is read-only)
     public int getUserId() {
         return userId;
     }
@@ -38,26 +39,40 @@ public class User {
         return role;
     }
 
-    // Setters
+    // Setters with input validation
     public void setUsername(String username) {
-        this.username = username;
+        if (username == null || username.trim().isEmpty()) {
+            throw new IllegalArgumentException("Username cannot be null or blank.");
+        }
+        this.username = username.trim();
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        if (email == null || email.trim().isEmpty() || !email.contains("@")) {
+            throw new IllegalArgumentException("Email must be a valid non-empty address containing '@'.");
+        }
+        this.email = email.trim();
     }
 
     public void setPassword(String password) {
+        if (password == null || password.trim().isEmpty()) {
+            throw new IllegalArgumentException("Password cannot be null or blank.");
+        }
         this.password = password;
     }
 
     public void setRole(String role) {
-        this.role = role;
+        if (role == null || role.trim().isEmpty()) {
+            throw new IllegalArgumentException("Role cannot be null or blank.");
+        }
+        this.role = role.trim();
     }
 
-    // Login method
+    // Null-safe login method
     public boolean login(String username, String password) {
-        if (this.username.equals(username)
+        if (username != null && password != null
+                && this.username != null && this.password != null
+                && this.username.equals(username)
                 && this.password.equals(password)) {
             System.out.println("Login successful!");
             return true;
@@ -72,14 +87,14 @@ public class User {
         System.out.println("User logged out successfully.");
     }
 
-    // Update profile method
+    // Update profile using validated setters
     public void updateProfile(String username, String email) {
-        this.username = username;
-        this.email = email;
+        setUsername(username);
+        setEmail(email);
         System.out.println("Profile updated successfully.");
     }
 
-    // Display user information
+    // Display user information (never displays password)
     public void displayUserInfo() {
         System.out.println("User ID: " + userId);
         System.out.println("Username: " + username);
