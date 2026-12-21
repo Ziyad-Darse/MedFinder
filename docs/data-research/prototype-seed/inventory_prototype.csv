@@ -1,0 +1,1701 @@
+pharmacy_id,pharmacy_name,medicine_code,medicine_name,price_etb,currency,quantity_available,data_origin
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,39,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-04-001,Omeprazole 20 mg,250.00,ETB,24,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-07-002,Miconazole Nitrate 2% cream,220.00,ETB,57,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-07-001,Clotrimazole 1% cream,170.00,ETB,56,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,27,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,18,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-01-016,Clarithromycin 250 mg,585.00,ETB,34,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,245.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-01-025,Albendazole 400 mg,105.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1028787,Abadir Pharmacy Number_1,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,10,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-01-024,Fluconazole 50 mg,260.00,ETB,45,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,27,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,445.00,ETB,14,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),230.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-08-002,Loratadine 10 mg,170.00,ETB,44,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-01-008,Metronidazole 250 mg,155.00,ETB,49,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,105.00,ETB,34,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-02-006,Atorvastatin 10 mg,420.00,ETB,21,PROTOTYPE_ESTIMATE
+mfr:1057828,Abadir Pharmacy Number_4,EFDA-03-001,Metformin 500 mg,240.00,ETB,19,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-04-005,Ondansetron 4 mg,305.00,ETB,45,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-01-012,Azithromycin 250 mg,445.00,ETB,25,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-01-008,Metronidazole 250 mg,185.00,ETB,5,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-01-005,Cefalexin 250 mg,315.00,ETB,52,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-01-016,Clarithromycin 250 mg,560.00,ETB,42,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,200.00,ETB,44,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-03-001,Metformin 500 mg,305.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,38,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,46,PROTOTYPE_ESTIMATE
+mfr:1029824,41 Eyesus Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,25,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-02-002,Enalapril 2.5 mg,205.00,ETB,21,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,16,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-03-007,Prednisolone 5 mg,115.00,ETB,43,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,255.00,ETB,40,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-01-005,Cefalexin 250 mg,255.00,ETB,37,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,140.00,ETB,23,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-01-024,Fluconazole 50 mg,290.00,ETB,55,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,470.00,ETB,5,PROTOTYPE_ESTIMATE
+mfr:1089649,3C Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,57,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,56,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-01-025,Albendazole 400 mg,100.00,ETB,31,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,54,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-07-001,Clotrimazole 1% cream,170.00,ETB,22,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,585.00,ETB,21,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,105.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-03-001,Metformin 500 mg,260.00,ETB,47,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-01-015,Cefixime 200 mg,585.00,ETB,0,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,30,PROTOTYPE_ESTIMATE
+mfr:1089740,AaBET Hospital Community Pharmacy,EFDA-01-006,Cloxacillin 250 mg,250.00,ETB,0,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-01-005,Cefalexin 250 mg,260.00,ETB,50,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-01-024,Fluconazole 50 mg,245.00,ETB,30,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-01-015,Cefixime 200 mg,525.00,ETB,6,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-02-003,Losartan 25 mg,390.00,ETB,21,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,135.00,ETB,5,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,21,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),205.00,ETB,47,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,430.00,ETB,6,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-03-001,Metformin 500 mg,260.00,ETB,8,PROTOTYPE_ESTIMATE
+official:lima-pharmacy,Lima Pharmacy,EFDA-06-002,Ibuprofen 200 mg,185.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,395.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,220.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,585.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,265.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-04-001,Omeprazole 20 mg,235.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,130.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/849597017,Kenema Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,495.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-02-003,Losartan 25 mg,335.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-02-002,Enalapril 2.5 mg,205.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-01-025,Albendazole 400 mg,100.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,490.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-01-015,Cefixime 200 mg,510.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-01-014,Ceftriaxone 250 mg,375.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-01-005,Cefalexin 250 mg,280.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-03-001,Metformin 500 mg,255.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/11011157206,kenema pharmacy (ከነማ መድሃኒት ቤት),EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),135.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-02-003,Losartan 25 mg,350.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-01-012,Azithromycin 250 mg,370.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-01-008,Metronidazole 250 mg,155.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,160.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-04-005,Ondansetron 4 mg,305.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-01-013,Ciprofloxacin 250 mg,325.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-01-016,Clarithromycin 250 mg,585.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-01-005,Cefalexin 250 mg,305.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6738259915,Kenema Pharmacy No 1,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-08-001,Cetirizine 10 mg,150.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-01-001,Amoxicillin 250 mg,280.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-01-012,Azithromycin 250 mg,355.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-01-024,Fluconazole 50 mg,265.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,270.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),140.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-01-008,Metronidazole 250 mg,160.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6715396766,Gishen Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,170.00,ETB,31,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,490.00,ETB,4,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,26,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-06-002,Ibuprofen 200 mg,145.00,ETB,46,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-01-005,Cefalexin 250 mg,300.00,ETB,32,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),260.00,ETB,29,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,160.00,ETB,0,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-01-006,Cloxacillin 250 mg,210.00,ETB,43,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,540.00,ETB,29,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-02-006,Atorvastatin 10 mg,440.00,ETB,42,PROTOTYPE_ESTIMATE
+addismap:p-240166,Gishen Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,205.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-01-015,Cefixime 200 mg,485.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-04-001,Omeprazole 20 mg,235.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-02-003,Losartan 25 mg,380.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6814283324,Makda Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,355.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-01-016,Clarithromycin 250 mg,555.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,160.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,115.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-03-007,Prednisolone 5 mg,145.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),260.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-01-024,Fluconazole 50 mg,290.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283323,Solo Da Pharmacy,EFDA-01-001,Amoxicillin 250 mg,285.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),120.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-01-001,Amoxicillin 250 mg,260.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,185.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-02-006,Atorvastatin 10 mg,380.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-01-008,Metronidazole 250 mg,195.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,205.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6736192712,Solo Da Pharmacy,EFDA-01-016,Clarithromycin 250 mg,545.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-02-003,Losartan 25 mg,380.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-01-016,Clarithromycin 250 mg,570.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-08-002,Loratadine 10 mg,170.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,380.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-01-015,Cefixime 200 mg,450.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-01-006,Cloxacillin 250 mg,275.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6782297663,Anannia Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,425.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-04-005,Ondansetron 4 mg,320.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,115.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-01-001,Amoxicillin 250 mg,260.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-02-006,Atorvastatin 10 mg,460.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-08-001,Cetirizine 10 mg,145.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,160.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-01-006,Cloxacillin 250 mg,205.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/13283586501,Droga Pharmacy (ድሮጋ መድኃኒት ቤት),EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,410.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-02-003,Losartan 25 mg,320.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,470.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-03-001,Metformin 500 mg,265.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,515.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-01-008,Metronidazole 250 mg,185.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),255.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/4954557943,Napoli Pharmacy,EFDA-01-007,Doxycycline 100 mg,215.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-007,Doxycycline 100 mg,210.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-012,Azithromycin 250 mg,460.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-001,Amoxicillin 250 mg,225.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,195.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/774899819,Kazanchis Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,530.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-07-001,Clotrimazole 1% cream,175.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-01-007,Doxycycline 100 mg,215.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-01-012,Azithromycin 250 mg,415.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-01-015,Cefixime 200 mg,565.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-04-001,Omeprazole 20 mg,195.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-03-001,Metformin 500 mg,265.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-01-024,Fluconazole 50 mg,290.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-04-006,Hyoscine Butylbromide 10 mg,160.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/7083540712,Kelela Pharmasy,EFDA-02-003,Losartan 25 mg,370.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-04-006,Hyoscine Butylbromide 10 mg,160.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-01-008,Metronidazole 250 mg,205.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-01-014,Ceftriaxone 250 mg,435.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-02-006,Atorvastatin 10 mg,365.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-02-003,Losartan 25 mg,375.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-01-007,Doxycycline 100 mg,185.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/9773295820,KENEMA PUBLIC PHARMACY (ከነማ መድሃኒት ዋና መ/ቤት),EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-01-008,Metronidazole 250 mg,195.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-01-006,Cloxacillin 250 mg,235.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,165.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-02-003,Losartan 25 mg,315.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,185.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-08-001,Cetirizine 10 mg,145.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/4316826091,Kenema Public Pharmacy (Oilibiya H. office),EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,450.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,200.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-01-006,Cloxacillin 250 mg,265.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,315.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-02-001,Amlodipine 5 mg,290.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-07-001,Clotrimazole 1% cream,190.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/13885698998,Kenema Public Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,330.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-01-025,Albendazole 400 mg,80.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,165.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),95.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-07-002,Miconazole Nitrate 2% cream,225.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-04-006,Hyoscine Butylbromide 10 mg,150.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-03-001,Metformin 500 mg,280.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,260.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),200.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6742567723,Kenema Pharmacy No. 11 አዲሱ ገበያ ቅርንጫፍ,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-01-024,Fluconazole 50 mg,245.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-02-001,Amlodipine 5 mg,220.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-04-004,Zinc Sulfate 20 mg,110.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-01-006,Cloxacillin 250 mg,240.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-02-006,Atorvastatin 10 mg,415.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),250.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),135.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-01-007,Doxycycline 100 mg,215.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/923943172,Kenema No 2 ከነማ መድሃኒት ቤት ቁ. 2,EFDA-01-013,Ciprofloxacin 250 mg,350.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-03-007,Prednisolone 5 mg,115.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,500.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-04-005,Ondansetron 4 mg,295.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-01-012,Azithromycin 250 mg,370.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-04-001,Omeprazole 20 mg,240.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-01-024,Fluconazole 50 mg,300.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-06-002,Ibuprofen 200 mg,155.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/7148653598,Kenema Public Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-06-002,Ibuprofen 200 mg,180.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-02-006,Atorvastatin 10 mg,390.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-02-002,Enalapril 2.5 mg,265.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-02-003,Losartan 25 mg,375.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,350.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,175.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-01-012,Azithromycin 250 mg,410.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6814283336,Gishen Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,265.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-02-002,Enalapril 2.5 mg,240.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-01-025,Albendazole 400 mg,100.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-01-005,Cefalexin 250 mg,270.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-02-003,Losartan 25 mg,335.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,495.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-03-001,Metformin 500 mg,290.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/838787509,Arseima Drug Store,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-01-007,Doxycycline 100 mg,220.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-01-025,Albendazole 400 mg,95.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,310.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-04-005,Ondansetron 4 mg,275.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-06-002,Ibuprofen 200 mg,160.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-08-001,Cetirizine 10 mg,140.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6814283314,Abyssinia Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-01-001,Amoxicillin 250 mg,245.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-06-002,Ibuprofen 200 mg,180.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),215.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-04-005,Ondansetron 4 mg,295.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,470.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6738259938,Abyssinia Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),135.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,195.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-01-012,Azithromycin 250 mg,455.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-01-005,Cefalexin 250 mg,330.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-02-002,Enalapril 2.5 mg,240.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-01-006,Cloxacillin 250 mg,265.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,480.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-02-006,Atorvastatin 10 mg,445.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283290,Abyssinia Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),230.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-01-007,Doxycycline 100 mg,210.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,265.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-04-005,Ondansetron 4 mg,300.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,130.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-02-003,Losartan 25 mg,320.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-01-015,Cefixime 200 mg,505.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-01-005,Cefalexin 250 mg,265.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),235.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/8656431817,ውዳሴ ፋርማሲ (Wudase Pharmacy),EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),100.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-01-001,Amoxicillin 250 mg,240.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-01-016,Clarithromycin 250 mg,545.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-01-008,Metronidazole 250 mg,165.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,465.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/4966377121,GOH pharmacy,EFDA-02-006,Atorvastatin 10 mg,455.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,105.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-02-001,Amlodipine 5 mg,225.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,170.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-02-003,Losartan 25 mg,290.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,425.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-04-001,Omeprazole 20 mg,205.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/1175729108,Local Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,170.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,490.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,195.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-02-003,Losartan 25 mg,310.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-06-002,Ibuprofen 200 mg,165.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-01-001,Amoxicillin 250 mg,235.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-08-001,Cetirizine 10 mg,160.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-01-015,Cefixime 200 mg,485.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-07-001,Clotrimazole 1% cream,175.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/912018511,Kaleab Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-02-003,Losartan 25 mg,315.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-01-012,Azithromycin 250 mg,430.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,265.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-01-001,Amoxicillin 250 mg,275.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-01-006,Cloxacillin 250 mg,245.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,175.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),260.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-01-008,Metronidazole 250 mg,165.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/8711696363,Alem pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,570.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,535.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-08-002,Loratadine 10 mg,155.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,170.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,165.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,155.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-04-005,Ondansetron 4 mg,365.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-01-016,Clarithromycin 250 mg,470.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-01-007,Doxycycline 100 mg,185.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6745669995,Robika Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,285.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,345.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,165.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,320.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,450.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6718704344,Woyn Pharmacy,EFDA-04-001,Omeprazole 20 mg,235.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,170.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-04-005,Ondansetron 4 mg,360.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,190.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-01-008,Metronidazole 250 mg,190.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-03-001,Metformin 500 mg,290.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-01-007,Doxycycline 100 mg,235.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-04-001,Omeprazole 20 mg,225.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,355.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6718704355,Yome Pharmacy,EFDA-01-005,Cefalexin 250 mg,330.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,345.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-01-005,Cefalexin 250 mg,315.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-03-001,Metformin 500 mg,270.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,430.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,565.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-02-001,Amlodipine 5 mg,300.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-01-024,Fluconazole 50 mg,240.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6718704357,Redeat Pharmacy,EFDA-01-007,Doxycycline 100 mg,210.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,375.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,165.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-04-001,Omeprazole 20 mg,225.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,535.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-01-005,Cefalexin 250 mg,315.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-06-002,Ibuprofen 200 mg,155.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6814283320,Gelead Pharmacy,EFDA-02-006,Atorvastatin 10 mg,415.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,395.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-02-003,Losartan 25 mg,290.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-01-008,Metronidazole 250 mg,205.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-04-001,Omeprazole 20 mg,190.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),260.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-01-007,Doxycycline 100 mg,205.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/13312919768,Yelkra Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-01-007,Doxycycline 100 mg,185.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,460.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,325.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-02-002,Enalapril 2.5 mg,275.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-01-008,Metronidazole 250 mg,190.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6745503608,Jemo 2 Pharmacy,EFDA-04-001,Omeprazole 20 mg,250.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-02-002,Enalapril 2.5 mg,270.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,440.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-02-003,Losartan 25 mg,365.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-03-001,Metformin 500 mg,240.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,320.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-01-008,Metronidazole 250 mg,155.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-01-001,Amoxicillin 250 mg,280.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,475.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6715407967,Zee Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,315.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,470.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-01-013,Ciprofloxacin 250 mg,280.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-03-007,Prednisolone 5 mg,110.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-01-016,Clarithromycin 250 mg,590.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,275.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-01-012,Azithromycin 250 mg,360.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-02-006,Atorvastatin 10 mg,350.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/13997966204,Abel,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,480.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,280.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,130.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-02-002,Enalapril 2.5 mg,275.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,305.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-02-003,Losartan 25 mg,315.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,475.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-01-005,Cefalexin 250 mg,290.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6745676519,Z Arsema Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,415.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-01-016,Clarithromycin 250 mg,540.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,380.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-07-001,Clotrimazole 1% cream,200.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-01-005,Cefalexin 250 mg,260.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-01-015,Cefixime 200 mg,510.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-08-002,Loratadine 10 mg,165.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6738259956,Netsanet Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,590.00,ETB,0,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,15,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,41,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,415.00,ETB,14,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-01-025,Albendazole 400 mg,85.00,ETB,40,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-01-007,Doxycycline 100 mg,190.00,ETB,42,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,0,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-02-006,Atorvastatin 10 mg,450.00,ETB,50,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-02-002,Enalapril 2.5 mg,210.00,ETB,59,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-04-005,Ondansetron 4 mg,295.00,ETB,42,PROTOTYPE_ESTIMATE
+addismap:p-268908,Abiy Drug Store,EFDA-01-015,Cefixime 200 mg,580.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-04-001,Omeprazole 20 mg,185.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-01-016,Clarithromycin 250 mg,465.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-01-006,Cloxacillin 250 mg,240.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-04-005,Ondansetron 4 mg,335.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6700600971,Abe Pharmacy,EFDA-02-003,Losartan 25 mg,330.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),265.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-08-002,Loratadine 10 mg,130.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-02-001,Amlodipine 5 mg,290.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,360.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-06-002,Ibuprofen 200 mg,175.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),135.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-07-001,Clotrimazole 1% cream,155.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-01-025,Albendazole 400 mg,100.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/4303802496,Weramo Pharmacy,EFDA-01-005,Cefalexin 250 mg,275.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-02-003,Losartan 25 mg,375.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,350.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-01-012,Azithromycin 250 mg,445.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),145.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-04-001,Omeprazole 20 mg,230.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,175.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-02-002,Enalapril 2.5 mg,230.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814279378,Yasi Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-06-003,Diclofenac Sodium 50 mg,175.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-01-008,Metronidazole 250 mg,170.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-01-012,Azithromycin 250 mg,475.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),215.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-01-024,Fluconazole 50 mg,255.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-01-001,Amoxicillin 250 mg,295.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-03-007,Prednisolone 5 mg,120.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/10064187217,ብሊስ,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,310.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-02-001,Amlodipine 5 mg,275.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-02-002,Enalapril 2.5 mg,220.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,470.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-04-001,Omeprazole 20 mg,200.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-08-001,Cetirizine 10 mg,140.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-06-002,Ibuprofen 200 mg,140.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,130.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-01-012,Azithromycin 250 mg,440.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/1152530564,Life drug store,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,275.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-06-002,Ibuprofen 200 mg,135.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,340.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-01-006,Cloxacillin 250 mg,230.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,410.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,165.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-01-024,Fluconazole 50 mg,265.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-01-016,Clarithromycin 250 mg,525.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/13587106833,Ethio-German Pharmacy,EFDA-07-001,Clotrimazole 1% cream,160.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,115.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-03-001,Metformin 500 mg,240.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-07-001,Clotrimazole 1% cream,150.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,150.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,540.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-06-002,Ibuprofen 200 mg,155.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/13988253462,Kare pharmacutical Shop,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-02-006,Atorvastatin 10 mg,430.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-01-005,Cefalexin 250 mg,315.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-04-005,Ondansetron 4 mg,305.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-01-013,Ciprofloxacin 250 mg,310.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,280.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-02-002,Enalapril 2.5 mg,240.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/14051863329,ማሞ ሰፈር መድኃኒት ቤት,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-03-001,Metformin 500 mg,300.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-01-015,Cefixime 200 mg,500.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,455.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,165.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,315.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/1435184422,Kenema Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,425.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,510.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,200.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-07-001,Clotrimazole 1% cream,190.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-02-002,Enalapril 2.5 mg,215.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-01-006,Cloxacillin 250 mg,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-04-001,Omeprazole 20 mg,255.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/1446849744,Old Airport Pharmacy,EFDA-01-001,Amoxicillin 250 mg,295.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-012,Azithromycin 250 mg,470.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-006,Cloxacillin 250 mg,225.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,185.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,415.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,290.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,210.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/14486173642,Moringa Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,425.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-02-006,Atorvastatin 10 mg,420.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-01-015,Cefixime 200 mg,525.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,175.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,140.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,590.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/1674569378,Lucy Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),210.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-01-008,Metronidazole 250 mg,200.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),140.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-01-006,Cloxacillin 250 mg,225.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,255.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-06-002,Ibuprofen 200 mg,150.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,175.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/1727969112,Tekelehaymanot Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-01-024,Fluconazole 50 mg,235.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),215.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-02-003,Losartan 25 mg,375.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-01-014,Ceftriaxone 250 mg,405.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-04-006,Hyoscine Butylbromide 10 mg,190.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-02-002,Enalapril 2.5 mg,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/1858934638,Kenuma Drug Store,EFDA-06-002,Ibuprofen 200 mg,170.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,475.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-02-006,Atorvastatin 10 mg,470.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-01-006,Cloxacillin 250 mg,210.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-01-015,Cefixime 200 mg,590.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-02-003,Losartan 25 mg,335.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,310.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-06-002,Ibuprofen 200 mg,165.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/3293032948,Abadir Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),135.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-01-007,Doxycycline 100 mg,210.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-01-006,Cloxacillin 250 mg,240.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),210.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,430.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,195.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-03-001,Metformin 500 mg,300.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,195.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/3293032960,Nile Pharmacy,EFDA-01-016,Clarithromycin 250 mg,495.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),255.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-01-005,Cefalexin 250 mg,300.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-08-001,Cetirizine 10 mg,120.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-02-003,Losartan 25 mg,375.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-01-024,Fluconazole 50 mg,275.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,465.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,210.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,170.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/4316863492,Gotera Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,305.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),120.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-07-002,Miconazole Nitrate 2% cream,200.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-01-014,Ceftriaxone 250 mg,385.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-01-005,Cefalexin 250 mg,285.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-02-003,Losartan 25 mg,300.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,130.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,170.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-04-005,Ondansetron 4 mg,270.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-02-002,Enalapril 2.5 mg,255.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/5225071322,ባምሊ,EFDA-01-001,Amoxicillin 250 mg,260.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,175.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-01-024,Fluconazole 50 mg,265.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,355.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-01-015,Cefixime 200 mg,550.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-02-002,Enalapril 2.5 mg,235.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,175.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/5330678921,Rose Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-06-003,Diclofenac Sodium 50 mg,170.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-08-002,Loratadine 10 mg,175.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-01-005,Cefalexin 250 mg,290.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-02-006,Atorvastatin 10 mg,395.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-01-025,Albendazole 400 mg,95.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,525.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-01-024,Fluconazole 50 mg,285.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/5598413221,ንጉስ መድኃኒት ቤት,EFDA-04-005,Ondansetron 4 mg,360.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-01-024,Fluconazole 50 mg,235.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-01-005,Cefalexin 250 mg,325.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-04-006,Hyoscine Butylbromide 10 mg,175.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-08-002,Loratadine 10 mg,160.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/5645355922,41 ኢየሱስ መድሃኒት ቤት,EFDA-07-002,Miconazole Nitrate 2% cream,225.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-01-024,Fluconazole 50 mg,295.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),230.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-01-006,Cloxacillin 250 mg,230.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-01-025,Albendazole 400 mg,95.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,570.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,510.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-01-014,Ceftriaxone 250 mg,390.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-07-002,Miconazole Nitrate 2% cream,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/5827481793,ከተማ መድሀኒት ቤት,EFDA-02-001,Amlodipine 5 mg,225.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-015,Cefixime 200 mg,555.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-014,Ceftriaxone 250 mg,360.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,240.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,455.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-005,Cefalexin 250 mg,290.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-007,Doxycycline 100 mg,205.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6295238894,ኦልድ ኤርፖርት / አስቴር ፋርማሲ,EFDA-01-025,Albendazole 400 mg,90.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-03-001,Metformin 500 mg,270.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-02-002,Enalapril 2.5 mg,225.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-01-024,Fluconazole 50 mg,285.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-01-001,Amoxicillin 250 mg,250.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),230.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6464288917,Zemuad Pharmaceutical and Medical Supplies,EFDA-01-013,Ciprofloxacin 250 mg,285.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-02-006,Atorvastatin 10 mg,400.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-02-001,Amlodipine 5 mg,275.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-01-006,Cloxacillin 250 mg,220.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,305.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6470001090,Eyased,EFDA-01-014,Ceftriaxone 250 mg,355.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,430.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,175.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-005,Cefalexin 250 mg,305.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-007,Doxycycline 100 mg,235.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-01-008,Metronidazole 250 mg,180.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6603528409,Ze Gelia Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,260.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),95.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-01-012,Azithromycin 250 mg,390.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-04-001,Omeprazole 20 mg,210.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-02-006,Atorvastatin 10 mg,380.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-07-002,Miconazole Nitrate 2% cream,205.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-04-006,Hyoscine Butylbromide 10 mg,195.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-04-005,Ondansetron 4 mg,365.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6635288186,አሪቲ,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),240.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-03-007,Prednisolone 5 mg,120.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-02-002,Enalapril 2.5 mg,265.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-02-003,Losartan 25 mg,370.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,175.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,515.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6695521890,Solo Da pharmacy,EFDA-01-014,Ceftriaxone 250 mg,365.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,455.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-02-003,Losartan 25 mg,290.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),220.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-01-005,Cefalexin 250 mg,290.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,150.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-08-002,Loratadine 10 mg,155.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-01-008,Metronidazole 250 mg,165.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6715397271,Beza Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,115.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-02-002,Enalapril 2.5 mg,215.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,195.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-08-002,Loratadine 10 mg,150.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-04-005,Ondansetron 4 mg,325.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-01-024,Fluconazole 50 mg,255.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-02-006,Atorvastatin 10 mg,415.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,200.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-06-002,Ibuprofen 200 mg,160.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,545.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715400680,Lebu Pharmacy,EFDA-01-012,Azithromycin 250 mg,400.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-03-007,Prednisolone 5 mg,145.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-01-007,Doxycycline 100 mg,185.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-04-001,Omeprazole 20 mg,250.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-01-006,Cloxacillin 250 mg,270.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-01-001,Amoxicillin 250 mg,265.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-02-002,Enalapril 2.5 mg,215.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,170.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715407345,Alem Pharmacy,EFDA-01-015,Cefixime 200 mg,545.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,145.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,500.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-01-005,Cefalexin 250 mg,270.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-01-008,Metronidazole 250 mg,170.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-03-001,Metformin 500 mg,290.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-01-006,Cloxacillin 250 mg,220.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,490.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6715408223,Naol Pharmacy,EFDA-06-002,Ibuprofen 200 mg,160.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-01-024,Fluconazole 50 mg,280.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,425.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,195.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,135.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),240.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715410167,Merkeb Pharmacy,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-01-015,Cefixime 200 mg,595.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-02-006,Atorvastatin 10 mg,375.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-01-012,Azithromycin 250 mg,445.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-03-001,Metformin 500 mg,280.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-02-001,Amlodipine 5 mg,240.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-01-025,Albendazole 400 mg,100.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-01-007,Doxycycline 100 mg,185.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-08-002,Loratadine 10 mg,170.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6715412872,Keba Kidus Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,340.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-01-001,Amoxicillin 250 mg,290.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,395.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,140.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-02-006,Atorvastatin 10 mg,445.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),225.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-02-003,Losartan 25 mg,320.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-08-001,Cetirizine 10 mg,150.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6715414603,Elsa Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),265.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-01-024,Fluconazole 50 mg,275.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,550.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-06-002,Ibuprofen 200 mg,140.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,110.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,140.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-01-016,Clarithromycin 250 mg,475.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6715415330,Therapy Pharmacy,EFDA-02-002,Enalapril 2.5 mg,270.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),210.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-01-005,Cefalexin 250 mg,295.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,200.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-02-002,Enalapril 2.5 mg,240.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-02-003,Losartan 25 mg,355.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6715416427,St. Markos Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,530.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-02-003,Losartan 25 mg,355.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,215.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),120.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-01-012,Azithromycin 250 mg,370.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6715417895,Afri Dan Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),235.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,210.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-04-001,Omeprazole 20 mg,230.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-02-002,Enalapril 2.5 mg,265.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,305.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-04-005,Ondansetron 4 mg,330.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,170.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-01-016,Clarithromycin 250 mg,525.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6716252288,Robsen Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,205.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-01-015,Cefixime 200 mg,520.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-01-007,Doxycycline 100 mg,215.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-03-001,Metformin 500 mg,255.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-02-006,Atorvastatin 10 mg,355.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-01-001,Amoxicillin 250 mg,245.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6716252311,Solo Da Pharmacy,EFDA-01-005,Cefalexin 250 mg,260.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-03-007,Prednisolone 5 mg,110.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-02-001,Amlodipine 5 mg,250.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-01-012,Azithromycin 250 mg,355.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-02-006,Atorvastatin 10 mg,400.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-04-005,Ondansetron 4 mg,335.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,300.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,175.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6716252312,Helsiy Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-01-012,Azithromycin 250 mg,380.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-08-002,Loratadine 10 mg,140.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-02-003,Losartan 25 mg,300.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,485.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,515.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-01-007,Doxycycline 100 mg,220.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6716252346,Solo Da Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,345.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,220.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,160.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-02-006,Atorvastatin 10 mg,430.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,275.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-01-012,Azithromycin 250 mg,475.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-01-016,Clarithromycin 250 mg,505.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,190.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6716252370,Yodi Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),220.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-01-016,Clarithromycin 250 mg,570.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,195.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-01-015,Cefixime 200 mg,495.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-01-012,Azithromycin 250 mg,460.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-01-024,Fluconazole 50 mg,230.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,485.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-04-005,Ondansetron 4 mg,285.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,330.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6716252376,Aleph Pharmacy,EFDA-03-007,Prednisolone 5 mg,110.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-02-003,Losartan 25 mg,345.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-01-015,Cefixime 200 mg,475.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-03-007,Prednisolone 5 mg,120.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-04-005,Ondansetron 4 mg,345.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-07-001,Clotrimazole 1% cream,190.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,310.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-01-006,Cloxacillin 250 mg,205.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-03-001,Metformin 500 mg,245.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6716252381,Kebron Pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-01-005,Cefalexin 250 mg,265.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),100.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-01-006,Cloxacillin 250 mg,245.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),145.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,410.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,555.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6716252383,Sofeumer Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,130.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,135.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,540.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),265.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-01-006,Cloxacillin 250 mg,255.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-01-007,Doxycycline 100 mg,200.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-01-001,Amoxicillin 250 mg,280.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6718704325,Siza Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,210.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-01-024,Fluconazole 50 mg,225.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),215.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,160.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,340.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-01-015,Cefixime 200 mg,455.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6718704360,Bloom Pharmacy,EFDA-01-006,Cloxacillin 250 mg,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,530.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-02-002,Enalapril 2.5 mg,235.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-01-005,Cefalexin 250 mg,315.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-01-008,Metronidazole 250 mg,185.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-01-025,Albendazole 400 mg,75.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6718704361,Gerji Pharmacy,EFDA-01-001,Amoxicillin 250 mg,230.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,190.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-07-001,Clotrimazole 1% cream,180.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-01-008,Metronidazole 250 mg,155.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-03-007,Prednisolone 5 mg,115.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,220.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-02-001,Amlodipine 5 mg,230.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),145.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6718704362,Solomon Hilu Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-015,Cefixime 200 mg,500.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-007,Doxycycline 100 mg,200.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,550.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,305.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,170.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-04-001,Omeprazole 20 mg,245.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-02-002,Enalapril 2.5 mg,265.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,300.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6718704363,Fre-Abe Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),240.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,110.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,365.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,180.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,140.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-01-015,Cefixime 200 mg,575.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-04-001,Omeprazole 20 mg,230.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-02-002,Enalapril 2.5 mg,275.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-07-001,Clotrimazole 1% cream,185.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6723122661,Wako Pharmacy,EFDA-01-012,Azithromycin 250 mg,470.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,500.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-01-016,Clarithromycin 250 mg,550.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-01-015,Cefixime 200 mg,510.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-01-006,Cloxacillin 250 mg,220.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,350.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6723122662,Habtesh Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-04-005,Ondansetron 4 mg,290.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-01-016,Clarithromycin 250 mg,505.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,325.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,455.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,585.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,390.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6723128492,Geshen Pharmacy,EFDA-01-007,Doxycycline 100 mg,190.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,540.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-02-001,Amlodipine 5 mg,255.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-007,Doxycycline 100 mg,185.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),120.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,300.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-008,Metronidazole 250 mg,205.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-01-005,Cefalexin 250 mg,325.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,150.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6726216698,Lewi's Pharmacy,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-02-002,Enalapril 2.5 mg,225.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,185.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-03-001,Metformin 500 mg,295.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,310.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),250.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-01-012,Azithromycin 250 mg,405.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,125.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-02-001,Amlodipine 5 mg,240.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6736192721,Siham Pharmacy,EFDA-02-006,Atorvastatin 10 mg,375.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,460.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-01-005,Cefalexin 250 mg,300.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-07-001,Clotrimazole 1% cream,190.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-01-015,Cefixime 200 mg,535.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-04-001,Omeprazole 20 mg,205.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-01-025,Albendazole 400 mg,95.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-01-016,Clarithromycin 250 mg,595.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6736192726,Blu Pharmacy,EFDA-01-024,Fluconazole 50 mg,280.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-01-015,Cefixime 200 mg,570.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,545.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,190.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-01-007,Doxycycline 100 mg,180.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-01-008,Metronidazole 250 mg,170.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,510.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-08-002,Loratadine 10 mg,150.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6736192729,Al- Afia Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,375.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),115.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-01-008,Metronidazole 250 mg,200.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,490.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,470.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-02-001,Amlodipine 5 mg,275.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-08-002,Loratadine 10 mg,140.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-01-007,Doxycycline 100 mg,220.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-03-001,Metformin 500 mg,295.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,180.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6736192734,Zamalik Pharmacy,EFDA-01-006,Cloxacillin 250 mg,220.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-01-012,Azithromycin 250 mg,425.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-06-002,Ibuprofen 200 mg,180.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,325.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-04-005,Ondansetron 4 mg,360.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-02-001,Amlodipine 5 mg,265.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6738259574,Adowa Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,475.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-01-007,Doxycycline 100 mg,205.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-01-025,Albendazole 400 mg,80.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-07-002,Miconazole Nitrate 2% cream,215.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-01-006,Cloxacillin 250 mg,270.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-08-002,Loratadine 10 mg,170.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-02-006,Atorvastatin 10 mg,395.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),120.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6738259906,Lion Pharmacy አንበሳ ፋርማሲ,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,160.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,540.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,280.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,430.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,405.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-02-006,Atorvastatin 10 mg,375.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-01-015,Cefixime 200 mg,585.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,125.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-01-007,Doxycycline 100 mg,235.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6738259916,St. Lalibela Pharmacy,EFDA-03-001,Metformin 500 mg,310.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,285.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,290.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-06-002,Ibuprofen 200 mg,180.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-04-001,Omeprazole 20 mg,240.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-01-016,Clarithromycin 250 mg,590.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-08-002,Loratadine 10 mg,140.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-01-001,Amoxicillin 250 mg,250.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6738259917,Ethio Pharmacy,EFDA-03-001,Metformin 500 mg,245.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-015,Cefixime 200 mg,465.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-04-006,Hyoscine Butylbromide 10 mg,190.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-005,Cefalexin 250 mg,295.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-001,Amoxicillin 250 mg,275.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-016,Clarithromycin 250 mg,595.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-01-025,Albendazole 400 mg,85.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6742385085,Shifa Drug Store,EFDA-06-003,Diclofenac Sodium 50 mg,180.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-04-005,Ondansetron 4 mg,325.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-02-002,Enalapril 2.5 mg,230.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-01-016,Clarithromycin 250 mg,600.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-08-002,Loratadine 10 mg,165.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-06-002,Ibuprofen 200 mg,160.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6742385087,Deraretu Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-01-007,Doxycycline 100 mg,230.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-04-001,Omeprazole 20 mg,210.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-04-005,Ondansetron 4 mg,290.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-03-007,Prednisolone 5 mg,150.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-08-001,Cetirizine 10 mg,140.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-01-001,Amoxicillin 250 mg,245.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6745503609,Nejashi Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,210.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,585.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-01-015,Cefixime 200 mg,510.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,195.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,465.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-01-024,Fluconazole 50 mg,250.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6745669994,Rakeb Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-01-016,Clarithromycin 250 mg,480.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),235.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,365.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-01-012,Azithromycin 250 mg,465.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6745676502,Elohim Pharmacy,EFDA-01-005,Cefalexin 250 mg,325.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-02-006,Atorvastatin 10 mg,400.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-06-002,Ibuprofen 200 mg,150.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-02-002,Enalapril 2.5 mg,265.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-01-012,Azithromycin 250 mg,475.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-01-006,Cloxacillin 250 mg,260.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-08-001,Cetirizine 10 mg,120.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6745676521,Alemtena Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-006,Cloxacillin 250 mg,230.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-03-001,Metformin 500 mg,275.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,325.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-012,Azithromycin 250 mg,460.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,290.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-016,Clarithromycin 250 mg,615.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,305.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6745676522,Hayome Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,155.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),250.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-08-002,Loratadine 10 mg,155.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,330.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-01-016,Clarithromycin 250 mg,485.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,485.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6753068484,Maphi Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,170.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-02-003,Losartan 25 mg,365.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,570.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-06-002,Ibuprofen 200 mg,155.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-01-006,Cloxacillin 250 mg,235.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,145.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-01-024,Fluconazole 50 mg,280.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6753095485,Sofi Pharmacy,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,380.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-01-025,Albendazole 400 mg,100.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-03-001,Metformin 500 mg,270.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-01-024,Fluconazole 50 mg,280.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,160.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-01-015,Cefixime 200 mg,480.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6759928807,Hana Pharmacy,EFDA-02-006,Atorvastatin 10 mg,370.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-01-024,Fluconazole 50 mg,290.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,155.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-01-015,Cefixime 200 mg,530.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-01-006,Cloxacillin 250 mg,275.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-01-008,Metronidazole 250 mg,175.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-07-001,Clotrimazole 1% cream,185.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,105.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,210.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6759980899,Diogan pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,155.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,410.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,295.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-01-001,Amoxicillin 250 mg,295.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-02-001,Amlodipine 5 mg,270.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-02-002,Enalapril 2.5 mg,260.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-01-016,Clarithromycin 250 mg,495.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6759983060,Halewish pharmacy,EFDA-03-007,Prednisolone 5 mg,115.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-07-001,Clotrimazole 1% cream,160.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,590.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-02-002,Enalapril 2.5 mg,260.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-06-002,Ibuprofen 200 mg,150.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-01-016,Clarithromycin 250 mg,580.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6782296523,Furi Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-008,Metronidazole 250 mg,160.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-016,Clarithromycin 250 mg,480.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-015,Cefixime 200 mg,545.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,195.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-07-001,Clotrimazole 1% cream,195.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),130.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-005,Cefalexin 250 mg,275.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6782297342,Kab Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,265.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-04-001,Omeprazole 20 mg,220.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-01-012,Azithromycin 250 mg,450.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-02-006,Atorvastatin 10 mg,470.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-01-006,Cloxacillin 250 mg,230.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-03-001,Metformin 500 mg,255.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,310.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,440.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6782306989,Lemar Pharmacy,EFDA-01-016,Clarithromycin 250 mg,545.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,550.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,80.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-01-025,Albendazole 400 mg,95.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-03-001,Metformin 500 mg,265.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,285.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-01-005,Cefalexin 250 mg,260.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279368,Narobi Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,245.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-016,Clarithromycin 250 mg,570.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-008,Metronidazole 250 mg,155.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-03-001,Metformin 500 mg,255.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-006,Cloxacillin 250 mg,255.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-001,Amoxicillin 250 mg,260.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,245.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,535.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,195.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6814279374,Ephoye Pharmacy,EFDA-03-007,Prednisolone 5 mg,150.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-06-002,Ibuprofen 200 mg,165.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-01-008,Metronidazole 250 mg,200.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-02-006,Atorvastatin 10 mg,465.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,150.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6814279375,Ferdwos Pharmacy,EFDA-04-001,Omeprazole 20 mg,235.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,175.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-02-003,Losartan 25 mg,310.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,155.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-02-006,Atorvastatin 10 mg,420.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),95.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,90.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,500.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-02-002,Enalapril 2.5 mg,205.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6814279377,Maty Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,475.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,460.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),200.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-02-006,Atorvastatin 10 mg,425.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,485.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-01-006,Cloxacillin 250 mg,255.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-01-016,Clarithromycin 250 mg,600.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6814283287,Helix Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-01-012,Azithromycin 250 mg,405.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-03-001,Metformin 500 mg,290.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,360.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-08-002,Loratadine 10 mg,145.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-01-007,Doxycycline 100 mg,225.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-01-001,Amoxicillin 250 mg,280.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,540.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6814283292,Ras Desta Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),65.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-01-001,Amoxicillin 250 mg,275.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-04-001,Omeprazole 20 mg,255.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-01-015,Cefixime 200 mg,485.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-01-012,Azithromycin 250 mg,415.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-06-002,Ibuprofen 200 mg,150.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,275.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814283294,Tiru Pharmacy,EFDA-03-001,Metformin 500 mg,295.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,510.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,385.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-02-003,Losartan 25 mg,330.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-01-005,Cefalexin 250 mg,250.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-08-001,Cetirizine 10 mg,160.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,240.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-02-006,Atorvastatin 10 mg,435.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),205.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283295,Alemetena Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,140.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-01-012,Azithromycin 250 mg,465.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),225.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,175.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-01-007,Doxycycline 100 mg,210.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,165.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-04-001,Omeprazole 20 mg,190.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283300,Nahim Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),100.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-02-006,Atorvastatin 10 mg,435.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,270.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),200.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-01-012,Azithromycin 250 mg,420.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-01-007,Doxycycline 100 mg,180.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-07-001,Clotrimazole 1% cream,195.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/6814283305,Kebekab Pharmacy,EFDA-04-001,Omeprazole 20 mg,210.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-01-006,Cloxacillin 250 mg,265.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,520.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-04-001,Omeprazole 20 mg,250.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-02-003,Losartan 25 mg,390.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-01-015,Cefixime 200 mg,580.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,125.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-08-001,Cetirizine 10 mg,150.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283308,Stadium Pharmacy,EFDA-01-024,Fluconazole 50 mg,295.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-03-001,Metformin 500 mg,320.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-08-002,Loratadine 10 mg,170.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,130.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,220.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6814283319,Solo Da Pharmacy,EFDA-01-001,Amoxicillin 250 mg,290.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-01-008,Metronidazole 250 mg,160.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,395.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,460.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),225.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-01-016,Clarithromycin 250 mg,580.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,175.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,160.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814283322,Solo Da Pharmacy,EFDA-03-001,Metformin 500 mg,245.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,160.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),210.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-01-016,Clarithromycin 250 mg,510.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-03-007,Prednisolone 5 mg,120.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,460.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,295.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-01-025,Albendazole 400 mg,90.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,570.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,115.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/6814354219,Uni National Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,400.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,130.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,205.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,460.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-08-001,Cetirizine 10 mg,140.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),140.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-02-003,Losartan 25 mg,340.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,80.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-01-005,Cefalexin 250 mg,290.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/6837208435,Metroz Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-01-008,Metronidazole 250 mg,165.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,215.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-01-024,Fluconazole 50 mg,240.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,170.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-04-001,Omeprazole 20 mg,200.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,125.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,135.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/6837208436,Adanach Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-02-006,Atorvastatin 10 mg,465.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-01-012,Azithromycin 250 mg,405.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,52,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),145.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-03-007,Prednisolone 5 mg,145.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,290.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-07-001,Clotrimazole 1% cream,155.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/7087990363,Solomon Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),95.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,490.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,160.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-08-001,Cetirizine 10 mg,135.00,ETB,4,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,310.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/7130221933,Horizon Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,545.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,195.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,200.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-03-001,Metformin 500 mg,260.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-01-008,Metronidazole 250 mg,185.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,165.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),210.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-02-001,Amlodipine 5 mg,240.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,305.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-01-016,Clarithromycin 250 mg,465.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/7138530904,Gelead Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,160.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,465.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-01-007,Doxycycline 100 mg,240.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-02-002,Enalapril 2.5 mg,225.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-01-006,Cloxacillin 250 mg,255.00,ETB,42,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,170.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,175.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,195.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/7138532190,Addis Continental Pharmacy,EFDA-02-001,Amlodipine 5 mg,295.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-01-025,Albendazole 400 mg,95.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-02-003,Losartan 25 mg,355.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,420.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,490.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-02-001,Amlodipine 5 mg,255.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,155.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,210.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,335.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/7147901647,Arsema pharmacy,EFDA-01-024,Fluconazole 50 mg,255.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-01-016,Clarithromycin 250 mg,475.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,185.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),100.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,275.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,505.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,385.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-03-001,Metformin 500 mg,245.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-02-001,Amlodipine 5 mg,285.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-01-007,Doxycycline 100 mg,195.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/7150496202,The Abe Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-04-001,Omeprazole 20 mg,205.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),240.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,190.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,285.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,85.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-01-016,Clarithromycin 250 mg,565.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/731000113,Ghion Pharmacy,EFDA-04-005,Ondansetron 4 mg,350.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-01-012,Azithromycin 250 mg,425.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-02-003,Losartan 25 mg,390.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-08-002,Loratadine 10 mg,165.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-06-003,Diclofenac Sodium 50 mg,180.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-01-005,Cefalexin 250 mg,280.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,150.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-08-001,Cetirizine 10 mg,140.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-02-002,Enalapril 2.5 mg,260.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),255.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/7340441785,(የግል ፋርማሲ),EFDA-01-015,Cefixime 200 mg,475.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-01-024,Fluconazole 50 mg,220.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),80.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-08-002,Loratadine 10 mg,145.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-04-001,Omeprazole 20 mg,195.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,155.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,475.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),145.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-01-025,Albendazole 400 mg,80.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/7340474585,(የመንግስት),EFDA-01-012,Azithromycin 250 mg,435.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-01-006,Cloxacillin 250 mg,215.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),100.00,ETB,43,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),255.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-03-001,Metformin 500 mg,245.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-02-001,Amlodipine 5 mg,300.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,145.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,200.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/837433757,Emanda,EFDA-01-014,Ceftriaxone 250 mg,405.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-07-001,Clotrimazole 1% cream,180.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,135.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-04-005,Ondansetron 4 mg,300.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-01-001,Amoxicillin 250 mg,235.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-02-002,Enalapril 2.5 mg,220.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,170.00,ETB,40,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,335.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-02-006,Atorvastatin 10 mg,380.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/838787473,Haron Pharmacy,EFDA-01-007,Doxycycline 100 mg,190.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,130.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-01-007,Doxycycline 100 mg,240.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,185.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-07-001,Clotrimazole 1% cream,160.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,150.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-02-001,Amlodipine 5 mg,255.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),110.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-01-012,Azithromycin 250 mg,360.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,315.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/838787506,Ambercho Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-08-002,Loratadine 10 mg,140.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-01-005,Cefalexin 250 mg,255.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,195.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-01-016,Clarithromycin 250 mg,580.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-01-012,Azithromycin 250 mg,480.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,150.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-02-006,Atorvastatin 10 mg,355.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,195.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/838787514,Karakore Public Pharmacy,EFDA-01-015,Cefixime 200 mg,490.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-02-006,Atorvastatin 10 mg,415.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-03-001,Metformin 500 mg,265.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,205.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,460.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,125.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-01-006,Cloxacillin 250 mg,270.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,450.00,ETB,17,PROTOTYPE_ESTIMATE
+osm:node/838787520,El Betel Drug store,EFDA-06-003,Diclofenac Sodium 50 mg,165.00,ETB,35,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,445.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,53,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,445.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),75.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,510.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-03-001,Metformin 500 mg,320.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,160.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-04-001,Omeprazole 20 mg,215.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-02-002,Enalapril 2.5 mg,260.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/838832134,Tsega Pharmacy,EFDA-08-002,Loratadine 10 mg,135.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,275.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-001,Amoxicillin 250 mg,300.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,375.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,150.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-012,Azithromycin 250 mg,465.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,320.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-10-003,Chloramphenicol Eye/Ear Drops 0.5% (Eye),125.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-01-005,Cefalexin 250 mg,295.00,ETB,33,PROTOTYPE_ESTIMATE
+osm:node/8422931609,Yerer Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,555.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-01-008,Metronidazole 250 mg,190.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),220.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-08-002,Loratadine 10 mg,165.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-04-005,Ondansetron 4 mg,325.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,425.00,ETB,21,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-03-007,Prednisolone 5 mg,140.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,120.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,95.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-01-015,Cefixime 200 mg,445.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/844577692,Harar Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,170.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-07-002,Miconazole Nitrate 2% cream,180.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-07-001,Clotrimazole 1% cream,165.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,470.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,285.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),95.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,130.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,155.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/844577700,Zacshalom Pharmacy,EFDA-04-001,Omeprazole 20 mg,190.00,ETB,44,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-01-001,Amoxicillin 250 mg,275.00,ETB,55,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-01-025,Albendazole 400 mg,90.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-02-001,Amlodipine 5 mg,250.00,ETB,5,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),110.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,545.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-04-006,Hyoscine Butylbromide 10 mg,185.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-01-015,Cefixime 200 mg,495.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-04-001,Omeprazole 20 mg,220.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-08-001,Cetirizine 10 mg,120.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/847291401,Kenema Pharmacy No 5,EFDA-08-002,Loratadine 10 mg,150.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-02-003,Losartan 25 mg,320.00,ETB,25,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-02-001,Amlodipine 5 mg,245.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-06-002,Ibuprofen 200 mg,180.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-08-002,Loratadine 10 mg,175.00,ETB,38,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-01-016,Clarithromycin 250 mg,480.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-01-025,Albendazole 400 mg,100.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-11-001,Vitamin D3 (Cholecalciferol) 400 IU,505.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-08-001,Cetirizine 10 mg,125.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/847291408,Helina Pharmacy,EFDA-01-006,Cloxacillin 250 mg,215.00,ETB,8,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,445.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-02-001,Amlodipine 5 mg,225.00,ETB,23,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-04-002,Aluminum Hydroxide + Magnesium Trisilicate 250 mg + 500 mg,180.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-01-001,Amoxicillin 250 mg,270.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-07-001,Clotrimazole 1% cream,155.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,120.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,155.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,175.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/8559299292,Olive pharmacy,EFDA-03-001,Metformin 500 mg,300.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-04-001,Omeprazole 20 mg,255.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,330.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-08-001,Cetirizine 10 mg,155.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,130.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-03-007,Prednisolone 5 mg,130.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-01-012,Azithromycin 250 mg,470.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-02-002,Enalapril 2.5 mg,235.00,ETB,26,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,270.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),70.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/8559328226,Komar pharmacy,EFDA-01-025,Albendazole 400 mg,80.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-03-001,Metformin 500 mg,270.00,ETB,37,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-016,Clarithromycin 250 mg,525.00,ETB,32,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,300.00,ETB,9,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,100.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-007,Doxycycline 100 mg,225.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-024,Fluconazole 50 mg,245.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),245.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,505.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-008,Metronidazole 250 mg,200.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/866550916,Nile Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,345.00,ETB,49,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-01-025,Albendazole 400 mg,105.00,ETB,18,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,135.00,ETB,19,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-06-003,Diclofenac Sodium 50 mg,200.00,ETB,16,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-08-001,Cetirizine 10 mg,160.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-01-005,Cefalexin 250 mg,280.00,ETB,48,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-07-002,Miconazole Nitrate 2% cream,190.00,ETB,46,PROTOTYPE_ESTIMATE
+osm:node/9128783796,Melkam Getaneh,EFDA-01-001,Amoxicillin 250 mg,255.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-08-001,Cetirizine 10 mg,130.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-01-006,Cloxacillin 250 mg,220.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-01-013,Ciprofloxacin 250 mg,275.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-01-012,Azithromycin 250 mg,460.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,105.00,ETB,39,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-08-002,Loratadine 10 mg,150.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,290.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-04-005,Ondansetron 4 mg,335.00,ETB,20,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-01-014,Ceftriaxone 250 mg,405.00,ETB,30,PROTOTYPE_ESTIMATE
+osm:node/9137041821,Haven pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),115.00,ETB,15,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-09-003,Ferrous Sulfate + Folic Acid 60 mg elemental iron + 400 mcg folic acid,130.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),235.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-01-007,Doxycycline 100 mg,225.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-04-003,Oral Rehydration Salts (Low-Osmolarity ORS) 20.5 g sachet (for 1 L water),85.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-01-021,Artemether + Lumefantrine 20 mg + 120 mg,255.00,ETB,57,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,455.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-03-007,Prednisolone 5 mg,125.00,ETB,45,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-03-001,Metformin 500 mg,255.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-01-008,Metronidazole 250 mg,205.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/9151972990,Mahi Pharmacy,EFDA-02-007,Acetylsalicylic Acid (Low-Dose Aspirin) 81 mg,135.00,ETB,47,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-01-002,Amoxicillin + Clavulanic Acid 500 mg + 125 mg,460.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-01-008,Metronidazole 250 mg,200.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-06-002,Ibuprofen 200 mg,140.00,ETB,54,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-01-012,Azithromycin 250 mg,405.00,ETB,59,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-03-001,Metformin 500 mg,320.00,ETB,36,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-02-003,Losartan 25 mg,310.00,ETB,41,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-03-007,Prednisolone 5 mg,150.00,ETB,28,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-04-005,Ondansetron 4 mg,280.00,ETB,58,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-02-006,Atorvastatin 10 mg,415.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/9199669775,Life Pharmacy,EFDA-02-001,Amlodipine 5 mg,255.00,ETB,31,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-02-002,Enalapril 2.5 mg,245.00,ETB,27,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-01-024,Fluconazole 50 mg,245.00,ETB,11,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-01-012,Azithromycin 250 mg,420.00,ETB,50,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-02-006,Atorvastatin 10 mg,460.00,ETB,22,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-05-001,Salbutamol (Albuterol) 100 mcg/actuation,455.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-01-025,Albendazole 400 mg,85.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-03-007,Prednisolone 5 mg,135.00,ETB,10,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-06-001,Paracetamol (Acetaminophen) 500 mg,100.00,ETB,51,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-04-004,Zinc Sulfate 20 mg,80.00,ETB,13,PROTOTYPE_ESTIMATE
+osm:node/923937672,Zogdom Pharmacy,EFDA-02-003,Losartan 25 mg,315.00,ETB,34,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-10-001,Tetracycline Eye Ointment 1% (5 g tube),105.00,ETB,14,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-04-005,Ondansetron 4 mg,305.00,ETB,60,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-03-004,Glibenclamide / Gliclazide 5 mg (Glibenclamide),255.00,ETB,6,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-06-003,Diclofenac Sodium 50 mg,170.00,ETB,7,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-01-008,Metronidazole 250 mg,190.00,ETB,29,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-01-015,Cefixime 200 mg,590.00,ETB,56,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-01-001,Amoxicillin 250 mg,250.00,ETB,12,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-04-006,Hyoscine Butylbromide 10 mg,180.00,ETB,0,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-01-014,Ceftriaxone 250 mg,425.00,ETB,24,PROTOTYPE_ESTIMATE
+osm:node/923951331,Alium Pharmacy,EFDA-08-001,Cetirizine 10 mg,145.00,ETB,42,PROTOTYPE_ESTIMATE
