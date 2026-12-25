@@ -7,7 +7,7 @@
 
 ## A. Project Introduction
 
-- **What MedFinder is:** A full-stack medicine availability, price comparison, and reservation platform built with a **Core Java 22** object-oriented backend, a **Supabase PostgreSQL 17** cloud database, and a **React Native (Expo)** mobile app.
+- **What MedFinder is:** A full-stack medicine availability, price comparison, and reservation platform built with a **Core Java 25** object-oriented backend, a **Supabase PostgreSQL 17** cloud database, and a **React Native (Expo)** mobile app.
 - **Problem addressed:** Patients often visit multiple pharmacies in person because they do not know which pharmacy has a required medicine in stock or at what price.
 - **Intended users:**
   - **Customers (`CUSTOMER`):** Patients or buyers searching for medicines, comparing prices, and reserving stock before visiting a pharmacy.
@@ -188,7 +188,7 @@ In `ReservationRepository.approveReservation(...)`:
   java -cp "target\classes;$pgJar;$gsonJar" com.medfinder.api.ApiServer
   ```
 - **Screen:** `MedFinder API server listening on http://127.0.0.1:8080`
-- **Explain:** The backend uses Java 22's built-in `HttpServer` (no Spring Boot) and connects to Supabase PostgreSQL over SSL.
+- **Explain:** The backend uses Java 25's built-in `HttpServer` (no Spring Boot) and connects to Supabase PostgreSQL over SSL.
 - **If it fails:** If `API_TOKEN_SECRET` is missing or `< 32` bytes, set it in `.env` or `$env:API_TOKEN_SECRET`. If DB fails, verify `.env` `DB_*` values with `DatabaseConnection`.
 
 ### Step 2 — Verify `/api/health`
@@ -280,7 +280,7 @@ In `ReservationRepository.approveReservation(...)`:
    **A:** Controllers delegate to service classes (`AuthService`, `SearchService`, `InventoryService`, `ReservationService`), which delegate to JDBC repositories (`*Repository`). Each layer hides implementation details behind focused public methods.
 
 7. **Q: Why didn't you use Spring Boot?**  
-   **A:** By project/instructor requirement, we used Core Java 22 and the JDK's built-in `com.sun.net.httpserver.HttpServer` with Gson `2.11.0` and plain JDBC, which keeps every HTTP, threading, and SQL detail explicit.
+   **A:** By project/instructor requirement, we use Core Java 25 and the JDK's built-in `com.sun.net.httpserver.HttpServer` with Gson `2.11.0` and plain JDBC, which keeps every HTTP, threading, and SQL detail explicit.
 
 8. **Q: Why does the React Native app call the Java API instead of Supabase directly?**  
    **A:** Connecting directly from mobile would expose database credentials and bypass server-side role checks, rate limiting, and atomic `FOR UPDATE` reservation transactions.

@@ -2,7 +2,7 @@
 
 ### A Smart Medicine Availability and Pharmacy Finder System
 
-MedFinder is a full-stack medicine availability, price comparison, and reservation system consisting of a **Core Java 22 REST API**, a **Supabase PostgreSQL 17** database, and a **React Native (Expo)** mobile application.
+MedFinder is a full-stack medicine availability, price comparison, and reservation system consisting of a **Core Java 25 REST API**, a **Supabase PostgreSQL 17** database, and a **React Native (Expo)** mobile application.
 
 ---
 
@@ -27,7 +27,7 @@ Finding specific medicines can be difficult when people do not know which pharma
 
 ## Technologies
 
-- **Backend:** Java 22, built-in JDK `com.sun.net.httpserver.HttpServer`, Gson 2.11.0, Maven Wrapper (`mvnw` / `mvnw.cmd`)
+- **Backend:** Java 25, built-in JDK `com.sun.net.httpserver.HttpServer`, Gson 2.11.0, Maven Wrapper (`mvnw` / `mvnw.cmd`)
 - **Database:** Supabase PostgreSQL 17 over SSL via PostgreSQL JDBC (`42.7.4`)
 - **Mobile Frontend:** React Native (`0.88.2`), Expo (`~58.1.4`), TypeScript (`~6.0.3`), React Navigation, `expo-secure-store`, `expo-location` (`~58.0.24`)
 - **Testing:** JUnit 5 (`5.11.4`), Core Java OOP integration suite (`com.medfinder.test.Main`), TypeScript (`tsc --noEmit`), Expo Android export
@@ -36,7 +36,7 @@ Finding specific medicines can be difficult when people do not know which pharma
 
 ## Prerequisites
 
-- **Java JDK 22** (`java -version` should report 22)
+- **Java JDK 25** (`java -version` should report 25)
 - **Maven Wrapper** (included in the repository: `mvnw.cmd` on Windows, `./mvnw` on macOS/Linux — no global Maven installation required)
 - **Node.js and npm** (for the Expo mobile project under `mobile/`)
 - **Supabase PostgreSQL** project (Session Pooler host, port, database name, user, and password)
@@ -49,7 +49,7 @@ Finding specific medicines can be difficult when people do not know which pharma
 
 ```text
 MedFinder/
-├── pom.xml                               # Maven configuration (Java 22, JDBC, Gson, JUnit 5)
+├── pom.xml                               # Maven configuration (Java 25, JDBC, Gson, JUnit 5)
 ├── mvnw / mvnw.cmd                       # Maven Wrapper scripts
 ├── .env.example                          # Environment variable template (no real secrets)
 ├── src/

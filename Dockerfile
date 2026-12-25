@@ -1,5 +1,5 @@
-# Stage 1: Compile Java 22 backend and collect runtime dependencies using Maven Wrapper
-FROM eclipse-temurin:22-jdk-jammy AS build
+# Stage 1: Compile Java 25 backend and collect runtime dependencies using Maven Wrapper
+FROM eclipse-temurin:25-jdk-jammy AS build
 
 WORKDIR /app
 
@@ -12,8 +12,8 @@ COPY src ./src
 
 RUN ./mvnw -B -q -DskipTests compile dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
 
-# Stage 2: Minimal Java 22 JRE runtime image
-FROM eclipse-temurin:22-jre-jammy
+# Stage 2: Minimal Java 25 JRE runtime image
+FROM eclipse-temurin:25-jre-jammy
 
 WORKDIR /app
 

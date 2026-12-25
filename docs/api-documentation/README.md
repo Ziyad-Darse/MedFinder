@@ -2,7 +2,7 @@
 
 ## 1. API Overview
 
-The **MedFinder REST API** is a Java 22 backend service built with the JDK's built-in `com.sun.net.httpserver.HttpServer` and **Gson 2.11.0**, connected to a **Supabase PostgreSQL 17** database over SSL via JDBC.
+The **MedFinder REST API** is a Java 25 backend service built with the JDK's built-in `com.sun.net.httpserver.HttpServer` and **Gson 2.11.0**, connected to a **Supabase PostgreSQL 17** database over SSL via JDBC.
 
 ### Layered Architecture
 
