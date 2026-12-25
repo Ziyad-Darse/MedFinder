@@ -1,7 +1,7 @@
 import { ApiErrorResponse } from '../types/api';
 import { API_BASE_URL } from './apiConfig';
 
-const REQUEST_TIMEOUT_MS = 15_000;
+const REQUEST_TIMEOUT_MS = 60_000;
 
 export class ApiClientError extends Error {
   readonly status: number;
@@ -72,7 +72,7 @@ export async function apiRequest<T>(
     if (error instanceof Error && error.name === 'AbortError') {
       throw new ApiClientError(
         0,
-        'Request timed out. Please check your connection and try again.'
+        'Request timed out. The server may still be waking up—please check your connection and try again.'
       );
     }
     throw new ApiClientError(
