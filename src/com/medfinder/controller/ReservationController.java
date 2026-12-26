@@ -22,6 +22,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class ReservationController implements HttpHandler {
@@ -184,9 +185,9 @@ public class ReservationController implements HttpHandler {
         Map<String, String> queryParams = parseQueryParams(exchange.getRequestURI().getRawQuery());
         String statusParam = queryParams.get("status");
         ReservationStatus statusFilter = null;
-        if (statusParam != null && !statusParam.trim().isEmpty()) {
+        if (statusParam != null) {
             try {
-                statusFilter = ReservationStatus.valueOf(statusParam.trim().toUpperCase());
+                statusFilter = ReservationStatus.valueOf(statusParam.trim().toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException e) {
                 throw new ApiException(400, "Invalid reservation status filter.");
             }
