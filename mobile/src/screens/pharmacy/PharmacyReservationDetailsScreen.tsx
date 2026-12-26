@@ -263,7 +263,7 @@ export function PharmacyReservationDetailsScreen({ route }: Props) {
           <View style={styles.actionsCard}>
             <Text style={styles.noteText}>
               Approval validates stock availability and deducts inventory
-              atomically on the Java backend.
+              atomically on the backend.
             </Text>
             <PrimaryButton
               title="Approve Reservation"
