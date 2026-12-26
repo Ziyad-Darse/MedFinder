@@ -2,13 +2,24 @@
 
 ### A Smart Medicine Availability and Pharmacy Finder System
 
-MedFinder is a full-stack medicine availability, price comparison, and reservation system consisting of a **Core Java 25 REST API**, a **Supabase PostgreSQL 17** database, and a **React Native (Expo)** mobile application.
+MedFinder is a full-stack medicine availability, price comparison, and reservation system consisting of a **React Native (Expo)** mobile application, a **Supabase Edge Function (`medfinder-api`)** used by hosted preview/production mobile builds, a **Core Java 25 REST API** preserved for local development and OOP coursework, and a **Supabase PostgreSQL 17** database.
 
 ---
 
 ## Problem Statement
 
-Finding specific medicines can be difficult when people do not know which pharmacies have them in stock. This often results in unnecessary travel, wasted time, and difficulty comparing medicine prices.
+Finding specific medicines can be difficult when people do not know which pharmacies have them in stock. This often results in unnecessary travel, wasted time, and difficulty comparing medicine prices. MedFinder lets customers search available medicines, compare prices, check nearby geocoded pharmacies, and submit reservation requests while giving pharmacies tools to manage inventory and reservation approvals.
+
+---
+
+## Architecture
+
+MedFinder separates the mobile client from database credentials and authorization logic using two backend runtimes backed by the same PostgreSQL 17 schema:
+
+- **Hosted Mobile API (Preview / Production):** React Native (Expo) → Supabase Edge Function (`supabase/functions/medfinder-api`, Deno/TypeScript, `verify_jwt = false` with custom HMAC-SHA256 bearer-token verification) → PostgREST + `service_role`-only PostgreSQL RPC functions (`rpc_*`).
+- **Local Development / Coursework Backend:** React Native (Expo) → Core Java 25 REST API (`com.medfinder.api.ApiServer`, JDK `HttpServer` on `127.0.0.1:8080`) → JDBC (`PreparedStatement` + transactions) → PostgreSQL 17 over SSL.
+
+Both backends share the same 23-route REST contract, `PBKDF2WithHmacSHA256` password hashing, and HMAC-SHA256 token format. Row-Level Security (RLS) is enabled on all seven tables; atomic writes and nearby-distance queries run server-side.
 
 ---
 
@@ -17,7 +28,7 @@ Finding specific medicines can be difficult when people do not know which pharma
 - Medicine search by name and category
 - In-stock availability filtering
 - Location-aware **Find Nearby Pharmacies** search (on-demand GPS via `expo-location`, Haversine distance in km, `5 km` / `10 km` / `25 km` radius chips, **Nearest first** vs. **Lowest price first** sorting, and external **Get Directions** via Google Maps)
-- Pharmacy location, contact information, and clear **Estimated price** / **Estimated stock** indicators for prototype data
+- Pharmacy location, contact information, and clear **Estimated price** / **Estimated stock** indicators for prototype data *(not all pharmacies or inventory counts are real-time verified — see Known Limitations)*
 - Cross-pharmacy price comparison (sorted lowest to highest)
 - Pharmacy medicine catalog & inventory management (add, price update, exact stock update, remove)
 - Atomic medicine reservation requests (create, approve, reject, cancel)
@@ -27,10 +38,11 @@ Finding specific medicines can be difficult when people do not know which pharma
 
 ## Technologies
 
-- **Backend:** Java 25, built-in JDK `com.sun.net.httpserver.HttpServer`, Gson 2.11.0, Maven Wrapper (`mvnw` / `mvnw.cmd`)
-- **Database:** Supabase PostgreSQL 17 over SSL via PostgreSQL JDBC (`42.7.4`)
-- **Mobile Frontend:** React Native (`0.88.2`), Expo (`~58.1.4`), TypeScript (`~6.0.3`), React Navigation, `expo-secure-store`, `expo-location` (`~58.0.24`)
-- **Testing:** JUnit 5 (`5.11.4`), Core Java OOP integration suite (`com.medfinder.test.Main`), TypeScript (`tsc --noEmit`), Expo Android export
+- **Hosted API (Edge Function):** Supabase Edge Functions (`supabase/functions/medfinder-api/`, Deno / TypeScript), PostgREST, PostgreSQL RPC functions (`service_role` only)
+- **Java Backend (Local Dev / Coursework):** Java 25, built-in JDK `com.sun.net.httpserver.HttpServer`, Gson 2.11.0, Maven Wrapper (`mvnw` / `mvnw.cmd`)
+- **Database:** Supabase PostgreSQL 17 over SSL via PostgreSQL JDBC (`42.7.4`), with Row-Level Security (RLS)
+- **Mobile Frontend:** React Native (`0.88.2`), Expo (`~58.1.4`), TypeScript (`~6.0.3`), React Navigation, `expo-secure-store`, `expo-location` (`~58.0.24`), EAS Build (`mobile/eas.json`)
+- **Testing:** Deno test (`supabase/functions/medfinder-api/index.test.ts`), JUnit 5 (`5.11.4`), Core Java OOP integration suite (`com.medfinder.test.Main`), TypeScript (`tsc --noEmit`), Expo Android export
 
 ---
 
@@ -51,7 +63,11 @@ Finding specific medicines can be difficult when people do not know which pharma
 MedFinder/
 ├── pom.xml                               # Maven configuration (Java 25, JDBC, Gson, JUnit 5)
 ├── mvnw / mvnw.cmd                       # Maven Wrapper scripts
+├── CONTRIBUTING.md                       # Branch strategy, assignments, and PR workflow
 ├── .env.example                          # Environment variable template (no real secrets)
+├── supabase/
+│   ├── config.toml                       # Edge Function config (verify_jwt = false)
+│   └── functions/medfinder-api/          # Hosted Deno/TypeScript API (index, router, auth, db, errors, tests)
 ├── src/
 │   ├── com/medfinder/
 │   │   ├── api/                          # ApiServer (JDK HttpServer), HttpHelper, ApiExecutorFactory
@@ -70,6 +86,7 @@ MedFinder/
 ├── mobile/                               # Expo React Native TypeScript mobile application
 │   ├── package.json
 │   ├── app.json
+│   ├── eas.json                          # EAS Build profiles (development, preview APK, production)
 │   └── src/
 │       ├── auth/                         # AuthContext and expo-secure-store token persistence
 │       ├── components/                   # Reusable UI components
@@ -84,7 +101,8 @@ MedFinder/
     ├── database-design/                  # schema.sql, migrations/001_add_prototype_seed_support.sql, design notes
     ├── data-research/                    # Prototype seed CSVs (170 pharmacies, 40 medicines, 1,700 inventory rows)
     ├── presentation/                     # Final presentation and individual defense guides
-    └── security/                         # Security audit report and remediation plan
+    ├── security/                         # Security audit report and remediation plan
+    └── supabase-migration/               # Stage M1/M2 migration audits, SQL drafts, and validation reports
 ```
 
 ---
@@ -129,7 +147,7 @@ The REST API requires `API_TOKEN_SECRET` (a random secret of at least 32 charact
 - `API_TOKEN_TTL_SECONDS` — Token lifetime in seconds (default: `3600`)
 
 ### Start `ApiServer` (Windows PowerShell)
-From `C:\Users\ZIYAD\Desktop\MedFinder`:
+From the repository root:
 
 ```powershell
 # Ensure API_TOKEN_SECRET is set in .env or in the current PowerShell session:
@@ -151,6 +169,20 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8080/api/health"
 ```
 
 Expected response includes `"status": "UP"`.
+
+### Hosted Supabase Edge Function (`medfinder-api`)
+Hosted mobile `preview` and `production` builds target the deployed Edge Function URL configured in `mobile/eas.json` and `mobile/src/services/apiConfig.ts`:
+
+```text
+https://tdiynosmwyymepalvvdn.supabase.co/functions/v1/medfinder-api
+```
+
+In `supabase/functions/medfinder-api/index.ts`, the Edge Function reads these server-side environment variables (never expose values in client code or Git):
+- `SUPABASE_URL` *(required)*
+- `SUPABASE_SERVICE_ROLE_KEY` *(required)*
+- `API_TOKEN_SECRET` *(required, minimum 32 bytes)*
+- `API_TOKEN_TTL_SECONDS` *(optional, default `3600`)*
+- `API_ALLOWED_ORIGINS` *(optional, default `*`)*
 
 ---
 
@@ -193,6 +225,20 @@ Expected response includes `"status": "UP"`.
 
 ---
 
+## Building the Hosted Android Preview APK (EAS Build)
+
+`mobile/eas.json` defines an internal Android APK `preview` profile (`distribution: "internal"`, `android.buildType: "apk"`) configured with `EXPO_PUBLIC_API_URL` pointing to the deployed Supabase Edge Function (`https://tdiynosmwyymepalvvdn.supabase.co/functions/v1/medfinder-api`). The Android package ID in `mobile/app.json` is `com.medfinder.mobile`.
+
+From `mobile/` (requires an Expo account authenticated with EAS CLI `>= 16.0.0`):
+
+```powershell
+eas build --platform android --profile preview
+```
+
+Install the resulting APK on an Android device for testing or presentation. No local Java backend or USB reverse forwarding is needed when using the hosted `preview` APK.
+
+---
+
 ## Main Application Workflows
 
 ### Customer Workflow
@@ -223,12 +269,21 @@ Expected response includes `"status": "UP"`.
 
 ## Testing
 
+### Supabase Edge Function Deno Tests
+From the repository root (requires Deno installed; no production database access required):
+
+```powershell
+deno test supabase/functions/medfinder-api/index.test.ts
+```
+
 ### Backend JUnit 5 Suite
-From the repository root (`API_TOKEN_SECRET` and `.env` must be configured):
+From the repository root (`API_TOKEN_SECRET` and `.env` must be configured with a reachable test database):
 
 ```powershell
 .\mvnw.cmd test
 ```
+
+> **Note:** `pom.xml` sets `<maven.compiler.release>25</maven.compiler.release>`. In the documented M2 Step 10 test run, `42/42` tests passed on **JDK 22** using a Java 22 compiler-release override against a disposable local PostgreSQL 17 cluster. Running directly with Java 25 has not been verified locally.
 
 ### Core Java OOP Integration Suite
 From the repository root:
@@ -248,6 +303,19 @@ npx tsc --noEmit
 npx expo export --platform android --output-dir .expo-export-tmp
 Remove-Item -Recurse -Force .expo-export-tmp
 ```
+
+---
+
+## Known Limitations and Verification Status
+
+- **Prototype & simulated data (not real-time verified):** The 170 seeded prototype pharmacies use real geocoded Addis Ababa coordinates, but their prices and stock quantities are simulated estimates flagged with `is_prototype = TRUE` and `is_estimated = TRUE`. Prototype accounts are blocked from login. Do not treat prototype inventory counts or prices as live pharmacy offers.
+- **Pharmacy profile editing (not implemented):** `PharmacyProfileScreen` displays only account-level fields (`userId`, `username`, `email`, `role`) returned at login. There is no API endpoint to view or edit pharmacy name, address, phone number, or opening hours after registration.
+- **Coordinates for newly registered pharmacies (not implemented):** `PharmacyRegisterScreen` and `rpc_register_pharmacy` do not capture `latitude` or `longitude`. Newly registered pharmacies have `NULL` coordinates, so they are excluded from GPS nearby radius search (`rpc_search_nearby_medicines`) and do not display the **Get Directions** button.
+- **Registration UI verification status:** Customer and pharmacy registration endpoints (`POST /api/auth/register/customer`, `POST /api/auth/register/pharmacy`) were verified against the hosted Edge Function, and login, search, category, nearby GPS, directions, inventory, and reservation flows were exercised on a physical Android device (see `docs/supabase-migration/stage-m2/`). Separate on-device UI tap-through of the registration forms was not logged in the M2 device reports.
+- **No distributed rate limiting on Edge Function:** Unlike Java's single-JVM `RateLimiter`, stateless Deno isolates do not enforce cross-isolate `429` rate limiting on auth routes.
+- **Reservation screen labels:** Customer and pharmacy reservation lists/details currently display numeric identifiers (`Pharmacy #ID`, `Customer #ID`, `Medicine #ID`) rather than resolved names.
+- **Java 25 local verification:** `pom.xml` targets Java 25, while historical `42/42` Maven test evidence ran on JDK 22 against a disposable local PostgreSQL 17 instance.
+- **Mobile display name:** `mobile/app.json` currently sets `"name": "mobile"` (Android package `com.medfinder.mobile`).
 
 ---
 
@@ -272,7 +340,9 @@ Remove-Item -Recurse -Force .expo-export-tmp
 
 ## Project Status
 
-Backend REST API (`42/42` JUnit tests), Supabase PostgreSQL integration (with `170` prototype pharmacies, `40` medicines, and `1,700` estimated inventory records), security hardening, and Expo React Native mobile application (`0` TypeScript errors, `886`-module Android export, tested on a physical Android device) are complete.
+- **Verified working (hosted Edge Function + physical Android device):** Customer/pharmacy login, medicine search, category filtering, in-stock filtering, price comparison, GPS nearby search and Google Maps directions (for geocoded prototype pharmacies), pharmacy inventory CRUD (add, update price, update stock, remove), and reservation lifecycle (create, cancel, approve with atomic stock deduction, reject).
+- **Partially implemented / limited:** Pharmacy profile viewing/editing, coordinates on newly registered pharmacies, cross-isolate Edge Function rate limiting, and separate on-device registration form UI verification (see **Known Limitations and Verification Status** above).
+- **Historical automated evidence on `origin/dev`:** `42/42` Maven JUnit 5 tests (JDK 22 override + disposable local PostgreSQL 17), `5/5` Deno Edge Function tests (local mocks), and `0` TypeScript errors on the mobile app.
 
 ## Course Information
 
