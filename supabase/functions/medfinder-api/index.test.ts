@@ -639,6 +639,85 @@ Deno.test("PostgREST Wire Format: RPC calls, headers, and PgError mapping", asyn
   }
 });
 
+Deno.test("PostgREST URL: Medicine search regex stays within one filter", async () => {
+  const originalFetch = globalThis.fetch;
+  const urls: URL[] = [];
+
+  globalThis.fetch = ((input: string | URL | Request) => {
+    const rawUrl = typeof input === "string"
+      ? input
+      : input instanceof URL
+      ? input.toString()
+      : input.url;
+    urls.push(new URL(rawUrl));
+    return Promise.resolve(new Response("[]", { status: 200 }));
+  }) as typeof fetch;
+
+  try {
+    const client = createPostgrestDbClient(
+      "https://proj.supabase.co",
+      "unused-test-key",
+    );
+    const cases = [
+      { name: "amoxicillin", filter: "imatch.amoxicillin" },
+      { name: "AmOxIcIlLiN 500mg", filter: "imatch.AmOxIcIlLiN 500mg" },
+      { name: "tablet,coated", filter: "imatch.tablet,coated" },
+      { name: "tablet (coated)", filter: String.raw`imatch.tablet \(coated\)` },
+      { name: "vitamin.c", filter: String.raw`imatch.vitamin\.c` },
+      { name: "dose:500mg", filter: "imatch.dose:500mg" },
+      { name: 'quote"mark', filter: 'imatch.quote"mark' },
+      {
+        name: String.raw`back\slash`,
+        filter: String.raw`imatch.back\\slash`,
+      },
+      {
+        name: String.raw`combo,(east).drug"X\Y&or=(pharmacy_id.eq.1)`,
+        filter: String
+          .raw`imatch.combo,\(east\)\.drug"X\\Y&or=\(pharmacy_id\.eq\.1\)`,
+      },
+      { name: "literal*%_", filter: String.raw`imatch.literal\*%_` },
+      {
+        name: "meta.*+?^$|[]{}()",
+        filter: String.raw`imatch.meta\.\*\+\?\^\$\|\[\]\{\}\(\)`,
+      },
+    ];
+
+    for (const testCase of cases) {
+      await client.searchMedicinesByName(testCase.name);
+      const url = urls[urls.length - 1];
+      assertEquals(url.pathname, "/rest/v1/inventory");
+      assertEquals(
+        [...url.searchParams.keys()].sort().join("|"),
+        "medicines.medicine_name|order|select",
+      );
+      assertEquals(
+        url.searchParams.getAll("medicines.medicine_name").length,
+        1,
+      );
+      assertEquals(
+        url.searchParams.get("medicines.medicine_name"),
+        testCase.filter,
+      );
+      assertEquals(url.searchParams.get("order"), "price.asc");
+    }
+
+    await client.findUserForLogin(String.raw`user,(west).email"slash\value`);
+    const loginUrl = urls[urls.length - 1];
+    assertEquals(loginUrl.pathname, "/rest/v1/users");
+    assertEquals(
+      loginUrl.searchParams.get("or"),
+      String
+        .raw`(username.ilike."user,(west).email\"slash\\\\value",email.ilike."user,(west).email\"slash\\\\value")`,
+    );
+    assertEquals(
+      [...loginUrl.searchParams.keys()].sort().join("|"),
+      "limit|or|select",
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 Deno.test("Security: Oversized body (413), malformed JSON (400), client ID override prevention, no secret leaks", async () => {
   const db = createMockDb();
   const handler = createMedfinderHandler({ db, tokenSecretBytes: TEST_SECRET });
