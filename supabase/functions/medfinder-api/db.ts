@@ -177,6 +177,10 @@ function escapePostgrestLike(raw: string): string {
   return raw.replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_").replace(/\*/g, "\\*");
 }
 
+function escapePostgresRegexLiteral(raw: string): string {
+  return raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function quotePostgrestFilterValue(val: string): string {
   const escaped = val.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   return `"${escaped}"`;
@@ -428,9 +432,11 @@ export function createPostgrestDbClient(supabaseUrl: string, serviceRoleKey: str
     },
 
     async searchMedicinesByName(name: string) {
-      const pattern = encodeURIComponent(`*${escapePostgrestLike(name.trim())}*`);
+      const pattern = encodeURIComponent(
+        escapePostgresRegexLiteral(name.trim()),
+      );
       const rows = await request<RawInventoryJoinedRow[]>(
-        `/inventory?select=${INVENTORY_SEARCH_SELECT}&medicines.medicine_name=ilike.${pattern}&order=price.asc`,
+        `/inventory?select=${INVENTORY_SEARCH_SELECT}&medicines.medicine_name=imatch.${pattern}&order=price.asc`,
       );
       return rows.map(mapJoinedToSearchResult);
     },
