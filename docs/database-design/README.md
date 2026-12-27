@@ -8,11 +8,11 @@ This document describes the PostgreSQL 17 schema in [schema.sql](schema.sql) for
 
 | Table | Purpose |
 | :--- | :--- |
-| `users` | Stores common authentication and account fields (`user_id`, `username`, `email`, `password_hash`, `role`, `created_at`). Enforces case-insensitive uniqueness on `username` and `email`. |
+| `users` | Stores common authentication and account fields (`user_id`, `username`, `email`, `password_hash`, `role`, `is_prototype`, `created_at`). Enforces case-insensitive uniqueness on `username` and `email`. |
 | `customer_profiles` | One-to-one extension of `users` for `CUSTOMER` accounts, storing `phone_number` and `address`. |
-| `pharmacies` | Stores pharmacy profile and public contact details (`pharmacy_name`, `address`, `phone_number`, `email`, `opening_hours`), linked one-to-one to a `PHARMACY` user via `user_id`. |
-| `medicines` | Shared catalog of medicines (`medicine_name`, `description`, `category`, `manufacturer`) without pharmacy-specific pricing or stock. |
-| `inventory` | Join/stock table connecting `pharmacies` and `medicines`. Stores each pharmacy's `price`, `quantity_available`, and `updated_at`. |
+| `pharmacies` | Stores pharmacy profile, contact details, coordinates, and source metadata (`pharmacy_name`, `address`, `phone_number`, `secondary_phone`, `email`, `opening_hours`, `latitude`, `longitude`, `source_url`, `external_id`, `is_prototype`), linked one-to-one to a `PHARMACY` user via `user_id`. |
+| `medicines` | Shared catalog of medicines (`medicine_name`, `description`, `category`, `manufacturer`, `external_code`, `is_prototype`) without pharmacy-specific pricing or stock. |
+| `inventory` | Join/stock table connecting `pharmacies` and `medicines`. Stores each pharmacy's `price`, `quantity_available`, `is_estimated`, `generated_at`, and `updated_at`. |
 | `reservations` | Stores customer medicine reservation requests directed to a specific pharmacy, tracking `status` (`PENDING`, `APPROVED`, `REJECTED`, `CANCELLED`) and timestamps. |
 | `reservation_items` | Line items inside a reservation (`medicine_id`, `quantity`, `unit_price`), preserving the price at the time the reservation was placed. |
 
@@ -60,12 +60,22 @@ This document describes the PostgreSQL 17 schema in [schema.sql](schema.sql) for
 ## 4. Indexing & Search / Price Comparison Support
 
 - **Medicine search by name / category:** `idx_medicines_name_lower` and `idx_medicines_category_lower` support case-insensitive searches (`WHERE LOWER(m.medicine_name) LIKE LOWER(?)`).
+- **Nearby coordinate filtering:** Partial index `idx_pharmacies_coords` on `(latitude, longitude) WHERE latitude IS NOT NULL AND longitude IS NOT NULL` accelerates bounding/nearby queries, with `CHECK` constraints enforcing valid WGS84 ranges (`latitude` in `[-90, 90]`, `longitude` in `[-180, 180]`).
+- **Prototype / estimated metadata indexes:** `idx_pharmacies_is_prototype` and `idx_inventory_is_estimated` allow filtering or labeling prototype listings (`is_prototype`) and indicative seeded stock/prices (`is_estimated`, `generated_at`).
 - **In-stock price comparison:** Joining `medicines m` → `inventory i` → `pharmacies p` with `WHERE LOWER(TRIM(m.medicine_name)) = LOWER(TRIM(?)) AND i.quantity_available > 0 ORDER BY i.price ASC` uses the partial index `idx_inventory_medicine_price` to return pharmacies sorted from lowest to highest price along with `pharmacy_name`, `address`, `phone_number`, `price`, and `quantity_available`.
 - **No redundant indexes:** `uq_inventory_pharmacy_medicine (pharmacy_id, medicine_id)` already covers `pharmacy_id` queries, and `uq_reservation_items_res_med (reservation_id, medicine_id)` already covers `reservation_id` queries, so separate single-column indexes are omitted.
 
 ---
 
-## 5. Safe Reservation Approval, Concurrency & Timestamp Handling
+## 5. Supabase RLS, RPC Functions, and Dual-Backend Note
+
+- **Row Level Security (RLS):** On Supabase PostgreSQL, direct client table access is restricted via RLS; the `medfinder-api` Edge Function authenticates callers with signed bearer tokens and uses server-side PostgREST/RPC calls scoped by verified `user_id`, `role`, and owned `pharmacy_id`.
+- **Atomic RPC functions:** Multi-step state transitions exposed to the Edge Function (`rpc_register_customer`, `rpc_register_pharmacy`, `rpc_search_nearby_medicines`, `rpc_create_reservation`, `rpc_approve_reservation`, `rpc_reject_reservation`, `rpc_cancel_reservation`) execute inside PostgreSQL transactions so reservation creation, approval, rejection, and cancellation preserve stock integrity.
+- **Read-only verification:** Use [verify_schema_readonly.sql](verify_schema_readonly.sql) (strictly `SELECT`-only) to inspect table columns, constraints, and indexes in a local or staging PostgreSQL instance.
+
+---
+
+## 6. Safe Reservation Approval, Concurrency & Timestamp Handling
 
 ### Transaction & Row-Locking Rules (Enforced in Java)
 Ordinary SQL constraints cannot validate multi-row business rules or prevent concurrent overselling. The Java/JDBC layer must approve reservations inside a transaction (`connection.setAutoCommit(false)`):
