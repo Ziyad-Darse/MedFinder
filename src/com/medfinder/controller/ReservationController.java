@@ -189,7 +189,8 @@ public class ReservationController implements HttpHandler {
             try {
                 statusFilter = ReservationStatus.valueOf(statusParam.trim().toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException e) {
-                throw new ApiException(400, "Invalid reservation status filter.");
+                throw new ApiException(400,
+                        "Invalid reservation status filter. Allowed values: PENDING, APPROVED, REJECTED, CANCELLED.");
             }
         }
 
