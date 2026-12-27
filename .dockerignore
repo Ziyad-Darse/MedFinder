@@ -1,0 +1,21 @@
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+
+# Version control & editor files
+.git
+.gitignore
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local build outputs & logs
+target/
+*.log
+
+# Non-backend directories
+mobile/
+docs/

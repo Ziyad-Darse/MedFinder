@@ -1,0 +1,6 @@
+# Local Supabase configuration for MedFinder Edge Functions.
+# medfinder-api uses custom HMAC-SHA256 bearer tokens and public endpoints,
+# so Supabase gateway JWT verification must be disabled.
+
+[functions.medfinder-api]
+verify_jwt = false
