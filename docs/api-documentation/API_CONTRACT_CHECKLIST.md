@@ -42,3 +42,7 @@ Verified directly against `ApiServer.java`, `HttpHelper.java`, `AuthController.j
 - **Reservation ownership & anti-impersonation:** **PASS** (`CreateReservationRequest` has no `customerId`; `ReservationController` derives `customerId` from `auth.getUserId()` and `pharmacyId` from `pharmacyRepository.findByOwnerUserId(auth.getUserId())`).
 - **No secrets, passwords, hashes, or real credentials in docs:** **PASS** (all examples use fictional placeholders).
 - **CORS & HTTP security headers:** **PASS** (`Access-Control-Allow-Methods: GET, POST, PATCH, DELETE, OPTIONS`, `Access-Control-Allow-Headers: Content-Type, Authorization`, configurable `API_ALLOWED_ORIGINS`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Cache-Control: no-store`, `Content-Type: application/json; charset=UTF-8`).
+## 3. Error Handling & Edge-Case Checks
+- Standardized error responses: PASS (invalid inputs, unauthorized access, and missing resources return consistent HTTP status codes 400, 401, 403, and 404 with clear JSON error messages).
+- Pagination & empty result handling: PASS (list and search endpoints return an empty array [] with HTTP 200 rather than errors when no matching medicines or pharmacies are found).
+- Input boundary validation: PASS (query parameters and request bodies reject empty strings, negative quantities, and out-of-range coordinates before reaching the database layer).
