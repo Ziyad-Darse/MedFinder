@@ -426,13 +426,18 @@ const styles = StyleSheet.create({
   summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
     gap: 12,
   },
   summaryLabel: {
     fontSize: 14,
     color: COLORS.textMuted,
+    flexShrink: 0,
   },
   summaryValue: {
+    flex: 1,
+    flexShrink: 1,
+    textAlign: 'right',
     fontSize: 14,
     fontWeight: '700',
     color: COLORS.text,

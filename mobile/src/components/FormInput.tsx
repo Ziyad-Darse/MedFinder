@@ -32,6 +32,10 @@ export function FormInput({
           style={[styles.input, style]}
           placeholderTextColor="#94A3B8"
           secureTextEntry={isPassword && hidden}
+          accessibilityLabel={rest.accessibilityLabel ?? label}
+          accessibilityState={{
+            disabled: rest.editable === false,
+          }}
           {...rest}
         />
         {isPassword ? (

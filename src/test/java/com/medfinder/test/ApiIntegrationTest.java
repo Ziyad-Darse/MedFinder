@@ -36,7 +36,7 @@ class ApiIntegrationTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         apiServer = new ApiServer("127.0.0.1", 0, TestDatabaseSupport.TEST_SECRET, 3600L);
         apiServer.start();
         port = apiServer.getPort();

@@ -48,9 +48,10 @@ Both backends share the same 23-route REST contract, `PBKDF2WithHmacSHA256` pass
 
 ## Prerequisites
 
-- **Java JDK 25** (`java -version` should report 25)
+- **Java JDK 25** (configured in `pom.xml`); note that local verification in this workspace ran on **JDK 22** using `-Dmaven.compiler.release=22`
 - **Maven Wrapper** (included in the repository: `mvnw.cmd` on Windows, `./mvnw` on macOS/Linux — no global Maven installation required)
-- **Node.js and npm** (for the Expo mobile project under `mobile/`)
+- **Node.js `>= 22.6` (Node 24 LTS recommended) and npm** (for the Expo mobile project under `mobile/` and built-in `node --test` TypeScript stripping)
+- **Deno** (optional, for running the mocked `supabase/functions/medfinder-api/index.test.ts` suite offline)
 - **Supabase PostgreSQL** project (Session Pooler host, port, database name, user, and password)
 - **Physical Android phone** with **USB Debugging** enabled and **Expo Go** (compatible with Expo SDK 58) installed from Google Play Store
 - **Android SDK `platform-tools` (`adb`)** on the host machine for USB reverse port forwarding
@@ -277,11 +278,59 @@ deno test supabase/functions/medfinder-api/index.test.ts
 ```
 
 ### Backend JUnit 5 Suite
-From the repository root (`API_TOKEN_SECRET` and `.env` must be configured with a reachable test database):
+The database-backed JUnit tests require a disposable PostgreSQL database on the local machine. They run in an isolated database mode and do not use the application's `DB_*` environment variables or `.env` file. Hosted databases, including Supabase, are rejected. If no `MEDFINDER_TEST_DB_*` variables are set, database-backed JUnit tests skip cleanly so ordinary unit tests still run offline; if any `MEDFINDER_TEST_DB_*` variable is configured, verification fails closed.
+
+1. Install PostgreSQL locally. Before running any setup command that changes a database, compare the local cluster's system identifier with the server reached over loopback. Replace the data-directory path with the one for the local PostgreSQL instance:
+   ```powershell
+   $pgDataDirectory = "C:\Program Files\PostgreSQL\17\data"
+   $controlOutput = & pg_controldata -D $pgDataDirectory
+   if ($LASTEXITCODE -ne 0) { throw "Could not read the local PostgreSQL cluster identity." }
+   $identifierMatch = $controlOutput | Select-String -Pattern 'Database system identifier:\s*(\d+)'
+   if (-not $identifierMatch) { throw "Could not find the local PostgreSQL system identifier." }
+   $localSystemIdentifier = $identifierMatch.Matches[0].Groups[1].Value
+   $serverSystemIdentifierOutput = & psql --no-psqlrc --quiet --tuples-only --no-align `
+     --host=127.0.0.1 --port=5432 --username=postgres --dbname=postgres `
+     --command="SELECT system_identifier::text FROM pg_control_system();"
+   if ($LASTEXITCODE -ne 0) { throw "Could not verify the loopback PostgreSQL cluster identity." }
+   $serverSystemIdentifier = ($serverSystemIdentifierOutput -join "").Trim()
+   if ($serverSystemIdentifier -ne $localSystemIdentifier) {
+     throw "The loopback PostgreSQL server is not the local cluster. No test database setup was performed."
+   }
+   ```
+   This comparison uses the local data directory, not the server address, so a loopback tunnel to another cluster fails before the setup commands below.
+2. Create a dedicated test role and database only after the identity comparison succeeds. These commands target loopback:
+   ```powershell
+   createuser --host=127.0.0.1 --port=5432 --username=postgres --pwprompt medfinder_test
+   createdb --host=127.0.0.1 --port=5432 --username=postgres --owner=medfinder_test medfinder_test
+   ```
+3. Apply the application schema to this disposable database:
+   ```powershell
+   psql --host=127.0.0.1 --port=5432 --username=medfinder_test --dbname=medfinder_test --file=docs/database-design/schema.sql
+   ```
+4. Create a local guard token and install the database identity marker as the local PostgreSQL administrator. The script requires the expected system identifier and exits before creating or changing the marker if it does not match:
+   ```powershell
+   $env:MEDFINDER_TEST_DB_GUARD_TOKEN = [guid]::NewGuid().ToString("N")
+   psql --host=127.0.0.1 --port=5432 --username=postgres --dbname=medfinder_test `
+     --set=expected_system_identifier="$localSystemIdentifier" `
+     --set=guard_token="$env:MEDFINDER_TEST_DB_GUARD_TOKEN" `
+     --file=src/test/resources/test-database-guard.sql
+   ```
+5. Configure the test-only connection in the current PowerShell session. Enter the local role's password; do not put these settings in `.env` or commit them:
+   ```powershell
+   $env:MEDFINDER_TEST_DB_HOST = "127.0.0.1"
+   $env:MEDFINDER_TEST_DB_PORT = "5432"
+   $env:MEDFINDER_TEST_DB_NAME = "medfinder_test"
+   $env:MEDFINDER_TEST_DB_USER = "medfinder_test"
+   $env:MEDFINDER_TEST_DB_PASSWORD = "<local test-role password>"
+   $env:MEDFINDER_TEST_DB_SYSTEM_IDENTIFIER = $localSystemIdentifier
+   ```
+6. Run the tests from the repository root:
 
 ```powershell
 .\mvnw.cmd test
 ```
+
+Maven Surefire forces isolated test mode for the entire test JVM. Every connection verifies the database name, login role, guard token, PostgreSQL server-side loopback address, and cluster system identifier against the value read from the local data directory before returning a connection to application code. The guard setup script also checks the expected cluster identifier before changing the marker. Do not configure these variables with hosted or production credentials or route the local port through a tunnel. The separately runnable `com.medfinder.test.DatabaseIntegrationTest` uses the same guard.
 
 > **Note:** `pom.xml` sets `<maven.compiler.release>25</maven.compiler.release>`. In the documented M2 Step 10 test run, `42/42` tests passed on **JDK 22** using a Java 22 compiler-release override against a disposable local PostgreSQL 17 cluster. Running directly with Java 25 has not been verified locally.
 
@@ -315,7 +364,7 @@ Remove-Item -Recurse -Force .expo-export-tmp
 - **No distributed rate limiting on Edge Function:** Unlike Java's single-JVM `RateLimiter`, stateless Deno isolates do not enforce cross-isolate `429` rate limiting on auth routes.
 - **Reservation screen labels:** Customer and pharmacy reservation lists/details currently display numeric identifiers (`Pharmacy #ID`, `Customer #ID`, `Medicine #ID`) rather than resolved names.
 - **Java 25 local verification:** `pom.xml` targets Java 25, while historical `42/42` Maven test evidence ran on JDK 22 against a disposable local PostgreSQL 17 instance.
-- **Mobile display name:** `mobile/app.json` currently sets `"name": "mobile"` (Android package `com.medfinder.mobile`).
+- **Mobile display name & package ID:** Production/preview builds use `com.medfinder.mobile`; local isolated Android demo mode (`docs/demo/LOCAL_ANDROID_DEMO.md`) uses a separate demo package ID and launcher name (`MedFinder Demo`). Check `mobile/app.config.js` for the dynamic configuration.
 
 ---
 
@@ -340,9 +389,11 @@ Remove-Item -Recurse -Force .expo-export-tmp
 
 ## Project Status
 
+- **Architecture & Dual-Backend Parity:** See [docs/architecture/DUAL_BACKEND_PARITY.md](docs/architecture/DUAL_BACKEND_PARITY.md) for the route-by-route parity between Java `ApiServer` and the hosted Supabase Edge Function (`medfinder-api`).
+- **Prototype Seed Status:** See [docs/data-research/prototype-seed/SEED_STATUS.md](docs/data-research/prototype-seed/SEED_STATUS.md) for the deployed schema/coordinate status and prototype data disclosures.
 - **Verified working (hosted Edge Function + physical Android device):** Customer/pharmacy login, medicine search, category filtering, in-stock filtering, price comparison, GPS nearby search and Google Maps directions (for geocoded prototype pharmacies), pharmacy inventory CRUD (add, update price, update stock, remove), and reservation lifecycle (create, cancel, approve with atomic stock deduction, reject).
 - **Partially implemented / limited:** Pharmacy profile viewing/editing, coordinates on newly registered pharmacies, cross-isolate Edge Function rate limiting, and separate on-device registration form UI verification (see **Known Limitations and Verification Status** above).
-- **Historical automated evidence on `origin/dev`:** `42/42` Maven JUnit 5 tests (JDK 22 override + disposable local PostgreSQL 17), `5/5` Deno Edge Function tests (local mocks), and `0` TypeScript errors on the mobile app.
+- **Automated offline test baseline (post-PR #15 and team integration):** Maven JUnit 5 (JDK 22 override; isolated DB-backed tests skip cleanly when no disposable local PostgreSQL test DB is configured), Deno Edge Function tests (local mocks), mobile TypeScript (`npx tsc --noEmit`), scoped Vitest (`apiConfig.test.ts`), and `node --test` suites (Node `>= 22.6`). See `docs/testing/QA_REPORT.md` for exact run counts.
 
 ## Course Information
 

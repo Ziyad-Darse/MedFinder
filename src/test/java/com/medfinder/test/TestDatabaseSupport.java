@@ -1,6 +1,5 @@
 package com.medfinder.test;
 
-import com.medfinder.api.ApiServer;
 import com.medfinder.config.DatabaseConnection;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
@@ -8,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Assumptions;
 
 final class TestDatabaseSupport {
@@ -15,24 +15,44 @@ final class TestDatabaseSupport {
     static final byte[] TEST_SECRET =
             "0123456789abcdef0123456789abcdef".getBytes(StandardCharsets.UTF_8);
 
+    private static final String TEST_ENV_PREFIX = "MEDFINDER_TEST_DB_";
+
     private TestDatabaseSupport() {
     }
 
-    static void assumeSupabaseReachable() {
-        boolean reachable = false;
-        try {
-            ApiServer.verifyDatabaseConnectivity();
-            reachable = true;
-        } catch (SQLException | RuntimeException ignored) {
-            reachable = false;
+    static void requireIsolatedTestDatabase() {
+        System.setProperty(DatabaseConnection.TEST_DATABASE_MODE_PROPERTY, "true");
+        boolean anyTestSettingConfigured = hasAnyIsolatedTestSetting(System.getenv());
+        Assumptions.assumeTrue(
+                anyTestSettingConfigured,
+                "Skipping database test: isolated local test database is not configured (set MEDFINDER_TEST_DB_*; see README.md).");
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            if (!connection.isValid(2)) {
+                throw new SQLException("The isolated test database did not pass its connectivity check.");
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Could not verify the isolated local test database. See README.md for setup instructions.", e);
         }
-        Assumptions.assumeTrue(reachable, "Skipping database test: Supabase PostgreSQL is unavailable.");
+    }
+
+    private static boolean hasAnyIsolatedTestSetting(Map<String, String> environment) {
+        for (Map.Entry<String, String> entry : environment.entrySet()) {
+            String key = entry.getKey();
+            String value = entry.getValue();
+            if (key != null && key.startsWith(TEST_ENV_PREFIX)
+                    && value != null && !value.trim().isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static void cleanupAndVerify(List<Integer> reservationIds,
                                  List<Integer> pharmacyIds,
                                  List<Integer> medicineIds,
                                  List<Integer> userIds) {
+        System.setProperty(DatabaseConnection.TEST_DATABASE_MODE_PROPERTY, "true");
         try (Connection conn = DatabaseConnection.getConnection()) {
             conn.setAutoCommit(false);
             try {

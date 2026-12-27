@@ -21,6 +21,12 @@ import { medicineService } from '../../services/medicineService';
 import { COLORS } from '../../theme/colors';
 import { MedicineSearchResultDto } from '../../types/api';
 import { CustomerStackParamList } from '../../types/navigation';
+import {
+  filterAndRankNearbyCategoryResults,
+  filterCategoryResults,
+  isValidCoordinate,
+  resolveNearbySearchTarget,
+} from '../../utils/nearbySearch';
 
 type Props = NativeStackScreenProps<CustomerStackParamList, 'MedicineSearch'>;
 
@@ -69,6 +75,9 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   const [activeCategory, setActiveCategory] = useState<string | null>(
     initialCategory
   );
+  const [nearbyCategory, setNearbyCategory] = useState<string | null>(null);
+  const [nearbySkippedMissingCoords, setNearbySkippedMissingCoords] =
+    useState<number>(0);
   const [comparedMedicine, setComparedMedicine] = useState<string | null>(null);
 
   const [results, setResults] = useState<MedicineSearchResultDto[]>([]);
@@ -98,10 +107,18 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   };
 
   const lastRequestKeyRef = useRef<string | null>(null);
-  const sortedResults = useMemo(
-    () => sortMedicineResults(results, sortBy),
-    [results, sortBy]
+  const lastCoordsRef = useRef<{ latitude: number; longitude: number } | null>(
+    null
   );
+  const previousModeRef = useRef<SearchMode>('name');
+  const previousSortByRef = useRef<SortOption>('price');
+  const sortedResults = useMemo(() => {
+    const visibleItems = filterCategoryResults(
+      results,
+      mode === 'category' && inStockOnly
+    );
+    return sortMedicineResults(visibleItems, sortBy);
+  }, [results, mode, inStockOnly, sortBy]);
 
   const runCategorySearch = useCallback(async (category: string) => {
     const reqKey = `category:${category.toLowerCase()}`;
@@ -114,6 +131,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('category');
     setSortBy('price');
     setActiveCategory(category);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
     try {
@@ -167,6 +186,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('name');
     setSortBy('price');
     setActiveCategory(null);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
 
@@ -189,16 +210,22 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     }
   };
 
-  const handleNearbySearch = async (radiusOverride?: number) => {
-    const trimmed = query.trim();
-    if (!trimmed) {
+  const handleNearbySearch = async (
+    radiusOverride?: number,
+    options: { reuseCachedCoords?: boolean } = {}
+  ) => {
+    const target = resolveNearbySearchTarget(
+      query,
+      activeCategory ?? nearbyCategory
+    );
+    if (target.kind === 'missing') {
       showError(
-        'Please enter a medicine name before searching nearby pharmacies.',
+        'Please enter a medicine name or select a category before searching nearby pharmacies.',
         'validation'
       );
       return;
     }
-    if (trimmed.length > 100) {
+    if (target.kind === 'name' && target.query.length > 100) {
       showError(
         'Medicine search name must not exceed 100 characters.',
         'validation'
@@ -210,40 +237,53 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     }
 
     const effectiveRadius = radiusOverride ?? radiusKm;
+    const cachedCoords = options.reuseCachedCoords
+      ? lastCoordsRef.current
+      : null;
     Keyboard.dismiss();
     clearError();
-    setIsLocating(true);
 
     let locationResolved = false;
     try {
-      const servicesEnabled = await Location.hasServicesEnabledAsync();
-      if (!servicesEnabled) {
-        showError(
-          'Location services are disabled. Enable GPS to find nearby pharmacies, or use ordinary search above.',
-          'location'
-        );
-        return;
-      }
+      let latitude: number;
+      let longitude: number;
 
-      const permission = await Location.requestForegroundPermissionsAsync();
-      if (permission.status !== 'granted') {
-        showError(
-          'Location permission was denied. You can still search medicines and compare prices above.',
-          'location'
-        );
-        return;
-      }
+      if (cachedCoords && isValidCoordinate(cachedCoords.latitude, cachedCoords.longitude)) {
+        latitude = cachedCoords.latitude;
+        longitude = cachedCoords.longitude;
+      } else {
+        setIsLocating(true);
+        const servicesEnabled = await Location.hasServicesEnabledAsync();
+        if (!servicesEnabled) {
+          showError(
+            'Location services are disabled. Enable GPS to find nearby pharmacies, or use ordinary search above.',
+            'location'
+          );
+          return;
+        }
 
-      const position = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
-      const { latitude, longitude } = position.coords;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-        showError(
-          'Unable to determine your current coordinates. Please try again or use ordinary search.',
-          'location'
-        );
-        return;
+        const permission = await Location.requestForegroundPermissionsAsync();
+        if (permission.status !== 'granted') {
+          showError(
+            'Location permission was denied. You can still search medicines and compare prices above.',
+            'location'
+          );
+          return;
+        }
+
+        const position = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        latitude = position.coords.latitude;
+        longitude = position.coords.longitude;
+        if (!isValidCoordinate(latitude, longitude)) {
+          showError(
+            'Unable to determine your current coordinates. Please try again or use ordinary search.',
+            'location'
+          );
+          return;
+        }
+        lastCoordsRef.current = { latitude, longitude };
       }
 
       locationResolved = true;
@@ -252,18 +292,42 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       setMode('nearby');
       setSortBy('nearest');
       setRadiusKm(effectiveRadius);
-      setActiveCategory(null);
       setComparedMedicine(null);
       setPreviousResults(null);
-      lastRequestKeyRef.current = `nearby:${effectiveRadius}:${trimmed.toLowerCase()}`;
 
-      const data = await medicineService.searchNearbyByCoordinates(
-        trimmed,
-        latitude,
-        longitude,
-        effectiveRadius
+      if (target.kind === 'name') {
+        setActiveCategory(null);
+        setNearbyCategory(null);
+        setNearbySkippedMissingCoords(0);
+        lastRequestKeyRef.current = `nearby:name:${effectiveRadius}:${target.query.toLowerCase()}`;
+
+        const data = await medicineService.searchNearbyByCoordinates(
+          target.query,
+          latitude,
+          longitude,
+          effectiveRadius
+        );
+        setResults(data);
+        setHasSearched(true);
+        return;
+      }
+
+      setActiveCategory(target.category);
+      setNearbyCategory(target.category);
+      lastRequestKeyRef.current = `nearby:category:${effectiveRadius}:${target.category.toLowerCase()}`;
+
+      const categoryData = await medicineService.searchByCategory(
+        target.category
       );
-      setResults(data);
+      const { results: nearbyResults, skippedMissingCoordinates } =
+        filterAndRankNearbyCategoryResults(
+          categoryData,
+          latitude,
+          longitude,
+          effectiveRadius
+        );
+      setNearbySkippedMissingCoords(skippedMissingCoordinates);
+      setResults(nearbyResults);
       setHasSearched(true);
     } catch (error) {
       lastRequestKeyRef.current = null;
@@ -291,6 +355,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     }
 
     lastRequestKeyRef.current = reqKey;
+    previousModeRef.current = mode;
+    previousSortByRef.current = sortBy;
     setPreviousResults(results);
     setIsLoading(true);
     clearError();
@@ -321,6 +387,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('name');
     setSortBy('price');
     setActiveCategory(null);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
     setResults([]);
@@ -331,7 +399,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   const handleBackFromCompare = () => {
     lastRequestKeyRef.current = null;
     setComparedMedicine(null);
-    setMode(activeCategory ? 'category' : 'name');
+    setMode(previousModeRef.current);
+    setSortBy(previousSortByRef.current);
     if (previousResults) {
       setResults(previousResults);
       setPreviousResults(null);
@@ -352,9 +421,9 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       setIsRefreshing(false);
       return;
     }
-    if (mode === 'nearby' && query.trim().length > 0) {
+    if (mode === 'nearby' && (query.trim().length > 0 || nearbyCategory)) {
       setIsRefreshing(true);
-      await handleNearbySearch();
+      await handleNearbySearch(radiusKm, { reuseCachedCoords: false });
       setIsRefreshing(false);
       return;
     }
@@ -429,17 +498,47 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         </Pressable>
 
         <View style={styles.filterRow}>
-          <Text style={styles.filterLabel}>In-stock only</Text>
+          <View style={styles.filterLabelWrap}>
+            <Text
+              style={[
+                styles.filterLabel,
+                mode === 'nearby' && styles.filterLabelDisabled,
+              ]}
+            >
+              In-stock only
+            </Text>
+            {mode === 'nearby' ? (
+              <Text style={styles.filterHint}>
+                Always on in nearby mode
+              </Text>
+            ) : null}
+          </View>
           <Switch
-            value={inStockOnly}
+            value={mode === 'nearby' ? true : inStockOnly}
+            disabled={mode === 'nearby'}
             onValueChange={(nextVal) => {
               setInStockOnly(nextVal);
               if (mode === 'name' && query.trim().length > 0) {
                 void handleNameSearch(nextVal);
               }
             }}
+            accessibilityLabel={
+              mode === 'nearby'
+                ? 'In-stock only (always enabled in nearby search)'
+                : 'Filter to in-stock medicines only'
+            }
+            accessibilityState={{
+              checked: mode === 'nearby' ? true : inStockOnly,
+              disabled: mode === 'nearby',
+            }}
             trackColor={{ false: COLORS.border, true: COLORS.primaryBorder }}
-            thumbColor={inStockOnly ? COLORS.primary : '#F1F5F9'}
+            thumbColor={
+              mode === 'nearby'
+                ? '#94A3B8'
+                : inStockOnly
+                  ? COLORS.primary
+                  : '#F1F5F9'
+            }
           />
         </View>
 
@@ -486,11 +585,24 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         {mode === 'nearby' ? (
           <View style={styles.nearbyBanner}>
             <View style={styles.nearbyBannerTop}>
-              <Text style={styles.contextText}>
-                Nearby within {radiusKm} km
+              <Text style={styles.contextText} numberOfLines={1}>
+                {nearbyCategory
+                  ? `Nearby within ${radiusKm} km • ${nearbyCategory}`
+                  : `Nearby within ${radiusKm} km`}
               </Text>
-              <Pressable onPress={handleClearSearch}>
-                <Text style={styles.contextLink}>General Search</Text>
+              <Pressable
+                onPress={() => {
+                  if (nearbyCategory) {
+                    lastRequestKeyRef.current = null;
+                    void runCategorySearch(nearbyCategory);
+                  } else {
+                    handleClearSearch();
+                  }
+                }}
+              >
+                <Text style={styles.contextLink}>
+                  {nearbyCategory ? 'All in Category' : 'General Search'}
+                </Text>
               </Pressable>
             </View>
             <View style={styles.radiusRow}>
@@ -499,13 +611,16 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
                   key={r}
                   onPress={() => {
                     if (r !== radiusKm) {
-                      void handleNearbySearch(r);
+                      void handleNearbySearch(r, { reuseCachedCoords: true });
                     }
                   }}
                   style={[
                     styles.radiusChip,
                     radiusKm === r && styles.radiusChipActive,
                   ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Search within ${r} kilometers`}
+                  accessibilityState={{ selected: radiusKm === r }}
                 >
                   <Text
                     style={[
@@ -517,6 +632,18 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
                   </Text>
                 </Pressable>
               ))}
+              <Pressable
+                onPress={() => {
+                  void handleNearbySearch(radiusKm, {
+                    reuseCachedCoords: false,
+                  });
+                }}
+                style={styles.refreshLocChip}
+                accessibilityRole="button"
+                accessibilityLabel="Refresh GPS location for nearby search"
+              >
+                <Text style={styles.refreshLocChipText}>Refresh GPS</Text>
+              </Pressable>
             </View>
           </View>
         ) : null}
@@ -605,7 +732,13 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
                     {mode === 'compare'
                       ? 'No pharmacies currently have this medicine in stock.'
                       : mode === 'nearby'
-                      ? `No in-stock pharmacies found within ${radiusKm} km. Try a wider radius or ordinary search.`
+                      ? nearbyCategory && nearbySkippedMissingCoords > 0
+                        ? `No in-stock ${nearbyCategory} pharmacies with valid location coordinates were found within ${radiusKm} km. Try a wider radius or view all in category.`
+                        : nearbyCategory
+                        ? `No in-stock ${nearbyCategory} pharmacies found within ${radiusKm} km. Try a wider radius or view all in category.`
+                        : `No in-stock pharmacies found within ${radiusKm} km. Try a wider radius or ordinary search.`
+                      : mode === 'category' && inStockOnly
+                      ? 'No in-stock medicines found in this category. Disable the in-stock filter to view all results.'
                       : 'Try another medicine name or disable the in-stock filter.'}
                   </Text>
                 </View>
@@ -744,7 +877,23 @@ const styles = StyleSheet.create({
   },
   radiusRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
     gap: 8,
+  },
+  refreshLocChip: {
+    marginLeft: 'auto',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: COLORS.primaryBorder,
+    backgroundColor: COLORS.white,
+  },
+  refreshLocChipText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: COLORS.primary,
   },
   radiusChip: {
     paddingHorizontal: 10,
@@ -772,10 +921,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  filterLabelWrap: {
+    flex: 1,
+    paddingRight: 8,
+  },
   filterLabel: {
     fontSize: 14,
     fontWeight: '600',
     color: COLORS.textMuted,
+  },
+  filterLabelDisabled: {
+    color: '#94A3B8',
+  },
+  filterHint: {
+    fontSize: 11,
+    color: '#64748B',
+    marginTop: 1,
   },
   contextBanner: {
     marginTop: 10,

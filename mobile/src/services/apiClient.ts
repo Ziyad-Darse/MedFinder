@@ -1,4 +1,7 @@
-import { ApiErrorResponse } from '../types/api';
+import {
+  mapNetworkErrorMessage,
+  resolveApiErrorMessage,
+} from '../utils/apiErrors';
 import { API_BASE_URL } from './apiConfig';
 
 const REQUEST_TIMEOUT_MS = 60_000;
@@ -56,12 +59,10 @@ export async function apiRequest<T>(
     }
 
     if (!response.ok) {
-      const apiErr = parsed as Partial<ApiErrorResponse> | null;
-      const message =
-        apiErr?.message && apiErr.message.trim().length > 0
-          ? apiErr.message
-          : fallbackErrorMessage(response.status);
-      throw new ApiClientError(response.status, message);
+      throw new ApiClientError(
+        response.status,
+        resolveApiErrorMessage(response.status, parsed)
+      );
     }
 
     return parsed as T;
@@ -69,36 +70,8 @@ export async function apiRequest<T>(
     if (error instanceof ApiClientError) {
       throw error;
     }
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new ApiClientError(
-        0,
-        'Request timed out. The server may still be waking up—please check your connection and try again.'
-      );
-    }
-    throw new ApiClientError(
-      0,
-      'Unable to reach the MedFinder server. Please check that the backend is running.'
-    );
+    throw new ApiClientError(0, mapNetworkErrorMessage(error));
   } finally {
     clearTimeout(timeoutId);
-  }
-}
-
-function fallbackErrorMessage(status: number): string {
-  switch (status) {
-    case 400:
-      return 'Please check your input and try again.';
-    case 401:
-      return 'Invalid credentials or expired session.';
-    case 403:
-      return 'You do not have permission to perform this action.';
-    case 409:
-      return 'An account with those details already exists.';
-    case 429:
-      return 'Too many attempts. Please wait a few minutes and try again.';
-    case 503:
-      return 'Server is busy right now. Please try again shortly.';
-    default:
-      return 'Something went wrong. Please try again.';
   }
 }

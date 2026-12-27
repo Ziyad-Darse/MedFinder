@@ -197,7 +197,7 @@ class ApiServerTest {
 
     @Test
     void invalidLoginReturns401BeforeRateLimitAnd429AfterLimit() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         RateLimiter loginLimiter = new RateLimiter(2, 60);
         RateLimiter regLimiter = new RateLimiter(2, 60);
         ApiServer limitedServer = new ApiServer(

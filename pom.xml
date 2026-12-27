@@ -39,6 +39,9 @@
                 <version>3.5.2</version>
                 <configuration>
                     <argLine>-Djava.net.preferIPv4Stack=true</argLine>
+                    <systemPropertyVariables>
+                        <medfinder.test.database.enabled>true</medfinder.test.database.enabled>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
