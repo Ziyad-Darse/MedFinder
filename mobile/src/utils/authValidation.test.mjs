@@ -148,3 +148,42 @@ test('validateRegisterPassword enforces required, whitespace, min length, and ma
     `Password must not exceed ${AUTH_LIMITS.PASSWORD_MAX} characters.`
   );
 });
+
+test('validateRequired enforces exact maxLength and maxLength+1 boundaries for all text limits', () => {
+  const cases = [
+    ['Username', AUTH_LIMITS.USERNAME_MAX],
+    ['Phone number', AUTH_LIMITS.PHONE_MAX],
+    ['Address', AUTH_LIMITS.ADDRESS_MAX],
+    ['Pharmacy name', AUTH_LIMITS.PHARMACY_NAME_MAX],
+    ['Opening hours', AUTH_LIMITS.OPENING_HOURS_MAX],
+  ];
+
+  for (const [label, max] of cases) {
+    assert.equal(validateRequired('a'.repeat(max), label, max), null);
+    assert.equal(
+      validateRequired('a'.repeat(max + 1), label, max),
+      `${label} must not exceed ${max} characters.`
+    );
+  }
+});
+
+test('validateRequired handles Unicode text and trims tabs and newlines', () => {
+  assert.equal(
+    validateRequired('\t\nፋርማሲ Addis \r\n', 'Pharmacy name', AUTH_LIMITS.PHARMACY_NAME_MAX),
+    null
+  );
+  assert.equal(
+    validateRequired('\t\r\n   ', 'Address', AUTH_LIMITS.ADDRESS_MAX),
+    'Address is required.'
+  );
+});
+
+test('validateEmail trims tabs/newlines and handles Unicode local-part cleanly', () => {
+  assert.equal(validateEmail('\t user@example.et \n'), null);
+  assert.equal(validateEmail('\t\n'), 'Email is required.');
+  assert.equal(
+    validateEmail(`  ${'a'.repeat(AUTH_LIMITS.EMAIL_MAX - 12)}@example.com  `),
+    null
+  );
+  assert.equal(validateEmail('ሰላም@example.et'), null);
+});

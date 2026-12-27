@@ -1,5 +1,3 @@
-import { ApiErrorResponse } from '../types/api';
-
 export const OFFLINE_ERROR_MESSAGE =
   'Unable to reach the MedFinder server. Please check that the backend is running.';
 
@@ -30,7 +28,7 @@ export function resolveApiErrorMessage(
   payload: unknown
 ): string {
   if (payload && typeof payload === 'object') {
-    const apiErr = payload as Partial<ApiErrorResponse>;
+    const apiErr = payload as { message?: unknown };
     if (typeof apiErr.message === 'string' && apiErr.message.trim().length > 0) {
       return apiErr.message.trim();
     }
