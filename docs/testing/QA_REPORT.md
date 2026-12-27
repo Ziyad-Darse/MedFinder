@@ -205,3 +205,45 @@ The following workflows were **not** executed live on the Galaxy M13 in this pas
 | `#12` | Expanded `2026-12-27` Galaxy M13 QA report (`a3ece2e65c8845f1add10f7898b01dcdc473a358`) | `Sisay-1234` | `dev` | `8b23502e3c29cb53fca0e3b8695faeb7375e5bac` | **Merged** |
 
 *Note: PRs `#11`, `#13`, and `#12` are merged into `dev` and have not yet been integrated into `main` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`). All previously recorded `PARTIAL`, `NOT TESTED`, `FAIL / NOT ACTIVE`, and UX limitations remain open unless new verified evidence is collected.*
+
+
+---
+
+## 8. 2026-12-27 Post-Team-Integration Automated QA Update (PRs `#14`–`#19`)
+
+- **Baseline `origin/dev` before this QA PR:** `afcc91c73e82e7c2e9c19c5f0adac79b88a5ecc5`
+- **Authorship note:** Automated implementation and QA updates in PRs `#16`–`#19` and this branch were executed centrally by the project owner on behalf of the team because team members currently lacked computer access. No impersonation or fabricated co-authorship is used.
+- **Physical device note:** **No new physical Android device taps** were performed during this automated update. Earlier Galaxy M13 results in Section 7.1–7.2 remain historical evidence for builds `bbf06851` / `92f976a0`; all newly merged UI fixes from PR `#19` are marked **code/typecheck verified; pending physical-device retest** (see `docs/testing/DEVICE_TEST_CHECKLIST.md`).
+
+### 8.1 UX & Accessibility Fixes Merged in PR `#19` (`feature/mobile-app-siyane-v2`)
+- Extracted pure React Native-free `mobile/src/utils/apiErrors.ts` (`OFFLINE_ERROR_MESSAGE`, `TIMEOUT_ERROR_MESSAGE`, `fallbackErrorMessage`, `resolveApiErrorMessage`, `mapNetworkErrorMessage`, `isOfflineErrorMessage`) and wired `apiClient.ts` to use it.
+- `ErrorBanner.tsx`: added `accessibilityRole="alert"`, `accessibilityLiveRegion="polite"`, and amber `"Connection issue"` styling for offline/timeout messages.
+- `MedicineSearchScreen.tsx`: visually disabled **`In-stock only`** switch in `nearby` mode with hint text; cached latest GPS coordinates across `5 km` / `10 km` / `25 km` radius selections plus **Refresh GPS** button.
+- `ReservationFormScreen.tsx`: fixed long medicine-name wrapping in Confirmation Summary (`flex: 1`, `flexShrink: 1`, `textAlign: 'right'`).
+- `CustomerReservationsScreen.tsx`: increased **`Cancelled`** chip right padding, enabled horizontal scroll indicator, and added tab accessibility roles.
+- `PharmacyInventoryScreen.tsx`: polished loading, `"Clear Filter"` empty state, and `"Retry"` busy state.
+- `PrimaryButton.tsx` & `FormInput.tsx`: added `accessibilityRole`, `accessibilityLabel`, and `accessibilityState`.
+- `MedicineResultCard.tsx`: added explicit prototype-estimate disclaimer subtext and accessibility label.
+
+### 8.2 Offline Automated Test Results (PRs `#16`–`#19` + Sisay QA Tests)
+
+| Suite / Command | Scope | Status |
+|---|---|---|
+| `.\mvnw.cmd "-Dmaven.compiler.release=22" test` (PR `#16` targeted run) | `PasswordUtilTest` (4), `ModelValidationTest` (3), `UserCustomerTest` (3), `SearchModelTest` (2), `HaversineTest` (3), `HttpHelperTest` (3), `ReservationControllerStatusFilterTest` (2) | **20 passed / 0 failed / 0 skipped** (full suite re-run recorded at release reconciliation) |
+| `deno test supabase/functions/medfinder-api/index.test.ts` (PR `#18`) | 6 existing + 4 new tests (inventory validation/ownership, `PgError` mapping, nearby bounds/address fallback, CORS allowlist + `Vary: Origin`) | **10 passed / 0 failed** (`548ms`) |
+| `npx tsc --noEmit` *(in `mobile/`)* | Full TypeScript compilation after PR `#19` and new tests | **PASS** (0 errors; re-verified on release branch) |
+| `npm test` *(in `mobile/`, scoped Vitest)* | `src/services/apiConfig.test.ts` (demo loopback guard, prod profile isolation) | **3 passed / 0 failed** |
+| `node --test src/utils/nearbySearch.test.ts src/utils/authValidation.test.mjs src/utils/errorHandling.test.mjs` | Nearby edge cases (11), auth boundary/Unicode/trimming (11), pure `apiErrors.ts` HTTP `400/401/403/409/429/503`/timeout/offline checks (4) | **26 passed / 0 failed** (`205.7ms`) |
+
+### 8.3 Companion QA Documentation Added
+- `docs/testing/REGISTRATION_UI_QA.md` — registration test plan & honest UI verification status.
+- `docs/testing/INVENTORY_UI_QA.md` — inventory UI & ownership verification plan.
+- `docs/testing/OFFLINE_QA_COMMANDS.md` — reproducible offline test commands (Java 22 override, Deno mocks, Node `>= 22.6`).
+- `docs/testing/DEVICE_TEST_CHECKLIST.md` — pre-demo physical Android verification checklist.
+
+### 8.4 Still Unverified / Known Limitations
+- On-device tap-through of Registration forms, `CreateMedicineScreen`, and PR `#19`'s updated UI screens has not yet been executed on a physical phone.
+- Full Java 25 runtime compatibility has not been tested locally (verified on JDK `22.0.2` via compiler-release override).
+- Database-backed JUnit integration tests require a disposable local PostgreSQL 17 cluster with guard token; without it, they skip cleanly.
+- Newly registered pharmacies still lack `latitude`/`longitude`, so they do not appear in GPS nearby radius searches.
+- Prototype listings contain real geocoded coordinates with simulated price/stock estimates (`is_prototype = TRUE`, `is_estimated = TRUE`).

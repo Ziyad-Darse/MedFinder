@@ -258,3 +258,111 @@ test('calculateHaversineDistanceKm matches Java InventoryRepository formula to 3
     1.344
   );
 });
+
+test('filterAndRankNearbyCategoryResults handles empty list and all out-of-stock items', () => {
+  assert.deepEqual(
+    filterAndRankNearbyCategoryResults([], 9.0192, 38.7525, 10),
+    { results: [], skippedMissingCoordinates: 0 }
+  );
+
+  const allOutOfStock: MedicineSearchResultDto[] = [
+    makeResult({
+      pharmacyId: 1,
+      available: false,
+      availableQuantity: 0,
+      latitude: 9.02,
+      longitude: 38.753,
+    }),
+    makeResult({
+      pharmacyId: 2,
+      available: true,
+      availableQuantity: 0,
+      latitude: 9.02,
+      longitude: 38.753,
+    }),
+  ];
+  assert.deepEqual(
+    filterAndRankNearbyCategoryResults(allOutOfStock, 9.0192, 38.7525, 10),
+    { results: [], skippedMissingCoordinates: 0 }
+  );
+});
+
+test('filterAndRankNearbyCategoryResults respects exact radius boundary', () => {
+  const userLat = 9.0192;
+  const userLon = 38.7525;
+  const targetLat = 9.0108;
+  const targetLon = 38.7613;
+  const exactDistance = calculateHaversineDistanceKm(
+    userLat,
+    userLon,
+    targetLat,
+    targetLon
+  );
+  assert.equal(exactDistance, 1.344);
+
+  const item = makeResult({
+    pharmacyId: 90,
+    pharmacyName: 'Boundary Pharmacy',
+    latitude: targetLat,
+    longitude: targetLon,
+  });
+
+  // Included when radius equals distance exactly
+  const atBoundary = filterAndRankNearbyCategoryResults(
+    [item],
+    userLat,
+    userLon,
+    exactDistance
+  );
+  assert.equal(atBoundary.results.length, 1);
+
+  // Excluded just inside the boundary
+  const justInside = filterAndRankNearbyCategoryResults(
+    [item],
+    userLat,
+    userLon,
+    exactDistance - 0.001
+  );
+  assert.equal(justInside.results.length, 0);
+});
+
+test('filterAndRankNearbyCategoryResults breaks equal-distance ties by price ascending', () => {
+  const userLat = 9.0192;
+  const userLon = 38.7525;
+  const lat = 9.025;
+  const lon = 38.758;
+  const items: MedicineSearchResultDto[] = [
+    makeResult({
+      pharmacyId: 10,
+      pharmacyName: 'Zed Pharmacy',
+      latitude: lat,
+      longitude: lon,
+      price: 250,
+    }),
+    makeResult({
+      pharmacyId: 11,
+      pharmacyName: 'Mid Pharmacy',
+      latitude: lat,
+      longitude: lon,
+      price: 120.5,
+    }),
+    makeResult({
+      pharmacyId: 12,
+      pharmacyName: 'Budget Pharmacy',
+      latitude: lat,
+      longitude: lon,
+      price: 89.99,
+    }),
+  ];
+
+  const { results } = filterAndRankNearbyCategoryResults(
+    items,
+    userLat,
+    userLon,
+    10
+  );
+  assert.deepEqual(
+    results.map((r) => r.price),
+    [89.99, 120.5, 250]
+  );
+});
