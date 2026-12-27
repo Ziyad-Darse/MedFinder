@@ -1,12 +1,5 @@
 package com.medfinder.api;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import com.medfinder.dto.ErrorResponse;
-import com.medfinder.exception.ApiException;
-import com.sun.net.httpserver.Headers;
-import com.sun.net.httpserver.HttpExchange;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,6 +12,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import com.medfinder.dto.ErrorResponse;
+import com.medfinder.exception.ApiException;
+import com.sun.net.httpserver.Headers;
+import com.sun.net.httpserver.HttpExchange;
 
 public final class HttpHelper {
 
@@ -248,7 +249,12 @@ public final class HttpHelper {
         }
         return "*";
     }
-
+/**
+     * Maps an HTTP status code to its standard human-readable reason phrase.
+     *
+     * @param status the HTTP status code
+     * @return the corresponding HTTP reason phrase
+     */
     private static String reasonPhrase(int status) {
         switch (status) {
             case 400: return "Bad Request";
