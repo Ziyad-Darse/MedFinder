@@ -17,6 +17,16 @@
         "EXPO_PUBLIC_API_URL": "https://tdiynosmwyymepalvvdn.supabase.co/functions/v1/medfinder-api"
       }
     },
+    "demo-local": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_DEMO_MODE": "true",
+        "EXPO_PUBLIC_API_URL": "http://127.0.0.1:8080"
+      }
+    },
     "production": {
       "env": {
         "EXPO_PUBLIC_API_URL": "https://tdiynosmwyymepalvvdn.supabase.co/functions/v1/medfinder-api"
