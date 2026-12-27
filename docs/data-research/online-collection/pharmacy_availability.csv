@@ -1,0 +1,46 @@
+pharmacy_id,pharmacy_name,branch_name,medicine_name,availability_status,raw_status_text,product_url,date_collected
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Digital Sphygmomanometer,in_stock,In Store,https://limapharmacy.org.et/equipments/101,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Stethoscope (Dual Head),in_stock,In Store,https://limapharmacy.org.et/equipments/102,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Pulse Oximeter,in_stock,In Store,https://limapharmacy.org.et/equipments/103,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Infrared Forehead Thermometer,in_stock,In Store,https://limapharmacy.org.et/equipments/105,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Amoklavin Bid,in_stock,In Store,https://limapharmacy.org.et/products/40,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Amoxicillin 500 mg,in_stock,In Store,https://limapharmacy.org.et/products/41,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Amoxi Denk 500 mg,in_stock,In Store,https://limapharmacy.org.et/products/42,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Azileb,in_stock,In Store,https://limapharmacy.org.et/products/43,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Azitro 250 mg,in_stock,In Store,https://limapharmacy.org.et/products/44,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Azitro 500 mg,in_stock,In Store,https://limapharmacy.org.et/products/45,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Bactofix,in_stock,In Store,https://limapharmacy.org.et/products/46,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Beprosone Ointment,in_stock,In Store,https://limapharmacy.org.et/products/47,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Betaleb,in_stock,In Store,https://limapharmacy.org.et/products/48,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Betambil,in_stock,In Store,https://limapharmacy.org.et/products/49,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Candacort,in_stock,In Store,https://limapharmacy.org.et/products/50,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Cefix,in_stock,In Store,https://limapharmacy.org.et/products/51,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Cefodox,in_stock,In Store,https://limapharmacy.org.et/products/52,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Chlori-denk,in_stock,In Store,https://limapharmacy.org.et/products/53,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Ciproleb 500 mg,in_stock,In Store,https://limapharmacy.org.et/products/54,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Claricide,in_stock,In Store,https://limapharmacy.org.et/products/55,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Cloderm,in_stock,In Store,https://limapharmacy.org.et/products/56,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Cpro Denk 500 mg,in_stock,In Store,https://limapharmacy.org.et/products/57,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Elosone,in_stock,In Store,https://limapharmacy.org.et/products/58,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Ficyc Cream,in_stock,In Store,https://limapharmacy.org.et/products/59,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Foban,in_stock,In Store,https://limapharmacy.org.et/products/60,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Fosfolag,in_stock,In Store,https://limapharmacy.org.et/products/61,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Gyno-c,in_stock,In Store,https://limapharmacy.org.et/products/62,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Klamoks,in_stock,In Store,https://limapharmacy.org.et/products/63,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Koact,in_stock,In Store,https://limapharmacy.org.et/products/64,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Kodoxy,in_stock,In Store,https://limapharmacy.org.et/products/65,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Metrolag 250 mg,in_stock,In Store,https://limapharmacy.org.et/products/66,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Micor Oral Gel,in_stock,In Store,https://limapharmacy.org.et/products/67,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Miraclin,in_stock,In Store,https://limapharmacy.org.et/products/68,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Momecon,in_stock,In Store,https://limapharmacy.org.et/products/69,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Nitrofurazone Skin Ointment,in_stock,In Store,https://limapharmacy.org.et/products/70,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Nofxin,in_stock,In Store,https://limapharmacy.org.et/products/71,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Permethrin Cream,in_stock,In Store,https://limapharmacy.org.et/products/72,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Stomat,in_stock,In Store,https://limapharmacy.org.et/products/73,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Tidact,in_stock,In Store,https://limapharmacy.org.et/products/74,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Yucomy,in_stock,In Store,https://limapharmacy.org.et/products/75,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Zinc Oxide,in_stock,In Store,https://limapharmacy.org.et/products/76,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Zinoximor,in_stock,In Store,https://limapharmacy.org.et/products/77,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Coartem (Artemether/Lumefantrine),out_of_stock,Out of Stock,https://limapharmacy.org.et/products/78,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Accu-Chek Instant Glucometer,out_of_stock,Out of Stock,https://limapharmacy.org.et/products/81,2026-12-19
+official:lima-pharmacy,Lima Pharmacy,Relocated branch (CMC),Digital Blood Pressure Monitor,out_of_stock,Out of Stock,https://limapharmacy.org.et/products/82,2026-12-19

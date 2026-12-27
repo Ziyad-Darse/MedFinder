@@ -1,5 +1,15 @@
 *.class
 bin/
 out/
+target/
 .idea/
 .vscode/
+.env
+.env.*
+!.env.example
+!mobile/.env.example
+*.dump
+*.apk
+*.log
+supabase/.temp/
+docs/supabase-migration/stage-m1/backups/
