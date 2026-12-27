@@ -45,7 +45,7 @@ class ReservationControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         tokenService = new TokenService(TestDatabaseSupport.TEST_SECRET, 3600);
         ReservationController controller = new ReservationController(
                 new ReservationService(), new PharmacyRepository(), tokenService);

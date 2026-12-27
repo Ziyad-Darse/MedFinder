@@ -28,6 +28,19 @@ public class DatabaseIntegrationTest {
     private static int failedTests = 0;
 
     public static void main(String[] args) {
+        System.setProperty(DatabaseConnection.TEST_DATABASE_MODE_PROPERTY, "true");
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            if (!connection.isValid(2)) {
+                throw new SQLException("The isolated test database did not pass its connectivity check.");
+            }
+        } catch (SQLException | IllegalStateException e) {
+            System.err.println(
+                    "Cannot start database integration tests without the verified local test database. "
+                    + "See README.md for setup instructions.");
+            System.exit(1);
+            return;
+        }
+
         System.out.println("==================================================");
         System.out.println("   MEDFINDER STAGE 4 DATABASE INTEGRATION TEST");
         System.out.println("==================================================");

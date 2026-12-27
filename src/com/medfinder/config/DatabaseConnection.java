@@ -21,16 +21,31 @@ public class DatabaseConnection {
     private static final String DEFAULT_SSL_MODE = "require";
     private static final String DEFAULT_CONNECT_TIMEOUT_SECONDS = "15";
     private static final String DEFAULT_SOCKET_TIMEOUT_SECONDS = "30";
+    public static final String TEST_DATABASE_MODE_PROPERTY = "medfinder.test.database.enabled";
+    private static final String TEST_DATABASE_NAME = "medfinder_test";
+    private static final String TEST_DATABASE_USER = "medfinder_test";
+    private static final String TEST_DATABASE_GUARD_SQL =
+            "SELECT current_database(), session_user, current_user, guard_token, inet_server_addr()::text, "
+            + "public.medfinder_test_system_identifier() "
+            + "FROM public.medfinder_test_guard WHERE guard_id = 1";
 
     // Prevent instantiation of utility class
     private DatabaseConnection() {
     }
 
     /**
-     * Opens a JDBC connection to the Supabase PostgreSQL Session Pooler using SSL.
-     * Reads credentials from environment variables first, then falls back to a local .env file.
+     * Opens a JDBC connection. Application mode reads DB_* settings from the environment or .env;
+     * test mode accepts only the guarded isolated local test database configuration.
      */
     public static Connection getConnection() throws SQLException {
+        if (Boolean.parseBoolean(System.getProperty(TEST_DATABASE_MODE_PROPERTY, "false"))) {
+            return openIsolatedTestConnection(System.getenv(), DriverManager::getConnection);
+        }
+
+        return openApplicationConnection();
+    }
+
+    private static Connection openApplicationConnection() throws SQLException {
         Map<String, String> envFileValues = loadDotEnv();
 
         String host = getConfigValue("DB_HOST", envFileValues, null);
@@ -60,6 +75,134 @@ public class DatabaseConnection {
         props.setProperty("socketTimeout", socketTimeout);
 
         return DriverManager.getConnection(url, props);
+    }
+
+    static Connection openIsolatedTestConnection(Map<String, String> environment,
+                                                 ConnectionOpener connectionOpener) throws SQLException {
+        TestDatabaseConfig config = resolveTestDatabaseConfig(environment);
+        String host = config.host.equals("::1") ? "[::1]" : config.host;
+        String url = "jdbc:postgresql://" + host + ":" + config.port + "/" + config.database;
+
+        Properties props = new Properties();
+        props.setProperty("user", config.user);
+        props.setProperty("password", config.password);
+        props.setProperty("sslmode", "disable");
+        props.setProperty("connectTimeout", DEFAULT_CONNECT_TIMEOUT_SECONDS);
+        props.setProperty("socketTimeout", DEFAULT_SOCKET_TIMEOUT_SECONDS);
+        props.setProperty("ApplicationName", "medfinder-test");
+
+        Connection connection = connectionOpener.open(url, props);
+        try {
+            verifyIsolatedTestDatabase(connection, config);
+            return connection;
+        } catch (SQLException | RuntimeException e) {
+            try {
+                connection.close();
+            } catch (SQLException closeFailure) {
+                e.addSuppressed(closeFailure);
+            }
+            throw e;
+        }
+    }
+
+    private static TestDatabaseConfig resolveTestDatabaseConfig(Map<String, String> environment) {
+        String host = requiredTestSetting(environment, "MEDFINDER_TEST_DB_HOST");
+        if (!host.equals("127.0.0.1") && !host.equals("::1")) {
+            throw new IllegalStateException(
+                    "MEDFINDER_TEST_DB_HOST must be the loopback IP 127.0.0.1 or ::1.");
+        }
+
+        int port;
+        try {
+            port = Integer.parseInt(requiredTestSetting(environment, "MEDFINDER_TEST_DB_PORT"));
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException("MEDFINDER_TEST_DB_PORT must be an integer from 1 to 65535.");
+        }
+        if (port < 1 || port > 65535) {
+            throw new IllegalStateException("MEDFINDER_TEST_DB_PORT must be an integer from 1 to 65535.");
+        }
+
+        String database = requiredTestSetting(environment, "MEDFINDER_TEST_DB_NAME");
+        if (!TEST_DATABASE_NAME.equals(database)) {
+            throw new IllegalStateException(
+                    "MEDFINDER_TEST_DB_NAME must be exactly " + TEST_DATABASE_NAME + ".");
+        }
+
+        String user = requiredTestSetting(environment, "MEDFINDER_TEST_DB_USER");
+        if (!TEST_DATABASE_USER.equals(user)) {
+            throw new IllegalStateException(
+                    "MEDFINDER_TEST_DB_USER must be exactly " + TEST_DATABASE_USER + ".");
+        }
+
+        String password = requiredTestSetting(environment, "MEDFINDER_TEST_DB_PASSWORD");
+        String guardToken = requiredTestSetting(environment, "MEDFINDER_TEST_DB_GUARD_TOKEN");
+        if (guardToken.length() < 32) {
+            throw new IllegalStateException("MEDFINDER_TEST_DB_GUARD_TOKEN must contain at least 32 characters.");
+        }
+        String systemIdentifier = requiredTestSetting(environment, "MEDFINDER_TEST_DB_SYSTEM_IDENTIFIER");
+        try {
+            if (Long.parseUnsignedLong(systemIdentifier) == 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalStateException(
+                    "MEDFINDER_TEST_DB_SYSTEM_IDENTIFIER must be a valid PostgreSQL system identifier.");
+        }
+
+        return new TestDatabaseConfig(host, port, database, user, password, guardToken, systemIdentifier);
+    }
+
+    private static String requiredTestSetting(Map<String, String> environment, String key) {
+        String value = environment.get(key);
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalStateException(
+                    "Missing required isolated database setting: " + key
+                    + ". See the local test database instructions in README.md.");
+        }
+        return value.trim();
+    }
+
+    private static void verifyIsolatedTestDatabase(Connection connection, TestDatabaseConfig config)
+            throws SQLException {
+        try (Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery(TEST_DATABASE_GUARD_SQL)) {
+            if (!result.next()
+                    || !config.database.equals(result.getString(1))
+                    || !config.user.equals(result.getString(2))
+                    || !config.user.equals(result.getString(3))
+                    || !config.guardToken.equals(result.getString(4))
+                    || !config.host.equals(result.getString(5))
+                    || !config.systemIdentifier.equals(result.getString(6))) {
+                throw new SQLException(
+                        "Connected database identity did not match the configured isolated test database.");
+            }
+        }
+    }
+
+    @FunctionalInterface
+    interface ConnectionOpener {
+        Connection open(String url, Properties properties) throws SQLException;
+    }
+
+    private static final class TestDatabaseConfig {
+        private final String host;
+        private final int port;
+        private final String database;
+        private final String user;
+        private final String password;
+        private final String guardToken;
+        private final String systemIdentifier;
+
+        private TestDatabaseConfig(String host, int port, String database, String user,
+                                   String password, String guardToken, String systemIdentifier) {
+            this.host = host;
+            this.port = port;
+            this.database = database;
+            this.user = user;
+            this.password = password;
+            this.guardToken = guardToken;
+            this.systemIdentifier = systemIdentifier;
+        }
     }
 
     /**

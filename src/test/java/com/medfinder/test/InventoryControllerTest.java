@@ -41,7 +41,7 @@ class InventoryControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         tokenService = new TokenService(TestDatabaseSupport.TEST_SECRET, 3600);
         apiServer = new ApiServer("127.0.0.1", 0, TestDatabaseSupport.TEST_SECRET, 3600L);
         apiServer.start();

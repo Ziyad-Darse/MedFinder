@@ -46,7 +46,7 @@ class SearchControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/api/medicines", new SearchController(new SearchService()));
         server.start();
