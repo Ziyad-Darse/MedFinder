@@ -877,3 +877,230 @@ Deno.test("Request body size limit counts streamed bytes and preserves JSON hand
   const exactBoundaryResponse = await handler(request([exactBoundaryBody]));
   assertEquals(exactBoundaryResponse.status, 201);
 });
+
+Deno.test("Inventory: validation errors and cross-pharmacy ownership isolation", async () => {
+  const db = createMockDb();
+  const handler = createMedfinderHandler({ db, tokenSecretBytes: TEST_SECRET });
+
+  // Register two separate pharmacies
+  const regA = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/auth/register/pharmacy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: "inv_pharm_a",
+        loginEmail: "inv_a@example.com",
+        password: "Password123!",
+        pharmacyName: "Pharmacy A",
+        address: "Bole, Addis Ababa",
+        phoneNumber: "+251911100001",
+        contactEmail: "contact_a@example.com",
+        openingHours: "8:00-20:00",
+      }),
+    }),
+  );
+  assertEquals(regA.status, 201);
+  const { token: tokenA } = await regA.json();
+
+  const regB = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/auth/register/pharmacy", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: "inv_pharm_b",
+        loginEmail: "inv_b@example.com",
+        password: "Password123!",
+        pharmacyName: "Pharmacy B",
+        address: "Piassa, Addis Ababa",
+        phoneNumber: "+251911100002",
+        contactEmail: "contact_b@example.com",
+        openingHours: "8:00-20:00",
+      }),
+    }),
+  );
+  assertEquals(regB.status, 201);
+  const { token: tokenB } = await regB.json();
+
+  const postInv = (token: string, body: unknown) =>
+    handler(
+      new Request("https://example.supabase.co/functions/v1/medfinder-api/api/pharmacy/inventory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify(body),
+      }),
+    );
+
+  // Negative price -> 400
+  assertEquals((await postInv(tokenA, { medicineId: 10, price: -1, quantityAvailable: 5 })).status, 400);
+  // Non-integer stock -> 400
+  assertEquals((await postInv(tokenA, { medicineId: 10, price: 25, quantityAvailable: 2.5 })).status, 400);
+  // Negative stock -> 400
+  assertEquals((await postInv(tokenA, { medicineId: 10, price: 25, quantityAvailable: -3 })).status, 400);
+  // Invalid medicineId -> 400
+  assertEquals((await postInv(tokenA, { medicineId: 0, price: 25, quantityAvailable: 5 })).status, 400);
+  // Missing medicineId in catalog -> 404
+  assertEquals((await postInv(tokenA, { medicineId: 99999, price: 25, quantityAvailable: 5 })).status, 404);
+
+  // Valid add by Pharmacy A -> 201
+  assertEquals((await postInv(tokenA, { medicineId: 10, price: 85.5, quantityAvailable: 12 })).status, 201);
+
+  // Pharmacy B cannot mutate or delete Pharmacy A's inventory item -> 404 (scoped to owned pharmacyId)
+  const crossPrice = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/pharmacy/inventory/10/price", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenB}` },
+      body: JSON.stringify({ price: 1 }),
+    }),
+  );
+  assertEquals(crossPrice.status, 404);
+
+  const crossStock = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/pharmacy/inventory/10/stock", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenB}` },
+      body: JSON.stringify({ quantityAvailable: 0 }),
+    }),
+  );
+  assertEquals(crossStock.status, 404);
+
+  const crossDelete = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/pharmacy/inventory/10", {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${tokenB}` },
+    }),
+  );
+  assertEquals(crossDelete.status, 404);
+
+  // Customer role rejected from inventory -> 403
+  const custToken = await generateToken(888, "CUSTOMER", TEST_SECRET, 3600);
+  const custList = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/pharmacy/inventory", {
+      method: "GET",
+      headers: { Authorization: `Bearer ${custToken}` },
+    }),
+  );
+  assertEquals(custList.status, 403);
+});
+
+Deno.test("PgError mapping translates database error codes to expected HTTP statuses", async () => {
+  const cases: Array<{ code: string; message: string; expectedStatus: number }> = [
+    { code: "22023", message: "Invalid radius", expectedStatus: 400 },
+    { code: "23505", message: "duplicate key", expectedStatus: 409 },
+    { code: "42501", message: "permission denied", expectedStatus: 403 },
+    { code: "P0002", message: "Reservation missing", expectedStatus: 404 },
+    { code: "P0001", message: "Insufficient stock", expectedStatus: 409 },
+    { code: "08006", message: "connection failure", expectedStatus: 500 },
+  ];
+
+  const baseDb = createMockDb();
+  const custToken = await generateToken(501, "CUSTOMER", TEST_SECRET, 3600);
+
+  for (const tc of cases) {
+    const failingDb: DbClient = {
+      ...baseDb,
+      async rpcCreateReservation() {
+        throw new PgError(tc.code, tc.message);
+      },
+    };
+    const handler = createMedfinderHandler({ db: failingDb, tokenSecretBytes: TEST_SECRET });
+    const res = await handler(
+      new Request("https://example.supabase.co/functions/v1/medfinder-api/api/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${custToken}` },
+        body: JSON.stringify({ pharmacyId: 200, items: [{ medicineId: 10, quantity: 1 }] }),
+      }),
+    );
+    assertEquals(res.status, tc.expectedStatus, `PgError ${tc.code}`);
+    const body = await res.json();
+    assertEquals(body.status, tc.expectedStatus, `Body status for ${tc.code}`);
+    if (tc.code === "08006") {
+      // Unknown DB errors must not leak internal messages
+      assertEquals(body.message, "An unexpected error occurred.");
+    }
+  }
+});
+
+Deno.test("Nearby search enforces coordinate/radius bounds and falls back to address search", async () => {
+  const baseDb = createMockDb();
+  let lastAddressQuery: { name: string; address: string } | null = null;
+  let lastRpcQuery: { name: string; lat: number; lon: number; radiusKm: number | null } | null = null;
+
+  const db: DbClient = {
+    ...baseDb,
+    async rpcSearchNearbyMedicines(name, lat, lon, radiusKm): Promise<NearbyRpcRow[]> {
+      lastRpcQuery = { name, lat, lon, radiusKm };
+      return [];
+    },
+    async searchAvailableByNameAndAddress(name, address): Promise<MedicineSearchResultDto[]> {
+      lastAddressQuery = { name, address };
+      return [];
+    },
+  };
+  const handler = createMedfinderHandler({ db, tokenSecretBytes: TEST_SECRET });
+
+  const getNearby = (qs: string) =>
+    handler(new Request(`https://example.supabase.co/functions/v1/medfinder-api/api/medicines/nearby?${qs}`));
+
+  // Invalid bounds -> 400
+  assertEquals((await getNearby("name=Paracetamol&lat=91&lon=38.75")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0&lon=-181")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0&lon=38.75&radiusKm=0")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0&lon=38.75&radiusKm=-5")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=NaN&lon=38.75")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0&lon=38.75&radiusKm=Infinity")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0")).status, 400);
+  assertEquals((await getNearby("name=Paracetamol")).status, 400);
+
+  // Valid coordinate search reaches RPC
+  assertEquals((await getNearby("name=Paracetamol&lat=9.0192&lon=38.7525&radiusKm=10")).status, 200);
+  const rpcCall = lastRpcQuery as { name: string; lat: number; lon: number; radiusKm: number | null } | null;
+  assert(rpcCall !== null, "RPC should be called for valid coordinates");
+  assertEquals(rpcCall!.radiusKm, 10);
+
+  // Address fallback when lat/lon omitted
+  assertEquals((await getNearby("name=Paracetamol&address=Bole")).status, 200);
+  const addrCall = lastAddressQuery as { name: string; address: string } | null;
+  assert(addrCall !== null, "Address fallback should be invoked");
+  assertEquals(addrCall!.address, "Bole");
+});
+
+Deno.test("CORS allowlist returns exact matching origin with Vary: Origin and omits disallowed origins", async () => {
+  const db = createMockDb();
+  const handler = createMedfinderHandler({
+    db,
+    tokenSecretBytes: TEST_SECRET,
+    allowedOrigins: "https://medfinder.example.com, https://admin.example.com",
+  });
+
+  // Allowed origin gets exact echo + Vary: Origin
+  const allowedRes = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/health", {
+      method: "GET",
+      headers: { Origin: "https://medfinder.example.com" },
+    }),
+  );
+  assertEquals(allowedRes.status, 200);
+  assertEquals(allowedRes.headers.get("Access-Control-Allow-Origin"), "https://medfinder.example.com");
+  assertEquals(allowedRes.headers.get("Vary"), "Origin");
+
+  // Preflight OPTIONS with allowed origin
+  const preflightRes = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/health", {
+      method: "OPTIONS",
+      headers: { Origin: "https://admin.example.com" },
+    }),
+  );
+  assertEquals(preflightRes.status, 204);
+  assertEquals(preflightRes.headers.get("Access-Control-Allow-Origin"), "https://admin.example.com");
+  assertEquals(preflightRes.headers.get("Vary"), "Origin");
+
+  // Disallowed origin receives no Access-Control-Allow-Origin header
+  const disallowedRes = await handler(
+    new Request("https://example.supabase.co/functions/v1/medfinder-api/api/health", {
+      method: "GET",
+      headers: { Origin: "https://evil.example.org" },
+    }),
+  );
+  assertEquals(disallowedRes.status, 200);
+  assertEquals(disallowedRes.headers.get("Access-Control-Allow-Origin"), null);
+});
