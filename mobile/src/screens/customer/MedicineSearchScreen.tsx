@@ -21,6 +21,12 @@ import { medicineService } from '../../services/medicineService';
 import { COLORS } from '../../theme/colors';
 import { MedicineSearchResultDto } from '../../types/api';
 import { CustomerStackParamList } from '../../types/navigation';
+import {
+  filterAndRankNearbyCategoryResults,
+  filterCategoryResults,
+  isValidCoordinate,
+  resolveNearbySearchTarget,
+} from '../../utils/nearbySearch';
 
 type Props = NativeStackScreenProps<CustomerStackParamList, 'MedicineSearch'>;
 
@@ -69,6 +75,9 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   const [activeCategory, setActiveCategory] = useState<string | null>(
     initialCategory
   );
+  const [nearbyCategory, setNearbyCategory] = useState<string | null>(null);
+  const [nearbySkippedMissingCoords, setNearbySkippedMissingCoords] =
+    useState<number>(0);
   const [comparedMedicine, setComparedMedicine] = useState<string | null>(null);
 
   const [results, setResults] = useState<MedicineSearchResultDto[]>([]);
@@ -98,10 +107,15 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   };
 
   const lastRequestKeyRef = useRef<string | null>(null);
-  const sortedResults = useMemo(
-    () => sortMedicineResults(results, sortBy),
-    [results, sortBy]
-  );
+  const previousModeRef = useRef<SearchMode>('name');
+  const previousSortByRef = useRef<SortOption>('price');
+  const sortedResults = useMemo(() => {
+    const visibleItems = filterCategoryResults(
+      results,
+      mode === 'category' && inStockOnly
+    );
+    return sortMedicineResults(visibleItems, sortBy);
+  }, [results, mode, inStockOnly, sortBy]);
 
   const runCategorySearch = useCallback(async (category: string) => {
     const reqKey = `category:${category.toLowerCase()}`;
@@ -114,6 +128,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('category');
     setSortBy('price');
     setActiveCategory(category);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
     try {
@@ -167,6 +183,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('name');
     setSortBy('price');
     setActiveCategory(null);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
 
@@ -190,15 +208,18 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   };
 
   const handleNearbySearch = async (radiusOverride?: number) => {
-    const trimmed = query.trim();
-    if (!trimmed) {
+    const target = resolveNearbySearchTarget(
+      query,
+      activeCategory ?? nearbyCategory
+    );
+    if (target.kind === 'missing') {
       showError(
-        'Please enter a medicine name before searching nearby pharmacies.',
+        'Please enter a medicine name or select a category before searching nearby pharmacies.',
         'validation'
       );
       return;
     }
-    if (trimmed.length > 100) {
+    if (target.kind === 'name' && target.query.length > 100) {
       showError(
         'Medicine search name must not exceed 100 characters.',
         'validation'
@@ -238,7 +259,7 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         accuracy: Location.Accuracy.Balanced,
       });
       const { latitude, longitude } = position.coords;
-      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      if (!isValidCoordinate(latitude, longitude)) {
         showError(
           'Unable to determine your current coordinates. Please try again or use ordinary search.',
           'location'
@@ -252,18 +273,42 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       setMode('nearby');
       setSortBy('nearest');
       setRadiusKm(effectiveRadius);
-      setActiveCategory(null);
       setComparedMedicine(null);
       setPreviousResults(null);
-      lastRequestKeyRef.current = `nearby:${effectiveRadius}:${trimmed.toLowerCase()}`;
 
-      const data = await medicineService.searchNearbyByCoordinates(
-        trimmed,
-        latitude,
-        longitude,
-        effectiveRadius
+      if (target.kind === 'name') {
+        setActiveCategory(null);
+        setNearbyCategory(null);
+        setNearbySkippedMissingCoords(0);
+        lastRequestKeyRef.current = `nearby:name:${effectiveRadius}:${target.query.toLowerCase()}`;
+
+        const data = await medicineService.searchNearbyByCoordinates(
+          target.query,
+          latitude,
+          longitude,
+          effectiveRadius
+        );
+        setResults(data);
+        setHasSearched(true);
+        return;
+      }
+
+      setActiveCategory(target.category);
+      setNearbyCategory(target.category);
+      lastRequestKeyRef.current = `nearby:category:${effectiveRadius}:${target.category.toLowerCase()}`;
+
+      const categoryData = await medicineService.searchByCategory(
+        target.category
       );
-      setResults(data);
+      const { results: nearbyResults, skippedMissingCoordinates } =
+        filterAndRankNearbyCategoryResults(
+          categoryData,
+          latitude,
+          longitude,
+          effectiveRadius
+        );
+      setNearbySkippedMissingCoords(skippedMissingCoordinates);
+      setResults(nearbyResults);
       setHasSearched(true);
     } catch (error) {
       lastRequestKeyRef.current = null;
@@ -291,6 +336,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     }
 
     lastRequestKeyRef.current = reqKey;
+    previousModeRef.current = mode;
+    previousSortByRef.current = sortBy;
     setPreviousResults(results);
     setIsLoading(true);
     clearError();
@@ -321,6 +368,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     setMode('name');
     setSortBy('price');
     setActiveCategory(null);
+    setNearbyCategory(null);
+    setNearbySkippedMissingCoords(0);
     setComparedMedicine(null);
     setPreviousResults(null);
     setResults([]);
@@ -331,7 +380,8 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
   const handleBackFromCompare = () => {
     lastRequestKeyRef.current = null;
     setComparedMedicine(null);
-    setMode(activeCategory ? 'category' : 'name');
+    setMode(previousModeRef.current);
+    setSortBy(previousSortByRef.current);
     if (previousResults) {
       setResults(previousResults);
       setPreviousResults(null);
@@ -352,9 +402,9 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       setIsRefreshing(false);
       return;
     }
-    if (mode === 'nearby' && query.trim().length > 0) {
+    if (mode === 'nearby' && (query.trim().length > 0 || nearbyCategory)) {
       setIsRefreshing(true);
-      await handleNearbySearch();
+      await handleNearbySearch(radiusKm);
       setIsRefreshing(false);
       return;
     }
@@ -486,11 +536,24 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         {mode === 'nearby' ? (
           <View style={styles.nearbyBanner}>
             <View style={styles.nearbyBannerTop}>
-              <Text style={styles.contextText}>
-                Nearby within {radiusKm} km
+              <Text style={styles.contextText} numberOfLines={1}>
+                {nearbyCategory
+                  ? `Nearby within ${radiusKm} km • ${nearbyCategory}`
+                  : `Nearby within ${radiusKm} km`}
               </Text>
-              <Pressable onPress={handleClearSearch}>
-                <Text style={styles.contextLink}>General Search</Text>
+              <Pressable
+                onPress={() => {
+                  if (nearbyCategory) {
+                    lastRequestKeyRef.current = null;
+                    void runCategorySearch(nearbyCategory);
+                  } else {
+                    handleClearSearch();
+                  }
+                }}
+              >
+                <Text style={styles.contextLink}>
+                  {nearbyCategory ? 'All in Category' : 'General Search'}
+                </Text>
               </Pressable>
             </View>
             <View style={styles.radiusRow}>
@@ -605,7 +668,13 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
                     {mode === 'compare'
                       ? 'No pharmacies currently have this medicine in stock.'
                       : mode === 'nearby'
-                      ? `No in-stock pharmacies found within ${radiusKm} km. Try a wider radius or ordinary search.`
+                      ? nearbyCategory && nearbySkippedMissingCoords > 0
+                        ? `No in-stock ${nearbyCategory} pharmacies with valid location coordinates were found within ${radiusKm} km. Try a wider radius or view all in category.`
+                        : nearbyCategory
+                        ? `No in-stock ${nearbyCategory} pharmacies found within ${radiusKm} km. Try a wider radius or view all in category.`
+                        : `No in-stock pharmacies found within ${radiusKm} km. Try a wider radius or ordinary search.`
+                      : mode === 'category' && inStockOnly
+                      ? 'No in-stock medicines found in this category. Disable the in-stock filter to view all results.'
                       : 'Try another medicine name or disable the in-stock filter.'}
                   </Text>
                 </View>
