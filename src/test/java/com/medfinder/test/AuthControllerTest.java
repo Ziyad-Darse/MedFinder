@@ -32,7 +32,7 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        TestDatabaseSupport.assumeSupabaseReachable();
+        TestDatabaseSupport.requireIsolatedTestDatabase();
         tokenService = new TokenService(TestDatabaseSupport.TEST_SECRET, 3600);
         AuthController controller = new AuthController(new AuthService(), tokenService);
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
