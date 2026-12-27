@@ -72,9 +72,13 @@ class ReservationControllerStatusFilterTest {
         assertEquals(ReservationStatus.PENDING, reservationService.lastStatus);
 
         int callsBeforeInvalidFilters = reservationService.callCount;
-        assertEquals(400, send(token, "/api/reservations/pharmacy?status=").statusCode());
+        HttpResponse<String> blankStatus = send(token, "/api/reservations/pharmacy?status=");
+        assertEquals(400, blankStatus.statusCode());
+        assertEquals(true, blankStatus.body().contains("PENDING, APPROVED, REJECTED, CANCELLED"));
         assertEquals(400, send(token, "/api/reservations/pharmacy?status=%20%20").statusCode());
-        assertEquals(400, send(token, "/api/reservations/pharmacy?status=UNKNOWN").statusCode());
+        HttpResponse<String> unknownStatus = send(token, "/api/reservations/pharmacy?status=UNKNOWN");
+        assertEquals(400, unknownStatus.statusCode());
+        assertEquals(true, unknownStatus.body().contains("PENDING, APPROVED, REJECTED, CANCELLED"));
         assertEquals(callsBeforeInvalidFilters, reservationService.callCount);
     }
 
