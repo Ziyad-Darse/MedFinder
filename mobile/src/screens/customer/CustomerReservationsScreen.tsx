@@ -181,8 +181,11 @@ export function CustomerReservationsScreen() {
       <View style={styles.filterBarWrap}>
         <ScrollView
           horizontal
-          showsHorizontalScrollIndicator={false}
+          showsHorizontalScrollIndicator
+          persistentScrollbar
           contentContainerStyle={styles.filterBar}
+          accessibilityRole="tablist"
+          accessibilityLabel="Reservation status filters"
         >
           {FILTERS.map((f) => {
             const active = selectedFilter === f.key;
@@ -190,6 +193,8 @@ export function CustomerReservationsScreen() {
               <Pressable
                 key={f.key}
                 onPress={() => setSelectedFilter(f.key)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
                 style={[styles.filterChip, active && styles.filterChipActive]}
               >
                 <Text
@@ -364,17 +369,20 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.borderSubtle,
   },
   filterBar: {
-    paddingHorizontal: 16,
+    paddingLeft: 16,
+    paddingRight: 28,
     paddingVertical: 10,
     gap: 8,
+    alignItems: 'center',
   },
   filterChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
     borderRadius: 999,
     backgroundColor: COLORS.background,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
+    flexShrink: 0,
   },
   filterChipActive: {
     backgroundColor: COLORS.primary,

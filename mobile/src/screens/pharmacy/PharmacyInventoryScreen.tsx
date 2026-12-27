@@ -149,6 +149,7 @@ export function PharmacyInventoryScreen({ navigation }: Props) {
           onChangeText={setFilterText}
           autoCapitalize="none"
           autoCorrect={false}
+          accessibilityLabel="Filter pharmacy inventory"
         />
         <PrimaryButton
           title="+ Add Medicine to Inventory"
@@ -159,8 +160,12 @@ export function PharmacyInventoryScreen({ navigation }: Props) {
       <View style={styles.container}>
         <ErrorBanner message={errorMessage} />
 
-        {isLoading ? (
-          <View style={styles.centerState}>
+        {isLoading && items.length === 0 ? (
+          <View
+            style={styles.centerState}
+            accessibilityRole="progressbar"
+            accessibilityLabel="Loading pharmacy inventory"
+          >
             <ActivityIndicator size="large" color={COLORS.primary} />
             <Text style={styles.stateText}>Loading pharmacy inventory...</Text>
           </View>
@@ -291,7 +296,7 @@ export function PharmacyInventoryScreen({ navigation }: Props) {
                   {errorMessage
                     ? 'Could not retrieve your pharmacy inventory. Check your connection and try again.'
                     : filterText.trim()
-                      ? 'Try another filter or clear the search box.'
+                      ? `No inventory items matched "${filterText.trim()}". Try another search term or clear the filter.`
                       : 'Tap "+ Add Medicine to Inventory" above to stock your first medicine.'}
                 </Text>
                 {errorMessage ? (
@@ -299,9 +304,18 @@ export function PharmacyInventoryScreen({ navigation }: Props) {
                     <PrimaryButton
                       title="Retry"
                       variant="secondary"
+                      loading={isLoading || isRefreshing}
                       onPress={() => {
                         void loadInventory(false);
                       }}
+                    />
+                  </View>
+                ) : filterText.trim() ? (
+                  <View style={styles.retryWrap}>
+                    <PrimaryButton
+                      title="Clear Filter"
+                      variant="secondary"
+                      onPress={() => setFilterText('')}
                     />
                   </View>
                 ) : null}
