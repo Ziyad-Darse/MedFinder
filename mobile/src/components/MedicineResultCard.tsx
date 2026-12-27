@@ -85,11 +85,17 @@ export function MedicineResultCard({
       </View>
 
       {item.isEstimated || item.isPrototype ? (
-        <View style={styles.estimateBanner}>
+        <View
+          style={styles.estimateBanner}
+          accessibilityLabel="Prototype estimate notice: indicative price and stock, not verified live pharmacy inventory"
+        >
           <Text style={styles.estimateText}>
             {item.isEstimated
               ? 'Estimated price & estimated stock (prototype data)'
               : 'Prototype pharmacy listing'}
+          </Text>
+          <Text style={styles.estimateSubtext}>
+            Indicative prototype values only — verify actual price and stock directly with the pharmacy.
           </Text>
         </View>
       ) : null}
@@ -276,6 +282,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#92400E',
+  },
+  estimateSubtext: {
+    marginTop: 2,
+    fontSize: 11,
+    lineHeight: 15,
+    color: '#78350F',
   },
   distanceText: {
     marginTop: 2,
