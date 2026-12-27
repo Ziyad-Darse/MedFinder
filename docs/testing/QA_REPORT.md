@@ -42,6 +42,8 @@ This QA pass executed all safe automated checks supported by the isolated local 
 | 4 | `.\mvnw.cmd "-Dmaven.compiler.release=22" test` | **PASS with skips** (exit `0`) | `Tests run: 42, Failures: 0, Errors: 0, Skipped: 10` (`BUILD SUCCESS`, `01:37 min`). 32 tests executed and passed; 10 database-dependent tests were skipped safely. |
 | 5 | Mobile unit tests | **NOT CONFIGURED** | `mobile/package.json` on `origin/dev` defines only `start`, `android`, `ios`, and `web` scripts (no test runner). |
 
+*(Note: Table above preserves the original `2026-12-26` baseline run by `Sisay-1234` on `2bf9531` (`dc6b2f31d8fb890123a08545a84c973ef4968e3e`). Two mobile unit test suites were subsequently added via PRs `#11` and `#13`, and the latest post-integration automated audit results on `origin/dev` `8b23502e3c29cb53fca0e3b8695faeb7375e5bac` are recorded in Section 7.3 below.)*
+
 ### Exact JUnit 5 Breakdown (Command #4)
 
 | Test Class | Run | Passed | Skipped | Failures / Errors | Time |
@@ -90,27 +92,27 @@ This QA pass executed all safe automated checks supported by the isolated local 
 
 ## 5. Bugs and Limitations Found (on `origin/dev`)
 
-1. **Java 25 vs. installed JDK 22 build mismatch (`BUILD FAILURE`):** Default `.\mvnw.cmd test-compile` fails on JDK `22.0.2` because `pom.xml` specifies `<maven.compiler.release>25</maven.compiler.release>`. Running with `"-Dmaven.compiler.release=22"` is required on JDK 22.
-2. **Database-backed JUnit tests skipped without local DB:** 10 of 42 JUnit tests require a reachable PostgreSQL database and were skipped cleanly in this isolated run (`ApiIntegrationTest`, `ApiServerTest` ×1, `AuthControllerTest` ×3, `InventoryControllerTest` ×1, `ReservationControllerTest` ×2, `SearchControllerTest` ×2).
-3. **No mobile unit test suite on `origin/dev`:** `mobile/package.json` has no `test` script; only TypeScript type-checking (`tsc --noEmit`) is available.
+1. **Java 25 vs. installed JDK 22 build mismatch (`BUILD FAILURE`):** Default `.\mvnw.cmd test-compile` fails on JDK `22.0.2` because `pom.xml` specifies `<maven.compiler.release>25</maven.compiler.release>`. Running with `"-Dmaven.compiler.release=22"` is required on JDK 22 (**44 tests total: 34 passed, 10 skipped, 0 failed.** on `origin/dev` `8b23502`; the 10 skipped tests require database credentials/configuration that were unavailable during the audit). Java 25 compatibility has not been independently tested.
+2. **Database-backed JUnit tests skipped without local DB:** 10 of 44 JUnit tests on `origin/dev` (`8b23502`; 10 of 42 in the `2026-12-26` baseline) require a reachable PostgreSQL database and were skipped cleanly because database credentials/configuration were unavailable (`ApiIntegrationTest`, `ApiServerTest` ×1, `AuthControllerTest` ×3, `InventoryControllerTest` ×1, `ReservationControllerTest` ×2, `SearchControllerTest` ×2).
+3. **Mobile unit test suites present, no `npm test` script:** `mobile/package.json` defines only `start`, `android`, `ios`, and `web` scripts (no `test` script), but two mobile unit test files are now on `origin/dev` and run directly via `node --test`: `mobile/src/utils/nearbySearch.test.ts` (`8 passed`, added in PR `#11`) and `mobile/src/utils/authValidation.test.mjs` (`8 passed`, added in PR `#13`). TypeScript type-checking (`npx tsc --noEmit`) also runs with `0` errors.
 4. **Slow `ApiServerTest` execution:** `ApiServerTest` took `86.48 s` out of `01:37 min` total Maven runtime.
-5. **PostgREST `ilike` search filter escaping on `origin/dev`:** `supabase/functions/medfinder-api/db.ts` on `origin/dev` uses `ilike` with `escapePostgrestLike` for medicine search queries without escaping/quoting regex/filter delimiters such as commas or parentheses. *(Note: open team PR #5 proposes a fix for `searchMedicinesByName`.)*
-6. **Blank `status` filter handling in Java `ReservationController` on `origin/dev`:** Query parameter `?status=` with blank value is ignored rather than rejected, and uppercasing is locale-dependent. *(Note: open team PR #4 proposes a fix.)*
-7. **Outdated `"Java backend"` wording in mobile UI/comments on `origin/dev`:** `PharmacyReservationDetailsScreen.tsx` and `apiConfig.ts` still reference the Java backend where the hosted Edge Function is now used. *(Note: open team PR #6 proposes a fix.)*
+5. **PostgREST `ilike` search filter escaping *(historical on `2bf9531`; fixed in PR `#5`)*:** On the `2026-12-26` baseline (`2bf9531`), `supabase/functions/medfinder-api/db.ts` used `ilike` with `escapePostgrestLike` without escaping/quoting regex/filter delimiters such as commas or parentheses. **Merged into `dev` via PR `#5` (`561582938ed210f734a512467360df4ad9a68ea8`) and integrated into `main` via PR `#10` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`).** *(Verify Edge Function deployment separately before relying on the fix in production.)*
+6. **Blank `status` filter handling in Java `ReservationController` *(historical on `2bf9531`; fixed in PR `#4`)*:** On the `2026-12-26` baseline (`2bf9531`), query parameter `?status=` with blank value was ignored rather than rejected, and uppercasing was locale-dependent. **Merged into `dev` via PR `#4` (`7600398f586b5cf278eeb34d5a8055525c656508`) and integrated into `main` via PR `#10` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`); adds `ReservationControllerStatusFilterTest`.**
+7. **Outdated `"Java backend"` wording in mobile UI/comments *(historical on `2bf9531`; fixed in PR `#6`)*:** `PharmacyReservationDetailsScreen.tsx` and `apiConfig.ts` previously referenced the Java backend where the hosted Edge Function is now used. **Merged into `dev` via PR `#6` (`b134122c451759ad82561dae1361cfee3a5cf2f0`) and integrated into `main` via PR `#10` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`).**
 8. **Pharmacy profile editing not implemented:** `PharmacyProfileScreen` shows only account-level fields (`userId`, `username`, `email`, `role`); pharmacy name, address, phone, and opening hours cannot be viewed or edited after registration.
 9. **No coordinates captured for newly registered pharmacies:** `PharmacyRegisterScreen` and `rpc_register_pharmacy` do not accept `latitude` / `longitude`. Newly registered pharmacies have `NULL` coordinates, so they are excluded from GPS nearby search and do not show **Get Directions**.
 10. **Prototype / estimated data disclaimer:** The 170 seeded prototype pharmacies use real geocoded locations, while their prices and stock quantities are simulated estimates (`is_prototype = TRUE`, `is_estimated = TRUE`). Not all pharmacies or stock counts are real-time verified.
 11. **Stateless Edge Function rate limiting:** Hosted Deno isolates do not implement cross-isolate `429` rate limiting on auth endpoints (unlike Java's single-JVM `RateLimiter`).
-12. **Minor UX polish:** Reservation lists/details show numeric IDs (`Pharmacy #ID`, `Customer #ID`, `Medicine #ID`), and `mobile/app.json` sets `"name": "mobile"`.
+12. **Minor UX polish:** Reservation lists/details show numeric IDs (`Pharmacy #ID`, `Customer #ID`, `Medicine #ID`). *(Historical note: `mobile/app.json` previously set `"name": "mobile"`; verified updated to `"name": "MedFinder"` via PR `#9`, `e049452a876478d80a92ae4ccc6970f43940700e`.)*
 
 ---
 
 ## 6. Recommendations Before Final Release
 
-1. **Merge and verify open team PRs targeting `dev`:** Review and merge the pending PRs for Java status filter validation (#4), Supabase search regex escaping (#5), mobile wording cleanup (#6), and README documentation (#7), then re-run `deno test`, `tsc --noEmit`, and Maven tests.
-2. **Deploy updated Edge Function (if PR #5 is merged):** Redeploy `medfinder-api` only after owner approval and verify `GET /api/medicines/search` against non-mutating queries.
-3. **Run full `42/42` Maven suite against an isolated local PostgreSQL 17 test DB:** Ensure the Java backend tests run against a disposable local DB rather than `.env`/Supabase.
-4. **Resolve JDK 25 alignment:** Either install/test on JDK 25 or align `pom.xml` with the team's standard JDK version so default `.\mvnw.cmd test` works out of the box.
+1. **Team PR integration status (`dev` and `main`):** All previously open team PRs targeting `dev` have been merged — PR `#4` (`7600398f586b5cf278eeb34d5a8055525c656508`), PR `#5` (`561582938ed210f734a512467360df4ad9a68ea8`), PR `#6` (`b134122c451759ad82561dae1361cfee3a5cf2f0`), PR `#7` (`31589704bab12f2b467112ccac7dec62722f33bc`), PR `#8` (`c4026d9b4cced5b9e5011b20e3759406334d710e`), and PR `#9` (`e049452a876478d80a92ae4ccc6970f43940700e`) — and integrated into `main` via PR `#10` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`). Subsequently, PR `#11` (`6214097271b9135dcdbd45f7cb62bca1246c9740`), PR `#13` (`4d5afcd8c32e7f0b4ff2d63d7603a5e6e973b79b`), and PR `#12` (`8b23502e3c29cb53fca0e3b8695faeb7375e5bac`) were merged into `dev` (not yet merged into `main`).
+2. **Deploy updated Edge Function (PR `#5` merged):** Redeploy `medfinder-api` only after explicit owner approval and verify `GET /api/medicines/search` against non-mutating queries. No deployment was performed during the documentation updates or read-only audit.
+3. **Run full `44/44` Maven suite against an isolated local PostgreSQL 17 test DB:** Ensure the Java backend tests run against a disposable local DB rather than `.env`/Supabase.
+4. **Resolve JDK 25 alignment:** Either install/test on JDK 25 or align `pom.xml` with the team's standard JDK version so default `.\mvnw.cmd test` works out of the box. *(Java 25 compatibility has not been independently tested.)*
 5. **Perform one final presentation rehearsal on a physical Android device (with approved temporary test accounts, cleaned up afterward):** Specifically cover the **on-device Customer & Pharmacy registration forms** and `CreateMedicineScreen` UI, plus search, GPS nearby, Google Maps directions, inventory CRUD, and reservation approve/reject/cancel using the hosted `preview` APK (`eas build --platform android --profile preview`).
 6. **Keep known limitations visible in the presentation:** Clearly state which pharmacies/inventory are prototype estimates, that newly registered pharmacies lack coordinates for GPS nearby/directions, and that pharmacy profile editing is planned future work.
 
@@ -120,13 +122,15 @@ This QA pass executed all safe automated checks supported by the isolated local 
 ## 7. 2026-12-27 Update — Physical Device Verification (Category-Nearby Search, App Label, and Offline Behavior)
 
 - **Date:** 2026-12-27
-- **Target Branch:** `dev` (`origin/dev` base: `e049452a876478d80a92ae4ccc6970f43940700e`)
-- **Prepared for Review by:** `Sisay-1234` (Quality Assurance and Testing — *not committed; pending Sisay's own review and commit*)
+- **Target Branch:** `dev` (original `2026-12-27` base: `e049452a876478d80a92ae4ccc6970f43940700e`; post-integration `origin/dev`: `8b23502e3c29cb53fca0e3b8695faeb7375e5bac`)
+- **QA Report Authorship:** `Sisay-1234` (original report commit `dc6b2f31d8fb890123a08545a84c973ef4968e3e`; PR `#12` commit `a3ece2e65c8845f1add10f7898b01dcdc473a358`, merged into `dev` via `8b23502e3c29cb53fca0e3b8695faeb7375e5bac`; PR `#13` commit `11bf9cbd7d1c21d99d65a1b1db80abf1c9257ebb`, merged into `dev` via `4d5afcd8c32e7f0b4ff2d63d7603a5e6e973b79b`)
 - **Physical Test Device:** Samsung Galaxy M13 (`SM-M135FU`), Android `14` (API `34`), OneUI `6.1`
-- **Package & Version:** `com.medfinder.mobile`, `versionName=1.0.0`, `versionCode=1`
-- **Builds Verified:**
+- **Package & Version:** `com.medfinder.mobile`, `versionName=1.0.0`, `versionCode=1`, `application-label:'MedFinder'` (verified in `mobile/app.json` `"name": "MedFinder"`, merged via PR `#9` `e049452a876478d80a92ae4ccc6970f43940700e`)
+- **Builds Referenced:**
   - Prior preview APK (launcher label fix, PR `#9`): `d9a6458c-3a91-4f97-9917-3a5f018712da` (`application-label:'MedFinder'`)
-  - Updated preview APK (category-nearby search fix, PR `#11`): `bbf06851-d0b5-4bcf-9063-76c1bddcc8b7` (`77,624,109` bytes, `application-label:'MedFinder'`, installed via `adb install -r` with `firstInstallTime=2026-12-21 20:17:52` preserved)
+  - Preview APK used for Section 7.1–7.2 device tests (category-nearby search fix, PR `#11`): `bbf06851-d0b5-4bcf-9063-76c1bddcc8b7` (`77,624,109` bytes, `application-label:'MedFinder'`, installed via `adb install -r` with `firstInstallTime=2026-12-21 20:17:52` preserved)
+  - Latest preview APK built from `origin/dev` `4d5afcd8c32e7f0b4ff2d63d7603a5e6e973b79b` (includes PR `#11` and PR `#13`; PR `#12` changed only `docs/testing/QA_REPORT.md`): **`92f976a0-9874-4dc5-bad8-431d43a184cb`** (`https://expo.dev/artifacts/eas/jS2w0gIHLEdKjWjNd5DUDeVg2kjm16agSvddvw5V5Bs.apk`, package `com.medfinder.mobile`, version `1.0.0`)
+- **User-Confirmed Physical-Device Retest (APK `92f976a0`):** After PR `#11` and PR `#13` were merged into `dev`, the device owner (Ziyad) confirmed that category-based nearby pharmacy search works on the physical Samsung Galaxy M13 using the latest APK `92f976a0`. This user-reported physical-device confirmation is distinct from the read-only automated audit in Section 7.3 (which did not run new physical-device taps or rebuild the APK).
 - **Production Safety:** Read-only customer queries only. No production accounts, inventory records, or reservations were created or modified, and no Edge Function deployment occurred.
 
 ### 7.1 Physical-Device Test Results — Category-Nearby & Search Workflows (APK `bbf06851`)
@@ -153,22 +157,25 @@ This QA pass executed all safe automated checks supported by the isolated local 
 | **Offline behavior (Airplane Mode)** | **PASS (graceful failure, no offline search)** | Enabled Airplane Mode (`airplane_mode_on: 1`, `Active default network: none`). After `force-stop` and relaunch offline, the app did not crash and restored the active session from `expo-secure-store`. Previously rendered results stayed visible only while kept in memory; fresh category search offline displayed `"Unable to reach the MedFinder server. Please check that the backend is running."` plus a `"Search Unavailable"` card with **Retry**. After disabling Airplane Mode, Wi-Fi reconnected in 6s and retrying loaded fresh results without restarting. |
 | **Session persistence on `adb install -r` of `bbf06851`** | **FAIL / NOT ACTIVE** | First launch after installing `bbf06851` opened to the **Welcome** screen (`Sign In / Register` / `Browse as Customer`). Because `firstInstallTime` was unchanged (`2026-12-21 20:17:52`), no uninstall occurred; most likely the stored bearer token expired naturally or the account was signed out between runs. Manual sign-in was completed before testing Section 7.1. |
 
-### 7.3 Automated Non-Production Tests (PR `#11` Fix Branch)
+### 7.3 Automated Non-Production Tests (Post-Integration Audit on `origin/dev` `8b23502`)
 
-These checks run strictly offline with no production database access and are separate from the physical-device results above:
+These checks run strictly offline with no production database access and are separate from the physical-device results in Sections 7.1–7.2 and the user-confirmed Galaxy M13 retest on APK `92f976a0`:
 
 | Command | Result | Scope |
 |---|---|---|
-| `npx tsc --noEmit` *(in `mobile/`)* | **PASS** (exit `0`) | TypeScript compilation across app source (`**/*.test.ts` excluded via `mobile/tsconfig.json`). |
-| `node --test src/utils/nearbySearch.test.ts` *(in `mobile/`)* | **PASS** (`8 passed \| 0 failed`) | Covers Haversine calculation, Java `InventoryRepository` 3-decimal parity (`4.331` / `1.344` km), invalid/missing coordinate handling, radius filtering, same-pharmacy two-medicine sorting, invalid user coordinates, `filterCategoryResults` (`inStockOnly`), and name-vs-category precedence (`resolveNearbySearchTarget`). |
-| `deno test --allow-env supabase/functions/medfinder-api/index.test.ts` | **PASS** (`6 passed \| 0 failed`) | Full 23-route Edge Function router, PBKDF2/HMAC parity, PostgREST wire/escaping, body-size limits, and security checks. |
+| `.\mvnw.cmd test-compile` *(default, JDK `22.0.2`)* | **FAIL** *(expected mismatch)* | `pom.xml` targets Java `25`, which JDK `22.0.2` rejects. Java `25` compatibility has not been independently tested. |
+| `.\mvnw.cmd "-Dmaven.compiler.release=22" test` | **PASS with skips** (**44 tests total: 34 passed, 10 skipped, 0 failed.**) | Includes PR `#4` (`ReservationControllerStatusFilterTest`). The 10 skipped tests require database credentials/configuration that were unavailable during the audit. |
+| `npx tsc --noEmit` *(in `mobile/`)* | **PASS** (`0` errors) | TypeScript compilation across app source (`**/*.test.ts` excluded via `mobile/tsconfig.json`). |
+| `node --test src/utils/nearbySearch.test.ts` *(in `mobile/`)* | **PASS** (`8 passed \| 0 failed`) | Added in PR `#11`. Covers Haversine calculation, Java `InventoryRepository` 3-decimal parity (`4.331` / `1.344` km), invalid/missing coordinate handling, radius filtering, same-pharmacy two-medicine sorting, invalid user coordinates, `filterCategoryResults` (`inStockOnly`), and name-vs-category precedence (`resolveNearbySearchTarget`). |
+| `node --test src/utils/authValidation.test.mjs` *(in `mobile/`)* | **PASS** (`8 passed \| 0 failed`) | Added in PR `#13` (`Sisay-1234`). Covers shared Customer/Pharmacy authentication validation, backend `AUTH_LIMITS` parity against `router.ts`, required fields, email boundaries, and login/registration password rules. |
+| `deno test --allow-env supabase/functions/medfinder-api/index.test.ts` | **PASS** (`6 passed \| 0 failed`) | Full 23-route Edge Function router, PBKDF2/HMAC parity, PostgREST wire/escaping (PR `#5`), body-size limits, and security checks. |
 
 ### 7.4 Confirmed Defect Reproduction & Remaining UX Limitations
 
-1. **Category-based nearby search validation bug *(fixed in open PR `#11`, pending merge into `dev`)*:**
+1. **Category-based nearby search validation bug *(fixed and merged into `dev` via PR `#11`, `6214097271b9135dcdbd45f7cb62bca1246c9740`)*:**
    - *Reproduction (on `origin/dev` `e049452` / APK `d9a6458c`):* Log in as Customer → **Browse Categories** → **Painkiller** → tap **Find Nearby Pharmacies** → error banner displayed `"Please enter a medicine name before searching nearby pharmacies."`
    - *Root cause:* `MedicineSearchScreen` left `query` empty in `category` mode, and `handleNearbySearch` validated only `query.trim()` while ignoring `activeCategory` (even though `/api/medicines/category` already returns `latitude` and `longitude`).
-   - *Status:* Fix verified on Galaxy M13 via APK `bbf06851`; open as PR `#11` targeting `dev`.
+   - *Status:* **Merged into `dev` via PR `#11` (`6214097271b9135dcdbd45f7cb62bca1246c9740`, original commit `f6afaca81b5adee0b88c194e43f10f341fda4912`).** Verified on Galaxy M13 via preview APK `bbf06851` (Section 7.1) and subsequently confirmed by the user on the latest preview APK `92f976a0` (built from `4d5afcd`). *(Not yet merged into `main`.)*
 2. **Offline error banner wording:** On network loss, the red banner reports `"Please check that the backend is running."`, which can confuse end users who simply lack internet connectivity (the `"Search Unavailable"` card underneath is clearer).
 3. **Fresh GPS request on radius change:** Tapping `5 km` / `10 km` / `25 km` requests a new GPS fix each time, causing ~8–10+ second waits indoors (`"Getting your location..."`).
 4. **My Reservations chip clipping:** On a 1080px-wide screen, the `Cancelled` status chip extends slightly off the right edge (horizontally scrollable, not obvious at a glance).
@@ -181,3 +188,20 @@ The following workflows were **not** executed live on the Galaxy M13 in this pas
 - **Customer reservation creation and cancellation** (requires approved non-production test data / accounts).
 - **All Pharmacy account workflows** (login/logout, dashboard, profile, inventory add/edit/remove, incoming reservations, approve/reject, and live stock deduction) — blocked because no designated non-production Pharmacy test account credentials were available, and prototype pharmacy accounts are intentionally blocked from login.
 - **Note on prior historical evidence:** End-to-end reservation and pharmacy workflows were previously recorded in `docs/supabase-migration/stage-m2/M2_STEP_7B_COMPLETE_PHYSICAL_WORKFLOW_REPORT.md` (2026-12-24) using temporary accounts that were subsequently deleted during cleanup.
+
+### 7.6 Post-Integration Merge Summary (`dev` at `8b23502e3c29cb53fca0e3b8695faeb7375e5bac`)
+
+| PR | Scope | Author / Attribution | Target | Merge Commit | Status |
+|---:|---|---|---|---|---|
+| `#4` | Blank `status` filter validation + `ReservationControllerStatusFilterTest` | Team (`feature/java-backend-asiya`) | `dev` *(+ `main` via `#10`)* | `7600398f586b5cf278eeb34d5a8055525c656508` | **Merged** |
+| `#5` | PostgREST search filter escaping + test | Team (`feature/supabase-duguma`) | `dev` *(+ `main` via `#10`)* | `561582938ed210f734a512467360df4ad9a68ea8` | **Merged** |
+| `#6` | Mobile wording cleanup (`apiConfig.ts`, `PharmacyReservationDetailsScreen.tsx`) | Team (`feature/mobile-app-siyane`) | `dev` *(+ `main` via `#10`)* | `b134122c451759ad82561dae1361cfee3a5cf2f0` | **Merged** |
+| `#7` | `README.md` documentation update | Team (`feature/documentation-dawit`) | `dev` *(+ `main` via `#10`)* | `31589704bab12f2b467112ccac7dec62722f33bc` | **Merged** |
+| `#8` | Initial QA report (`dc6b2f31d8fb890123a08545a84c973ef4968e3e`) | `Sisay-1234` | `dev` *(+ `main` via `#10`)* | `c4026d9b4cced5b9e5011b20e3759406334d710e` | **Merged** |
+| `#9` | Android launcher name `mobile` → `MedFinder` (`mobile/app.json`) | `Ziyad-Darse` | `dev` *(+ `main` via `#10`)* | `e049452a876478d80a92ae4ccc6970f43940700e` | **Merged** |
+| `#10` | Release integration `dev` → `main` | `Ziyad-Darse` | `main` | `2e0b4cf52780e906a411a7ff0c193d2af90aba4d` | **Merged** |
+| `#11` | Category-based nearby pharmacy search fix + `nearbySearch.test.ts` (`f6afaca81b5adee0b88c194e43f10f341fda4912`) | `Ziyad-Darse` | `dev` | `6214097271b9135dcdbd45f7cb62bca1246c9740` | **Merged** |
+| `#13` | Auth validation & backend parity tests (`authValidation.test.mjs`, `11bf9cbd7d1c21d99d65a1b1db80abf1c9257ebb`) | `Sisay-1234` | `dev` | `4d5afcd8c32e7f0b4ff2d63d7603a5e6e973b79b` | **Merged** |
+| `#12` | Expanded `2026-12-27` Galaxy M13 QA report (`a3ece2e65c8845f1add10f7898b01dcdc473a358`) | `Sisay-1234` | `dev` | `8b23502e3c29cb53fca0e3b8695faeb7375e5bac` | **Merged** |
+
+*Note: PRs `#11`, `#13`, and `#12` are merged into `dev` and have not yet been integrated into `main` (`2e0b4cf52780e906a411a7ff0c193d2af90aba4d`). All previously recorded `PARTIAL`, `NOT TESTED`, `FAIL / NOT ACTIVE`, and UX limitations remain open unless new verified evidence is collected.*
