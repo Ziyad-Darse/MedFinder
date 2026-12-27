@@ -7,7 +7,7 @@
 
 ## A. Project Introduction
 
-- **What MedFinder is:** A full-stack medicine availability, price comparison, and reservation platform built with a **Core Java 25** object-oriented backend, a **Supabase PostgreSQL 17** cloud database, and a **React Native (Expo)** mobile app.
+- **What MedFinder is:** A full-stack medicine availability, price comparison, and reservation platform with a **React Native (Expo)** mobile app, a **hosted Supabase Edge Function (`medfinder-api`, Deno/TypeScript)** serving preview/production builds, a **Core Java 25** object-oriented REST API preserved for local development and CS2010 coursework, and a **Supabase PostgreSQL 17** database.
 - **Problem addressed:** Patients often visit multiple pharmacies in person because they do not know which pharmacy has a required medicine in stock or at what price.
 - **Intended users:**
   - **Customers (`CUSTOMER`):** Patients or buyers searching for medicines, comparing prices, and reserving stock before visiting a pharmacy.
@@ -39,17 +39,17 @@
 
 ## C. System Architecture
 
-MedFinder uses a layered client–server architecture:
+MedFinder uses a **dual-backend architecture** sharing the same PostgreSQL 17 schema and 23-route REST contract (see `docs/architecture/DUAL_BACKEND_PARITY.md`):
 
-**React Native Mobile App (Expo) → Java REST API (`ApiServer` + Controllers) → Service Layer → JDBC Repository Layer → Supabase PostgreSQL 17**
+- **Hosted Preview / Production Mobile App:** React Native (Expo / TypeScript) → **Supabase Edge Function (`medfinder-api`, Deno/TypeScript)** → PostgREST + `service_role`-only atomic PostgreSQL RPC functions (`rpc_*`).
+- **Local Development / OOP Coursework Backend:** React Native (Expo / TypeScript, demo mode) → **Core Java 25 REST API (`ApiServer` + Controllers + Services + JDBC Repositories)** → PostgreSQL 17 over SSL.
 
 ```mermaid
 flowchart LR
-    Mobile["React Native Mobile App (Expo / TypeScript)"] -->|"HTTP/JSON + Bearer Token"| ApiServer["ApiServer (JDK HttpServer :8080)"]
-    ApiServer --> Controllers["Controllers (Auth, Search, Inventory, Reservation)"]
-    Controllers --> Services["Services (AuthService, SearchService, InventoryService, ReservationService)"]
-    Services --> Repos["JDBC Repositories (PreparedStatement + Transactions)"]
-    Repos -->|"JDBC + SSL"| DB[("Supabase PostgreSQL 17")]
+    Mobile["React Native Mobile App (Expo / TypeScript)"] -->|"Hosted preview/prod (HTTPS + Bearer Token)"| Edge["Supabase Edge Function (medfinder-api, Deno)"]
+    Mobile -.->|"Local dev / demo (HTTP + Bearer Token)"| ApiServer["Java ApiServer (JDK HttpServer :8080)"]
+    Edge -->|"PostgREST + service_role RPCs"| DB[("Supabase PostgreSQL 17 (RLS Enabled)")]
+    ApiServer -->|"JDBC + SSL + Transactions"| DB
 ```
 
 ### Why the Mobile App Does Not Connect Directly to the Database
@@ -152,13 +152,13 @@ In `ReservationRepository.approveReservation(...)`:
 
 ## G. Testing Results
 
-### Automated Verification (Latest Run)
-| Suite / Check | Result | Scope |
-|---|---|---|
-| Maven JUnit 5 (`.\mvnw.cmd test`) | **42 / 42 PASS** | `ApiExecutorTest` (4), `ApiIntegrationTest` (1), `ApiServerTest` (7), `AuthControllerTest` (3), `InventoryControllerTest` (1), `PrototypeSeedImporterTest` (7), `RateLimiterTest` (5), `ReservationControllerTest` (2), `SearchControllerTest` (2), `TokenServiceTest` (10). |
-| OOP Integration Suite (`com.medfinder.test.Main`) | **29 / 29 PASS** | In-memory OOP models, inheritance, search, price comparison, reservation approval/rejection/cancellation, stock overflow/insufficient stock. |
-| Mobile TypeScript (`npx tsc --noEmit`) | **PASS (0 errors)** | Full `mobile/src/` type check. |
-| Expo Android Export (`expo export --platform android`) | **PASS** | Bundled 886 modules (`2.1MB` `.hbc` bundle). |
+### Automated Verification (Summary & Source of Truth)
+Exact latest test counts are maintained in `docs/testing/QA_REPORT.md` so this guide never drifts out of date.
+- **Java Maven JUnit 5** (`.\mvnw.cmd "-Dmaven.compiler.release=22" test`): covers controllers, security (`TokenService`, `RateLimiter`, `PasswordUtil`), models, validation, Haversine distance parity, HTTP helper utilities, and isolated database fail-closed safety (`DatabaseConnectionTest`). DB-backed integration tests skip cleanly when no disposable local PostgreSQL test DB is configured.
+- **Supabase Edge Function (Deno)** (`deno test supabase/functions/medfinder-api/index.test.ts`): offline mocked coverage of auth, reservations, inventory validation/ownership, `PgError` mapping, nearby bounds/address fallback, PostgREST query escaping, request size limits, and CORS allowlist/`Vary: Origin`.
+- **Mobile (`mobile/`)**: `npx tsc --noEmit`, scoped Vitest (`npm test` → `apiConfig.test.ts`), and `node --test` suites (`nearbySearch.test.ts`, `authValidation.test.mjs`, `errorHandling.test.mjs`, Node `>= 22.6`).
+- **Core Java OOP Integration Suite** (`com.medfinder.test.Main`): historical `29/29 PASS` in-memory OOP verification.
+- **Expo Android Export** (`expo export --platform android`): historical `PASS` (`886` modules).
 
 ### Manual Physical-Device Testing (`SM-M135FU` via Expo Go + USB)
 - **Verified live on phone:** Welcome screen, Customer & Pharmacy registration/login, Customer dashboard, category search, **Find Nearby Pharmacies** (on-demand GPS location, `5 km` / `10 km` / `25 km` radius chips, **Nearest first** & **Lowest price first** sorting, `distanceKm` display, `Estimated price` & `Estimated stock` labels, GPS-disabled error handling, external **Get Directions** launch in Google Maps), price comparison, reservation creation, reservation history & cancellation, Pharmacy dashboard & live pending badge, reservation details, approve (with verified stock deduction) & reject, catalog search & create medicine, inventory add/price update/stock update/remove, corrected Step 16 inventory back-stack (`popTo`), invalid login error banner, server-unavailable error & `Retry` recovery, logout, and session persistence across app restart (`expo-secure-store`).
@@ -282,8 +282,8 @@ In `ReservationRepository.approveReservation(...)`:
 7. **Q: Why didn't you use Spring Boot?**  
    **A:** By project/instructor requirement, we use Core Java 25 and the JDK's built-in `com.sun.net.httpserver.HttpServer` with Gson `2.11.0` and plain JDBC, which keeps every HTTP, threading, and SQL detail explicit.
 
-8. **Q: Why does the React Native app call the Java API instead of Supabase directly?**  
-   **A:** Connecting directly from mobile would expose database credentials and bypass server-side role checks, rate limiting, and atomic `FOR UPDATE` reservation transactions.
+8. **Q: Does the hosted mobile app call the Java API directly or the Supabase Edge Function?**  
+   **A:** Hosted `preview` and `production` mobile builds call the deployed **Supabase Edge Function (`medfinder-api`)** over HTTPS, which delegates atomic operations to PostgreSQL RPC functions (`service_role` only). The **Core Java 25 `ApiServer`** implements the exact same 23-route contract and runs locally for OOP coursework and USB demo mode. Neither client ever receives database credentials.
 
 9. **Q: Why did you choose Supabase PostgreSQL?**  
    **A:** It provides a managed cloud PostgreSQL 17 instance over SSL with standard JDBC support, `FOR UPDATE` row locking, check constraints, and role-enforcement triggers—accessible from any team member's machine without local DB setup differences.
@@ -315,8 +315,8 @@ In `ReservationRepository.approveReservation(...)`:
 18. **Q: How is the token stored on the mobile device?**  
     **A:** `tokenStorage.ts` stores the token and serialized user info in `expo-secure-store` (Android Keystore-backed encrypted storage), allowing session restoration across app restarts and clearing on `signOut()`.
 
-19. **Q: What happens if `ApiServer` is overloaded or down?**  
-    **A:** On the backend, `ApiServer` uses a bounded `ThreadPoolExecutor` (`ApiExecutorFactory`) and a `Semaphore` concurrency gate that immediately returns `503 Service Unavailable`. On mobile, `apiClient.ts` enforces a 15-second `AbortController` timeout and displays a clear error banner with `Retry`.
+19. **Q: What happens if the backend is overloaded or down?**  
+    **A:** On the Java backend, `ApiServer` uses a bounded `ThreadPoolExecutor` (`ApiExecutorFactory`) and a `Semaphore` concurrency gate that immediately returns `503 Service Unavailable`. On mobile, `apiClient.ts` enforces a 60-second `AbortController` timeout (accommodating cold starts) and maps network/timeout/HTTP errors via the shared `apiErrors.ts` helper for `ErrorBanner` and `Retry` recovery.
 
 20. **Q: What automated and manual tests verify the system?**  
     **A:** 42 JUnit 5 tests (`.\mvnw.cmd test`), 29 OOP integration tests (`com.medfinder.test.Main`), `npx tsc --noEmit` (0 errors), `expo export --platform android` (886 modules), and live end-to-end physical-device testing on a Samsung Galaxy M13 via Expo Go.

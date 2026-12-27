@@ -48,9 +48,10 @@ Both backends share the same 23-route REST contract, `PBKDF2WithHmacSHA256` pass
 
 ## Prerequisites
 
-- **Java JDK 25** (`java -version` should report 25)
+- **Java JDK 25** (configured in `pom.xml`); note that local verification in this workspace ran on **JDK 22** using `-Dmaven.compiler.release=22`
 - **Maven Wrapper** (included in the repository: `mvnw.cmd` on Windows, `./mvnw` on macOS/Linux — no global Maven installation required)
-- **Node.js and npm** (for the Expo mobile project under `mobile/`)
+- **Node.js `>= 22.6` (Node 24 LTS recommended) and npm** (for the Expo mobile project under `mobile/` and built-in `node --test` TypeScript stripping)
+- **Deno** (optional, for running the mocked `supabase/functions/medfinder-api/index.test.ts` suite offline)
 - **Supabase PostgreSQL** project (Session Pooler host, port, database name, user, and password)
 - **Physical Android phone** with **USB Debugging** enabled and **Expo Go** (compatible with Expo SDK 58) installed from Google Play Store
 - **Android SDK `platform-tools` (`adb`)** on the host machine for USB reverse port forwarding
@@ -363,7 +364,7 @@ Remove-Item -Recurse -Force .expo-export-tmp
 - **No distributed rate limiting on Edge Function:** Unlike Java's single-JVM `RateLimiter`, stateless Deno isolates do not enforce cross-isolate `429` rate limiting on auth routes.
 - **Reservation screen labels:** Customer and pharmacy reservation lists/details currently display numeric identifiers (`Pharmacy #ID`, `Customer #ID`, `Medicine #ID`) rather than resolved names.
 - **Java 25 local verification:** `pom.xml` targets Java 25, while historical `42/42` Maven test evidence ran on JDK 22 against a disposable local PostgreSQL 17 instance.
-- **Mobile display name:** `mobile/app.json` currently sets `"name": "mobile"` (Android package `com.medfinder.mobile`).
+- **Mobile display name & package ID:** Production/preview builds use `com.medfinder.mobile`; local isolated Android demo mode (`docs/demo/LOCAL_ANDROID_DEMO.md`) uses a separate demo package ID and launcher name (`MedFinder Demo`). Check `mobile/app.config.js` for the dynamic configuration.
 
 ---
 
@@ -388,9 +389,11 @@ Remove-Item -Recurse -Force .expo-export-tmp
 
 ## Project Status
 
+- **Architecture & Dual-Backend Parity:** See [docs/architecture/DUAL_BACKEND_PARITY.md](docs/architecture/DUAL_BACKEND_PARITY.md) for the route-by-route parity between Java `ApiServer` and the hosted Supabase Edge Function (`medfinder-api`).
+- **Prototype Seed Status:** See [docs/data-research/prototype-seed/SEED_STATUS.md](docs/data-research/prototype-seed/SEED_STATUS.md) for the deployed schema/coordinate status and prototype data disclosures.
 - **Verified working (hosted Edge Function + physical Android device):** Customer/pharmacy login, medicine search, category filtering, in-stock filtering, price comparison, GPS nearby search and Google Maps directions (for geocoded prototype pharmacies), pharmacy inventory CRUD (add, update price, update stock, remove), and reservation lifecycle (create, cancel, approve with atomic stock deduction, reject).
 - **Partially implemented / limited:** Pharmacy profile viewing/editing, coordinates on newly registered pharmacies, cross-isolate Edge Function rate limiting, and separate on-device registration form UI verification (see **Known Limitations and Verification Status** above).
-- **Historical automated evidence on `origin/dev`:** `42/42` Maven JUnit 5 tests (JDK 22 override + disposable local PostgreSQL 17), `5/5` Deno Edge Function tests (local mocks), and `0` TypeScript errors on the mobile app.
+- **Automated offline test baseline (post-PR #15 and team integration):** Maven JUnit 5 (JDK 22 override; isolated DB-backed tests skip cleanly when no disposable local PostgreSQL test DB is configured), Deno Edge Function tests (local mocks), mobile TypeScript (`npx tsc --noEmit`), scoped Vitest (`apiConfig.test.ts`), and `node --test` suites (Node `>= 22.6`). See `docs/testing/QA_REPORT.md` for exact run counts.
 
 ## Course Information
 
