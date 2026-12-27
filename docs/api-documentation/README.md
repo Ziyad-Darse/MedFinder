@@ -588,3 +588,13 @@ All errors return an `ErrorResponse` JSON payload:
   - **Coordinate-based nearby search:** `/api/medicines/nearby` supports `lat`, `lon`, and optional `radiusKm` using Haversine distance calculation (with `address` preserved as a fallback). Pharmacies with `NULL` coordinates are safely excluded from coordinate-based nearby queries.
   - **No pharmacy inventory management HTTP endpoints yet:** Inventory CRUD exists in `InventoryRepository` but is not yet exposed over HTTP controllers.
   - **No token revocation/refresh endpoint:** Tokens are stateless HMAC-SHA256 tokens valid until `expiresAt`.
+## 10. HTTP Status Codes Reference
+
+| Status Code | Meaning | Typical Cause |
+| :--- | :--- | :--- |
+| 200 OK | Request succeeded | Medicine search, pharmacy lookup, or update completed |
+| 201 Created | Resource created | New reservation or inventory record added |
+| 400 Bad Request | Invalid input | Missing required fields or invalid query parameters |
+| 401 Unauthorized | Authentication failed | Missing or expired bearer token |
+| 403 Forbidden | Access denied | User role lacks permission for the requested pharmacy |
+| 404 Not Found | Resource not found | Requested medicine ID or pharmacy ID does not exist

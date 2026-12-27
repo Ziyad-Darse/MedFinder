@@ -121,3 +121,8 @@ Never commit:
 - Personal information, real account identifiers, device serial numbers, or private test records.
 
 Use placeholders in examples. Review `git status` and `git diff --cached` before every commit; if a secret or personal data may have been staged, stop and tell the owner rather than pushing it.
+## Pre-Commit & Pull Request Checklist
+- Pull the latest changes from main before editing files to avoid merge conflicts.
+- Keep commits focused on a single feature, bug fix, or documentation update.
+- Use clear commit prefixes (feat:, fix:, docs:, test:) so project history remains easy to review.
+- Confirm that no .env files, API keys, or local IDE configuration changes are staged.
