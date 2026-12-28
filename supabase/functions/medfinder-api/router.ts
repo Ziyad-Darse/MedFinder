@@ -557,6 +557,17 @@ export function createMedfinderHandler(deps: RouterDeps): (req: Request) => Prom
           cleanItems.push({ medicineId: medId, quantity: qty });
         }
 
+        const targetPharmacy = await db.getPharmacyReservationTarget(pharmacyId);
+        if (!targetPharmacy) {
+          throw new ApiError(404, "Pharmacy not found.");
+        }
+        if (targetPharmacy.isPrototype) {
+          throw new ApiError(
+            409,
+            "This pharmacy is a prototype listing and cannot accept live reservations. Please choose a registered pharmacy.",
+          );
+        }
+
         try {
           const created = await db.rpcCreateReservation(auth.userId, pharmacyId, cleanItems);
           return jsonResponse(req, 201, created, allowedOrigins);

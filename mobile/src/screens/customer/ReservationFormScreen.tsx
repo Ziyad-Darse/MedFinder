@@ -81,6 +81,12 @@ export function ReservationFormScreen({ navigation, route }: Props) {
     }
     setServerError(null);
 
+    if (medicine.isPrototype) {
+      setServerError(
+        'This pharmacy is a prototype listing and cannot accept live reservations. Please choose a registered pharmacy.'
+      );
+      return;
+    }
     if (medicine.medicineId <= 0 || medicine.pharmacyId <= 0) {
       setServerError('Invalid medicine or pharmacy selection.');
       return;
@@ -210,7 +216,13 @@ export function ReservationFormScreen({ navigation, route }: Props) {
               </View>
             </View>
 
-            <ErrorBanner message={serverError} />
+            <ErrorBanner
+              message={
+                medicine.isPrototype
+                  ? 'This pharmacy is a prototype listing and cannot accept live reservations. Please choose a registered pharmacy.'
+                  : serverError
+              }
+            />
 
             <Text style={styles.inputLabel}>Quantity</Text>
             <View style={styles.stepperRow}>
@@ -280,7 +292,11 @@ export function ReservationFormScreen({ navigation, route }: Props) {
               title="Submit Reservation"
               onPress={handleSubmit}
               loading={isSubmitting}
-              disabled={isSubmitting || medicine.availableQuantity <= 0}
+              disabled={
+                isSubmitting ||
+                medicine.isPrototype ||
+                medicine.availableQuantity <= 0
+              }
             />
           </View>
         </ScrollView>
