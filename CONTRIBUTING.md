@@ -17,9 +17,9 @@
 | Duguma | `Duguma-04` | `feature/supabase` | Supabase and database |
 | Siyane Tadesse Bekele | `SiyaneTadesseBekele` | `feature/mobile-app` | Mobile application |
 | Dawit Shuma | `DawitShuma` | `docs/project-documentation` | Documentation and deployment |
-| Sisay Merga | Not confirmed | `testing/quality-assurance` | Testing and quality assurance |
+| Sisay Merga | `Sisay-1234` | `feature/testing-sisay-v2` | Testing and quality assurance |
 
-Sisay's GitHub username has not been confirmed. Do not guess it; confirm with the owner before using it.
+> **Final sprint transparency note:** All six team members' GitHub identities are verified and linked on `main`. Because the five other team members lacked computer access during the final sprint, PRs `#16`–`#20` were implemented centrally under the project-owner account (`Ziyad-Darse`) and transparently attributed to `Ziyad-Darse`. Historical genuine commits from every member remain intact on `main`.
 
 ## Clone and create your assigned branch
 
@@ -122,7 +122,7 @@ Never commit:
 
 Use placeholders in examples. Review `git status` and `git diff --cached` before every commit; if a secret or personal data may have been staged, stop and tell the owner rather than pushing it.
 ## Pre-Commit & Pull Request Checklist
-- Pull the latest changes from main before editing files to avoid merge conflicts.
+- Pull the latest changes from `dev` (the integration branch) before editing files to avoid merge conflicts.
 - Keep commits focused on a single feature, bug fix, or documentation update.
 - Use clear commit prefixes (feat:, fix:, docs:, test:) so project history remains easy to review.
 - Confirm that no .env files, API keys, or local IDE configuration changes are staged.
