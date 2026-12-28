@@ -46,7 +46,17 @@ function createMockDb(): DbClient {
       isPrototype: true,
     },
   ];
-  const pharmacyOwnerMap = new Map<number, { pharmacyId: number; name: string; address: string; phone: string; lat: number | null; lon: number | null }>();
+  const pharmacyOwnerMap = new Map<number, { pharmacyId: number; name: string; address: string; phone: string; lat: number | null; lon: number | null; isPrototype?: boolean }>();
+  // Seed a prototype pharmacy (same pattern as real DB rows whose users have is_prototype = true)
+  pharmacyOwnerMap.set(1, {
+    pharmacyId: 160,
+    name: "Kenema Pharmacy",
+    address: "Akaki Kality, Addis Ababa",
+    phone: "+251115500007",
+    lat: 8.897806,
+    lon: 38.76963,
+    isPrototype: true,
+  });
   const medicines: MedicineDto[] = [
     {
       medicineId: 10,
@@ -275,6 +285,12 @@ function createMockDb(): DbClient {
       if (idx < 0) return false;
       inventory.splice(idx, 1);
       return true;
+    },
+
+    async getPharmacyReservationTarget(pharmacyId: number) {
+      const ph = [...pharmacyOwnerMap.values()].find((p) => p.pharmacyId === pharmacyId);
+      if (!ph) return null;
+      return { pharmacyId: ph.pharmacyId, isPrototype: Boolean(ph.isPrototype) };
     },
 
     async rpcCreateReservation(customerId, pharmacyId, items): Promise<ReservationResponseDto> {
@@ -998,6 +1014,9 @@ Deno.test("PgError mapping translates database error codes to expected HTTP stat
   for (const tc of cases) {
     const failingDb: DbClient = {
       ...baseDb,
+      async getPharmacyReservationTarget(pharmacyId) {
+        return { pharmacyId, isPrototype: false };
+      },
       async rpcCreateReservation() {
         throw new PgError(tc.code, tc.message);
       },
@@ -1103,4 +1122,137 @@ Deno.test("CORS allowlist returns exact matching origin with Vary: Origin and om
   );
   assertEquals(disallowedRes.status, 200);
   assertEquals(disallowedRes.headers.get("Access-Control-Allow-Origin"), null);
+});
+
+Deno.test("Reservation visibility: prototype pharmacy blocked (409); registered Kenema receives multi-item reservation cleanly", async () => {
+  const db = createMockDb();
+  const handler = createMedfinderHandler({ db, tokenSecretBytes: TEST_SECRET });
+
+  const call = async (path: string, method = "GET", body?: unknown, token?: string) => {
+    const headers: Record<string, string> = {};
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    const res = await handler(
+      new Request(`https://example.supabase.co/functions/v1/medfinder-api${path}`, {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+      }),
+    );
+    const text = await res.text();
+    return { status: res.status, json: text ? JSON.parse(text) : null };
+  };
+
+  // Register customer, registered "Kenema Pharmacy" (distinct from prototype pharmacyId=160), and another pharmacy
+  const custReg = await call("/api/auth/register/customer", "POST", {
+    username: "kenema_cust",
+    email: "kenema_cust@example.com",
+    password: "Password123!",
+    phoneNumber: "+251911300001",
+    address: "Addis Ababa",
+  });
+  assertEquals(custReg.status, 201);
+  const custToken = custReg.json.token;
+
+  const kenemaReg = await call("/api/auth/register/pharmacy", "POST", {
+    username: "kenema_registered",
+    loginEmail: "kenema_reg@example.com",
+    password: "Password123!",
+    pharmacyName: "Kenema Pharmacy",
+    address: "Bole, Addis Ababa",
+    phoneNumber: "+251911300002",
+    contactEmail: "contact_kenema@example.com",
+    openingHours: "08:00-20:00",
+  });
+  assertEquals(kenemaReg.status, 201);
+  const kenemaToken = kenemaReg.json.token;
+  const kenemaPharmacyId = await db.findPharmacyIdByOwnerUserId(kenemaReg.json.user.userId);
+  assert(kenemaPharmacyId !== null && kenemaPharmacyId !== 160, "registered pharmacy gets distinct ID from prototype 160");
+
+  const otherReg = await call("/api/auth/register/pharmacy", "POST", {
+    username: "other_pharm",
+    loginEmail: "other_pharm@example.com",
+    password: "Password123!",
+    pharmacyName: "Other Pharmacy",
+    address: "Piassa, Addis Ababa",
+    phoneNumber: "+251911300003",
+    contactEmail: "contact_other@example.com",
+    openingHours: "08:00-20:00",
+  });
+  assertEquals(otherReg.status, 201);
+  const otherToken = otherReg.json.token;
+
+  // Stock prototype pharmacy 160 and registered Kenema with two medicines
+  await db.addInventoryItem(160, 10, 130, 45);
+  await db.addInventoryItem(kenemaPharmacyId!, 10, 120, 20);
+  await db.addInventoryItem(kenemaPharmacyId!, 11, 80, 15);
+
+  // 1. Attempting to reserve from prototype pharmacyId=160 MUST fail with 409 (no orphaned reservation!)
+  const protoAttempt = await call(
+    "/api/reservations",
+    "POST",
+    { pharmacyId: 160, items: [{ medicineId: 10, quantity: 1 }] },
+    custToken,
+  );
+  assertEquals(protoAttempt.status, 409);
+  assert(
+    protoAttempt.json.message.toLowerCase().includes("prototype"),
+    "409 message must explain prototype listing cannot accept live reservations",
+  );
+  assertEquals((await call("/api/reservations/customer", "GET", undefined, custToken)).json.length, 0);
+
+  // 2. Customer reserves TWO distinct medicines from the registered Kenema Pharmacy
+  const created = await call(
+    "/api/reservations",
+    "POST",
+    {
+      pharmacyId: kenemaPharmacyId,
+      items: [
+        { medicineId: 10, quantity: 2 },
+        { medicineId: 11, quantity: 3 },
+      ],
+    },
+    custToken,
+  );
+  assertEquals(created.status, 201);
+  assertEquals(created.json.pharmacyId, kenemaPharmacyId);
+  assertEquals(created.json.items.length, 2);
+  const resId = created.json.reservationId;
+
+  // 3. Registered Kenema account sees the reservation in its list and detail endpoint
+  const kenemaList = await call("/api/reservations/pharmacy?status=PENDING", "GET", undefined, kenemaToken);
+  assertEquals(kenemaList.status, 200);
+  assertEquals(kenemaList.json.length, 1);
+  assertEquals(kenemaList.json[0].reservationId, resId);
+  assertEquals(kenemaList.json[0].items.length, 2);
+
+  const kenemaDetail = await call(`/api/reservations/${resId}`, "GET", undefined, kenemaToken);
+  assertEquals(kenemaDetail.status, 200);
+  assertEquals(kenemaDetail.json.items.length, 2);
+
+  // 4. Another registered pharmacy CANNOT list, inspect, approve, or reject Kenema's reservation
+  const otherList = await call("/api/reservations/pharmacy", "GET", undefined, otherToken);
+  assertEquals(otherList.status, 200);
+  assertEquals(otherList.json.length, 0);
+  assertEquals((await call(`/api/reservations/${resId}`, "GET", undefined, otherToken)).status, 403);
+  assertEquals((await call(`/api/reservations/${resId}/approve`, "PATCH", undefined, otherToken)).status, 403);
+  assertEquals((await call(`/api/reservations/${resId}/reject`, "PATCH", undefined, otherToken)).status, 403);
+
+  // 5. Customer still sees their own reservation
+  const custList = await call("/api/reservations/customer", "GET", undefined, custToken);
+  assertEquals(custList.status, 200);
+  assertEquals(custList.json.length, 1);
+  assertEquals(custList.json[0].pharmacyId, kenemaPharmacyId);
+
+  // 6. Unauthorized / invalid pharmacy accounts rejected (401 / 403)
+  assertEquals((await call("/api/reservations/pharmacy", "GET")).status, 401);
+  assertEquals((await call("/api/reservations/pharmacy", "GET", undefined, custToken)).status, 403);
+
+  // 7. Approval updates status and deducts BOTH medicine stocks atomically
+  const approved = await call(`/api/reservations/${resId}/approve`, "PATCH", undefined, kenemaToken);
+  assertEquals(approved.status, 200);
+  assertEquals(approved.json.status, "APPROVED");
+  const inv = await call("/api/pharmacy/inventory", "GET", undefined, kenemaToken);
+  assertEquals(inv.json.find((i: { medicineId: number }) => i.medicineId === 10).quantityAvailable, 18);
+  assertEquals(inv.json.find((i: { medicineId: number }) => i.medicineId === 11).quantityAvailable, 12);
 });

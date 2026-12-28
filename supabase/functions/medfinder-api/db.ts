@@ -157,6 +157,9 @@ export interface DbClient {
   removeInventoryItem(pharmacyId: number, medicineId: number): Promise<boolean>;
 
   // Reservations
+  getPharmacyReservationTarget(
+    pharmacyId: number,
+  ): Promise<{ pharmacyId: number; isPrototype: boolean } | null>;
   rpcCreateReservation(
     customerId: number,
     pharmacyId: number,
@@ -612,6 +615,17 @@ export function createPostgrestDbClient(supabaseUrl: string, serviceRoleKey: str
         },
       );
       return deleted.length > 0;
+    },
+
+    async getPharmacyReservationTarget(pharmacyId: number) {
+      const rows = await request<Array<{ pharmacy_id: number; is_prototype: boolean }>>(
+        `/pharmacies?select=pharmacy_id,is_prototype&pharmacy_id=eq.${pharmacyId}&limit=1`,
+      );
+      if (!rows || rows.length === 0) return null;
+      return {
+        pharmacyId: rows[0].pharmacy_id,
+        isPrototype: Boolean(rows[0].is_prototype),
+      };
     },
 
     async rpcCreateReservation(customerId, pharmacyId, items) {
