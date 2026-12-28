@@ -148,15 +148,26 @@ export function MedicineResultCard({
                 </Pressable>
               ) : null}
               {onReserve && item.available && item.availableQuantity > 0 ? (
-                <Pressable
-                  onPress={() => onReserve(item)}
-                  style={({ pressed }) => [
-                    styles.reserveButton,
-                    pressed && styles.compareButtonPressed,
-                  ]}
-                >
-                  <Text style={styles.reserveButtonText}>Reserve</Text>
-                </Pressable>
+                item.isPrototype ? (
+                  <View
+                    style={styles.prototypeReserveDisabled}
+                    accessibilityLabel="Reservation unavailable for prototype pharmacy listing"
+                  >
+                    <Text style={styles.prototypeReserveDisabledText}>
+                      View Only (Prototype)
+                    </Text>
+                  </View>
+                ) : (
+                  <Pressable
+                    onPress={() => onReserve(item)}
+                    style={({ pressed }) => [
+                      styles.reserveButton,
+                      pressed && styles.compareButtonPressed,
+                    ]}
+                  >
+                    <Text style={styles.reserveButtonText}>Reserve</Text>
+                  </Pressable>
+                )
               ) : null}
             </View>
           ) : null}
@@ -344,5 +355,20 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 13,
     fontWeight: '700',
+  },
+  prototypeReserveDisabled: {
+    flex: 1,
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 8,
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  prototypeReserveDisabledText: {
+    color: '#64748B',
+    fontSize: 12,
+    fontWeight: '600',
   },
 });
