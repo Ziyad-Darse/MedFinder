@@ -19,6 +19,7 @@ import { reservationService } from '../../services/reservationService';
 import { COLORS } from '../../theme/colors';
 import { ReservationResponse } from '../../types/api';
 import { CustomerStackParamList } from '../../types/navigation';
+import { formatEtb } from '../../utils/formatting';
 
 type Props = NativeStackScreenProps<CustomerStackParamList, 'ReservationForm'>;
 
@@ -41,7 +42,7 @@ export function ReservationFormScreen({ navigation, route }: Props) {
     Number.isSafeInteger(parsedQty) &&
     parsedQty >= 1;
   const effectiveQty = isValidPositiveInt ? parsedQty : 0;
-  const estimatedTotal = (medicine.price * effectiveQty).toFixed(2);
+  const estimatedTotal = formatEtb(medicine.price * effectiveQty);
 
   const validateQuantity = (raw: string): number | null => {
     const trimmed = raw.trim();
@@ -130,7 +131,7 @@ export function ReservationFormScreen({ navigation, route }: Props) {
   if (createdReservation) {
     const confirmedItem = createdReservation.items[0];
     const confirmedTotal = confirmedItem
-      ? confirmedItem.totalPrice.toFixed(2)
+      ? formatEtb(confirmedItem.totalPrice)
       : estimatedTotal;
 
     return (
@@ -205,7 +206,7 @@ export function ReservationFormScreen({ navigation, route }: Props) {
               <View style={styles.metaBox}>
                 <Text style={styles.metaLabel}>Unit Price</Text>
                 <Text style={styles.metaValue}>
-                  {medicine.price.toFixed(2)}
+                  {formatEtb(medicine.price)}
                 </Text>
               </View>
               <View style={styles.metaBox}>
@@ -432,6 +433,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: 18,
     gap: 8,
+    overflow: 'hidden',
   },
   summaryTitle: {
     fontSize: 14,
@@ -444,15 +446,18 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     gap: 12,
+    width: '100%',
   },
   summaryLabel: {
     fontSize: 14,
     color: COLORS.textMuted,
     flexShrink: 0,
+    maxWidth: '42%',
   },
   summaryValue: {
     flex: 1,
     flexShrink: 1,
+    minWidth: 0,
     textAlign: 'right',
     fontSize: 14,
     fontWeight: '700',

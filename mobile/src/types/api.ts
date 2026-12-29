@@ -79,6 +79,7 @@ export interface CreateReservationRequest {
 export interface ReservationItemResponse {
   itemId: number;
   medicineId: number;
+  medicineName?: string;
   quantity: number;
   unitPrice: number;
   totalPrice: number;
@@ -87,7 +88,9 @@ export interface ReservationItemResponse {
 export interface ReservationResponse {
   reservationId: number;
   customerId: number;
+  customerName?: string;
   pharmacyId: number;
+  pharmacyName?: string;
   status: ReservationStatus;
   createdAt: string | null;
   updatedAt: string | null;

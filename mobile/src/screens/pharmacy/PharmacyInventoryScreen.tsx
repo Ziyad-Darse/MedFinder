@@ -21,6 +21,7 @@ import { pharmacyInventoryService } from '../../services/pharmacyInventoryServic
 import { COLORS } from '../../theme/colors';
 import { InventoryItemDto } from '../../types/api';
 import { PharmacyStackParamList } from '../../types/navigation';
+import { formatEtb } from '../../utils/formatting';
 
 type Props = NativeStackScreenProps<
   PharmacyStackParamList,
@@ -228,7 +229,7 @@ export function PharmacyInventoryScreen({ navigation }: Props) {
                     <View>
                       <Text style={styles.metricLabel}>Selling Price</Text>
                       <Text style={styles.metricValue}>
-                        {item.price.toFixed(2)}
+                        {formatEtb(item.price)}
                       </Text>
                     </View>
                     <View style={styles.qtyWrap}>

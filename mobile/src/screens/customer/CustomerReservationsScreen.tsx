@@ -18,6 +18,12 @@ import { ApiClientError } from '../../services/apiClient';
 import { reservationService } from '../../services/reservationService';
 import { COLORS } from '../../theme/colors';
 import { ReservationResponse, ReservationStatus } from '../../types/api';
+import {
+  formatEtb,
+  formatMedicineLabel,
+  formatPharmacyLabel,
+  formatStatusLabel,
+} from '../../utils/formatting';
 
 type FilterOption = 'ALL' | ReservationStatus;
 
@@ -118,7 +124,20 @@ export function CustomerReservationsScreen() {
       );
       setReservations((prev) =>
         prev.map((item) =>
-          item.reservationId === reservationId ? updated : item
+          item.reservationId === reservationId
+            ? {
+                ...updated,
+                pharmacyName: updated.pharmacyName ?? item.pharmacyName,
+                customerName: updated.customerName ?? item.customerName,
+                items: updated.items.map((line) => ({
+                  ...line,
+                  medicineName:
+                    line.medicineName ??
+                    item.items.find((prevLine) => prevLine.medicineId === line.medicineId)
+                      ?.medicineName,
+                })),
+              }
+            : item
         )
       );
       setSuccessMessage(
@@ -194,6 +213,7 @@ export function CustomerReservationsScreen() {
                 key={f.key}
                 onPress={() => setSelectedFilter(f.key)}
                 accessibilityRole="tab"
+                accessibilityLabel={`${f.label} reservations filter`}
                 accessibilityState={{ selected: active }}
                 style={[styles.filterChip, active && styles.filterChipActive]}
               >
@@ -251,12 +271,12 @@ export function CustomerReservationsScreen() {
               return (
                 <View style={styles.card}>
                   <View style={styles.topRow}>
-                    <View>
+                    <View style={styles.headerMetaWrap}>
                       <Text style={styles.resId}>
                         Reservation #{item.reservationId}
                       </Text>
                       <Text style={styles.metaText}>
-                        Pharmacy #{item.pharmacyId}
+                        {formatPharmacyLabel(item.pharmacyId, item.pharmacyName)}
                       </Text>
                     </View>
                     <View
@@ -286,11 +306,11 @@ export function CustomerReservationsScreen() {
                   {item.items.map((line) => (
                     <View key={line.itemId} style={styles.itemRow}>
                       <Text style={styles.itemText}>
-                        Medicine #{line.medicineId} × {line.quantity} (@{' '}
-                        {line.unitPrice.toFixed(2)})
+                        {formatMedicineLabel(line.medicineId, line.medicineName)}{' '}
+                        × {line.quantity} (@ {formatEtb(line.unitPrice)})
                       </Text>
                       <Text style={styles.itemPrice}>
-                        {line.totalPrice.toFixed(2)}
+                        {formatEtb(line.totalPrice)}
                       </Text>
                     </View>
                   ))}
@@ -298,7 +318,7 @@ export function CustomerReservationsScreen() {
                   <View style={styles.totalRow}>
                     <Text style={styles.totalLabel}>Total</Text>
                     <Text style={styles.totalValue}>
-                      {orderTotal.toFixed(2)}
+                      {formatEtb(orderTotal)}
                     </Text>
                   </View>
 
@@ -331,7 +351,7 @@ export function CustomerReservationsScreen() {
                     ? 'Unable to Load Reservations'
                     : selectedFilter === 'ALL'
                       ? 'No Reservations Yet'
-                      : `No ${selectedFilter.toLowerCase()} Reservations`}
+                      : `No ${formatStatusLabel(selectedFilter)} Reservations`}
                 </Text>
                 <Text style={styles.emptyDesc}>
                   {selectedFilter === 'ALL'
@@ -369,15 +389,14 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.borderSubtle,
   },
   filterBar: {
-    paddingLeft: 16,
-    paddingRight: 28,
+    paddingHorizontal: 12,
     paddingVertical: 10,
-    gap: 8,
+    gap: 6,
     alignItems: 'center',
   },
   filterChip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
     borderRadius: 999,
     backgroundColor: COLORS.background,
     borderWidth: 1,
@@ -389,7 +408,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   filterText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
     color: COLORS.textMuted,
   },
@@ -440,6 +459,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     gap: 10,
+  },
+  headerMetaWrap: {
+    flex: 1,
+    minWidth: 0,
   },
   resId: {
     fontSize: 16,
