@@ -151,6 +151,8 @@ export function MedicineResultCard({
                 item.isPrototype ? (
                   <View
                     style={styles.prototypeReserveDisabled}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: true }}
                     accessibilityLabel="Reservation unavailable for prototype pharmacy listing"
                   >
                     <Text style={styles.prototypeReserveDisabledText}>

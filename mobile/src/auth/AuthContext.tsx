@@ -9,7 +9,7 @@ import {
   UserDto,
   UserRole,
 } from '../types/api';
-import { clearSession, loadSession, saveSession } from './tokenStorage';
+import { clearSession, loadSessionWithStatus, saveSession } from './tokenStorage';
 
 interface AuthContextValue {
   user: UserDto | null;
@@ -17,6 +17,8 @@ interface AuthContextValue {
   role: UserRole | null;
   isAuthenticated: boolean;
   isRestoring: boolean;
+  sessionExpiredNotice: boolean;
+  clearSessionExpiredNotice: () => void;
   login: (payload: LoginRequest, expectedRole?: UserRole) => Promise<AuthResponse>;
   registerCustomer: (payload: CustomerRegisterRequest) => Promise<AuthResponse>;
   registerPharmacy: (payload: PharmacyRegisterRequest) => Promise<AuthResponse>;
@@ -29,15 +31,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserDto | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isRestoring, setIsRestoring] = useState<boolean>(true);
+  const [sessionExpiredNotice, setSessionExpiredNotice] = useState<boolean>(false);
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       try {
-        const stored = await loadSession();
-        if (mounted && stored) {
-          setUser(stored.user);
-          setToken(stored.token);
+        const { session, expired } = await loadSessionWithStatus();
+        if (!mounted) {
+          return;
+        }
+        if (session) {
+          setUser(session.user);
+          setToken(session.token);
+          setSessionExpiredNotice(false);
+        } else if (expired) {
+          setSessionExpiredNotice(true);
         }
       } finally {
         if (mounted) {
@@ -50,6 +59,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const clearSessionExpiredNotice = () => {
+    setSessionExpiredNotice(false);
+  };
+
   const persistAuthResponse = async (res: AuthResponse): Promise<AuthResponse> => {
     const expiresAtEpochMs = Date.now() + res.expiresInSeconds * 1000;
     await saveSession({
@@ -57,6 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user: res.user,
       expiresAtEpochMs,
     });
+    setSessionExpiredNotice(false);
     setToken(res.token);
     setUser(res.user);
     return res;
@@ -93,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async (): Promise<void> => {
     await clearSession();
+    setSessionExpiredNotice(false);
     setToken(null);
     setUser(null);
   };
@@ -105,6 +120,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         role: user?.role ?? null,
         isAuthenticated: Boolean(token && user),
         isRestoring,
+        sessionExpiredNotice,
+        clearSessionExpiredNotice,
         login,
         registerCustomer,
         registerPharmacy,

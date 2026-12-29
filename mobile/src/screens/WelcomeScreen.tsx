@@ -10,7 +10,15 @@ import { RootStackParamList } from '../types/navigation';
 type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 
 export function WelcomeScreen({ navigation }: Props) {
-  const { isAuthenticated, isRestoring, user, role, signOut } = useAuth();
+  const {
+    isAuthenticated,
+    isRestoring,
+    user,
+    role,
+    sessionExpiredNotice,
+    clearSessionExpiredNotice,
+    signOut,
+  } = useAuth();
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -24,6 +32,18 @@ export function WelcomeScreen({ navigation }: Props) {
           Search medicine availability across local pharmacies, compare prices,
           and reserve what you need in seconds.
         </Text>
+
+        {sessionExpiredNotice && !isAuthenticated && !isRestoring ? (
+          <View
+            style={styles.sessionNotice}
+            accessibilityRole="alert"
+            accessibilityLabel="Your previous session expired. Please sign in again."
+          >
+            <Text style={styles.sessionNoticeText}>
+              Your previous session expired. Please sign in again to continue.
+            </Text>
+          </View>
+        ) : null}
 
         {isRestoring ? (
           <View style={styles.card}>
@@ -72,12 +92,18 @@ export function WelcomeScreen({ navigation }: Props) {
             <>
               <PrimaryButton
                 title="Sign In / Register"
-                onPress={() => navigation.navigate('AccountSelect')}
+                onPress={() => {
+                  clearSessionExpiredNotice();
+                  navigation.navigate('AccountSelect');
+                }}
               />
               <PrimaryButton
-                title="Browse as Customer"
+                title="Customer Sign In"
                 variant="secondary"
-                onPress={() => navigation.navigate('CustomerLogin')}
+                onPress={() => {
+                  clearSessionExpiredNotice();
+                  navigation.navigate('CustomerLogin');
+                }}
               />
             </>
           )}
@@ -146,5 +172,20 @@ const styles = StyleSheet.create({
   },
   actions: {
     gap: 12,
+  },
+  sessionNotice: {
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    marginBottom: 16,
+  },
+  sessionNoticeText: {
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '600',
+    color: '#92400E',
   },
 });

@@ -120,6 +120,15 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     return sortMedicineResults(visibleItems, sortBy);
   }, [results, mode, inStockOnly, sortBy]);
 
+  const hasDistanceData = useMemo(
+    () =>
+      sortedResults.some(
+        (item) =>
+          typeof item.distanceKm === 'number' && Number.isFinite(item.distanceKm)
+      ),
+    [sortedResults]
+  );
+
   const runCategorySearch = useCallback(async (category: string) => {
     const reqKey = `category:${category.toLowerCase()}`;
     if (lastRequestKeyRef.current === reqKey) {
@@ -396,7 +405,7 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
     clearError();
   };
 
-  const handleBackFromCompare = () => {
+  const handleBackFromCompare = useCallback(() => {
     lastRequestKeyRef.current = null;
     setComparedMedicine(null);
     setMode(previousModeRef.current);
@@ -405,7 +414,22 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       setResults(previousResults);
       setPreviousResults(null);
     }
-  };
+  }, [previousResults]);
+
+  useEffect(() => {
+    if (mode !== 'compare') {
+      return;
+    }
+    const unsubscribe = navigation.addListener('beforeRemove', (event) => {
+      const actionType = event.data.action.type;
+      if (actionType !== 'GO_BACK' && actionType !== 'POP') {
+        return;
+      }
+      event.preventDefault();
+      handleBackFromCompare();
+    });
+    return unsubscribe;
+  }, [navigation, mode, handleBackFromCompare]);
 
   const handleRefresh = async () => {
     lastRequestKeyRef.current = null;
@@ -543,43 +567,61 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         </View>
 
         {hasSearched || mode === 'nearby' ? (
-          <View style={styles.sortRow}>
-            <Text style={styles.filterLabel}>Sort by</Text>
-            <View style={styles.sortButtons}>
-              <Pressable
-                onPress={() => setSortBy('nearest')}
-                style={[
-                  styles.sortChip,
-                  sortBy === 'nearest' && styles.sortChipActive,
-                ]}
-              >
-                <Text
+          <>
+            <View style={styles.sortRow}>
+              <Text style={styles.filterLabel}>Sort by</Text>
+              <View style={styles.sortButtons}>
+                <Pressable
+                  onPress={() => setSortBy('nearest')}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: sortBy === 'nearest' }}
+                  accessibilityLabel="Sort by nearest pharmacy first"
                   style={[
-                    styles.sortChipText,
-                    sortBy === 'nearest' && styles.sortChipTextActive,
+                    styles.sortChip,
+                    sortBy === 'nearest' && styles.sortChipActive,
                   ]}
                 >
-                  Nearest first
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => setSortBy('price')}
-                style={[
-                  styles.sortChip,
-                  sortBy === 'price' && styles.sortChipActive,
-                ]}
-              >
-                <Text
+                  <Text
+                    style={[
+                      styles.sortChipText,
+                      sortBy === 'nearest' && styles.sortChipTextActive,
+                    ]}
+                  >
+                    Nearest first
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setSortBy('price')}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: sortBy === 'price' }}
+                  accessibilityLabel="Sort by lowest price first"
                   style={[
-                    styles.sortChipText,
-                    sortBy === 'price' && styles.sortChipTextActive,
+                    styles.sortChip,
+                    sortBy === 'price' && styles.sortChipActive,
                   ]}
                 >
-                  Lowest price first
-                </Text>
-              </Pressable>
+                  <Text
+                    style={[
+                      styles.sortChipText,
+                      sortBy === 'price' && styles.sortChipTextActive,
+                    ]}
+                  >
+                    Lowest price first
+                  </Text>
+                </Pressable>
+              </View>
             </View>
-          </View>
+            {sortBy === 'nearest' && !hasDistanceData && hasSearched && sortedResults.length > 0 && !isLoading && !isLocating ? (
+              <View
+                style={styles.sortNotice}
+                accessibilityRole="alert"
+              >
+                <Text style={styles.sortNoticeText}>
+                  Distance sorting requires your location. Tap Find Nearby Pharmacies above to sort by nearest — currently ordered by lowest price.
+                </Text>
+              </View>
+            ) : null}
+          </>
         ) : null}
 
         {mode === 'nearby' ? (
@@ -660,13 +702,20 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
         ) : null}
 
         {mode === 'compare' && comparedMedicine ? (
-          <View style={styles.contextBanner}>
-            <Text style={styles.contextText} numberOfLines={1}>
-              Price Comparison: {comparedMedicine}
+          <View style={styles.compareBanner}>
+            <View style={styles.compareBannerTop}>
+              <Text style={styles.compareLabel}>Price Comparison</Text>
+              <Pressable
+                onPress={handleBackFromCompare}
+                accessibilityRole="button"
+                accessibilityLabel="Back to search results"
+              >
+                <Text style={styles.contextLink}>Back to Results</Text>
+              </Pressable>
+            </View>
+            <Text style={styles.compareMedicineName} numberOfLines={2}>
+              {comparedMedicine}
             </Text>
-            <Pressable onPress={handleBackFromCompare}>
-              <Text style={styles.contextLink}>Back to Results</Text>
-            </Pressable>
           </View>
         ) : null}
       </View>
@@ -859,6 +908,21 @@ const styles = StyleSheet.create({
   sortChipTextActive: {
     color: COLORS.white,
   },
+  sortNotice: {
+    marginTop: 8,
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  sortNoticeText: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#92400E',
+    fontWeight: '600',
+  },
   nearbyBanner: {
     marginTop: 10,
     backgroundColor: COLORS.primaryLight,
@@ -961,6 +1025,34 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: COLORS.primary,
+  },
+  compareBanner: {
+    marginTop: 10,
+    backgroundColor: COLORS.primaryLight,
+    borderWidth: 1,
+    borderColor: COLORS.primaryBorder,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    gap: 4,
+  },
+  compareBannerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  compareLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    color: COLORS.textMuted,
+  },
+  compareMedicineName: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.primaryDark,
+    flexShrink: 1,
   },
   body: {
     flex: 1,

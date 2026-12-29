@@ -10,6 +10,7 @@ import { ApiClientError } from '../../services/apiClient';
 import { pharmacyInventoryService } from '../../services/pharmacyInventoryService';
 import { COLORS } from '../../theme/colors';
 import { PharmacyStackParamList } from '../../types/navigation';
+import { formatEtb } from '../../utils/formatting';
 
 type Props = NativeStackScreenProps<
   PharmacyStackParamList,
@@ -68,7 +69,7 @@ export function EditInventoryPriceScreen({ navigation, route }: Props) {
       );
       Alert.alert(
         'Price Updated',
-        `${item.medicineName} price is now ${updated.price.toFixed(2)}.`,
+        `${item.medicineName} price is now ${formatEtb(updated.price)}.`,
         [{ text: 'OK', onPress: () => navigation.goBack() }]
       );
     } catch (error) {
@@ -92,12 +93,12 @@ export function EditInventoryPriceScreen({ navigation, route }: Props) {
     <AuthScreenLayout
       badge="Update Price"
       title={item.medicineName}
-      subtitle={`Current selling price: ${item.price.toFixed(2)}`}
+      subtitle={`Current selling price: ${formatEtb(item.price)}`}
     >
       <ErrorBanner message={serverError} />
 
       <FormInput
-        label="New Selling Price"
+        label="New Selling Price (ETB)"
         placeholder="e.g. 38.25"
         keyboardType="decimal-pad"
         editable={!isSubmitting}

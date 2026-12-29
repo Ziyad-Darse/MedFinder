@@ -59,6 +59,7 @@ export interface MedicineSearchResultDto {
 export interface ReservationItemResponseDto {
   itemId: number;
   medicineId: number;
+  medicineName?: string;
   quantity: number;
   unitPrice: number;
   totalPrice: number;
@@ -67,7 +68,9 @@ export interface ReservationItemResponseDto {
 export interface ReservationResponseDto {
   reservationId: number;
   customerId: number;
+  customerName?: string;
   pharmacyId: number;
+  pharmacyName?: string;
   status: string;
   createdAt: string;
   updatedAt: string;
@@ -262,29 +265,58 @@ interface RawReservationRow {
   status: string;
   created_at: string;
   updated_at: string;
+  pharmacies?: { pharmacy_name?: string | null } | Array<{ pharmacy_name?: string | null }> | null;
+  customer_profiles?:
+    | { users?: { username?: string | null } | Array<{ username?: string | null }> | null }
+    | Array<{ users?: { username?: string | null } | Array<{ username?: string | null }> | null }>
+    | null;
   reservation_items?: Array<{
     item_id: number;
     medicine_id: number;
     quantity: number;
     unit_price: number;
+    medicines?: { medicine_name?: string | null } | Array<{ medicine_name?: string | null }> | null;
   }>;
 }
 
+function pickJoinedOne<T>(val: T | T[] | null | undefined): T | null {
+  if (!val) return null;
+  return Array.isArray(val) ? (val[0] ?? null) : val;
+}
+
+function trimNonEmpty(val: unknown): string | undefined {
+  if (typeof val !== "string") return undefined;
+  const t = val.trim();
+  return t.length > 0 ? t : undefined;
+}
+
 function mapRawReservation(row: RawReservationRow): ReservationResponseDto {
+  const pharmacyJoin = pickJoinedOne(row.pharmacies);
+  const customerProfileJoin = pickJoinedOne(row.customer_profiles);
+  const customerUserJoin = pickJoinedOne(customerProfileJoin?.users);
+  const pharmacyName = trimNonEmpty(pharmacyJoin?.pharmacy_name);
+  const customerName = trimNonEmpty(customerUserJoin?.username);
+
   const items = (row.reservation_items ?? [])
     .slice()
     .sort((a, b) => a.item_id - b.item_id)
     .map((item) => {
+      const medJoin = pickJoinedOne(item.medicines);
+      const medicineName = trimNonEmpty(medJoin?.medicine_name);
       const unitPrice = round2(item.unit_price);
-      return {
+      const mapped: ReservationItemResponseDto = {
         itemId: item.item_id,
         medicineId: item.medicine_id,
         quantity: item.quantity,
         unitPrice,
         totalPrice: round2(unitPrice * item.quantity),
       };
+      if (medicineName) {
+        mapped.medicineName = medicineName;
+      }
+      return mapped;
     });
-  return {
+  const result: ReservationResponseDto = {
     reservationId: row.reservation_id,
     customerId: row.customer_id,
     pharmacyId: row.pharmacy_id,
@@ -293,6 +325,13 @@ function mapRawReservation(row: RawReservationRow): ReservationResponseDto {
     updatedAt: row.updated_at,
     items,
   };
+  if (customerName) {
+    result.customerName = customerName;
+  }
+  if (pharmacyName) {
+    result.pharmacyName = pharmacyName;
+  }
+  return result;
 }
 
 export function createPostgrestDbClient(supabaseUrl: string, serviceRoleKey: string): DbClient {
@@ -359,7 +398,9 @@ export function createPostgrestDbClient(supabaseUrl: string, serviceRoleKey: str
 
   const RESERVATION_SELECT =
     "reservation_id,customer_id,pharmacy_id,status,created_at,updated_at," +
-    "reservation_items(item_id,medicine_id,quantity,unit_price)";
+    "pharmacies!reservations_pharmacy_id_fkey(pharmacy_name)," +
+    "customer_profiles!reservations_customer_id_fkey(users!fk_customer_profiles_user_role(username))," +
+    "reservation_items(item_id,medicine_id,quantity,unit_price,medicines!reservation_items_medicine_id_fkey(medicine_name))";
 
   return {
     async rpcRegisterCustomer(params) {

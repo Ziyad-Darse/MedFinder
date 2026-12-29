@@ -20,6 +20,11 @@ import { pharmacyReservationService } from '../../services/pharmacyReservationSe
 import { COLORS } from '../../theme/colors';
 import { ReservationResponse, ReservationStatus } from '../../types/api';
 import { PharmacyStackParamList } from '../../types/navigation';
+import {
+  formatCustomerLabel,
+  formatEtb,
+  formatMedicineLabel,
+} from '../../utils/formatting';
 
 type Props = NativeStackScreenProps<
   PharmacyStackParamList,
@@ -106,8 +111,11 @@ export function PharmacyReservationsScreen({ navigation, route }: Props) {
       <View style={styles.filterBarWrap}>
         <ScrollView
           horizontal
-          showsHorizontalScrollIndicator={false}
+          showsHorizontalScrollIndicator
+          persistentScrollbar
           contentContainerStyle={styles.filterBar}
+          accessibilityRole="tablist"
+          accessibilityLabel="Reservation status filters"
         >
           {FILTERS.map((f) => {
             const active = selectedFilter === f.key;
@@ -115,6 +123,9 @@ export function PharmacyReservationsScreen({ navigation, route }: Props) {
               <Pressable
                 key={f.key}
                 onPress={() => setSelectedFilter(f.key)}
+                accessibilityRole="tab"
+                accessibilityLabel={`${f.label} reservations filter`}
+                accessibilityState={{ selected: active }}
                 style={[styles.filterChip, active && styles.filterChipActive]}
               >
                 <Text
@@ -172,12 +183,12 @@ export function PharmacyReservationsScreen({ navigation, route }: Props) {
                   ]}
                 >
                   <View style={styles.topRow}>
-                    <View>
+                    <View style={styles.headerMetaWrap}>
                       <Text style={styles.resId}>
                         Reservation #{item.reservationId}
                       </Text>
                       <Text style={styles.metaText}>
-                        Customer #{item.customerId}
+                        {formatCustomerLabel(item.customerId, item.customerName)}
                       </Text>
                     </View>
                     <View
@@ -201,11 +212,11 @@ export function PharmacyReservationsScreen({ navigation, route }: Props) {
                   {item.items.map((line) => (
                     <View key={line.itemId} style={styles.itemRow}>
                       <Text style={styles.itemText}>
-                        Medicine #{line.medicineId} × {line.quantity} (@{' '}
-                        {line.unitPrice.toFixed(2)})
+                        {formatMedicineLabel(line.medicineId, line.medicineName)}{' '}
+                        × {line.quantity} (@ {formatEtb(line.unitPrice)})
                       </Text>
                       <Text style={styles.itemPrice}>
-                        {line.totalPrice.toFixed(2)}
+                        {formatEtb(line.totalPrice)}
                       </Text>
                     </View>
                   ))}
@@ -213,7 +224,7 @@ export function PharmacyReservationsScreen({ navigation, route }: Props) {
                   <View style={styles.totalRow}>
                     <Text style={styles.totalLabel}>Total</Text>
                     <Text style={styles.totalValue}>
-                      {orderTotal.toFixed(2)}
+                      {formatEtb(orderTotal)}
                     </Text>
                   </View>
 
@@ -266,24 +277,26 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.borderSubtle,
   },
   filterBar: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingVertical: 10,
-    gap: 8,
+    gap: 6,
+    alignItems: 'center',
   },
   filterChip: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 11,
     paddingVertical: 7,
     borderRadius: 999,
     backgroundColor: COLORS.background,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
+    flexShrink: 0,
   },
   filterChipActive: {
     backgroundColor: COLORS.primary,
     borderColor: COLORS.primary,
   },
   filterText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
     color: COLORS.textMuted,
   },
@@ -325,6 +338,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     gap: 10,
+  },
+  headerMetaWrap: {
+    flex: 1,
+    minWidth: 0,
   },
   resId: {
     fontSize: 16,
