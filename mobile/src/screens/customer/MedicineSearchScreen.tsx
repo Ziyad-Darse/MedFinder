@@ -421,6 +421,10 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
       return;
     }
     const unsubscribe = navigation.addListener('beforeRemove', (event) => {
+      const actionType = event.data.action.type;
+      if (actionType !== 'GO_BACK' && actionType !== 'POP') {
+        return;
+      }
       event.preventDefault();
       handleBackFromCompare();
     });
@@ -607,7 +611,7 @@ export function MedicineSearchScreen({ navigation, route }: Props) {
                 </Pressable>
               </View>
             </View>
-            {sortBy === 'nearest' && !hasDistanceData && hasSearched && !isLoading && !isLocating ? (
+            {sortBy === 'nearest' && !hasDistanceData && hasSearched && sortedResults.length > 0 && !isLoading && !isLocating ? (
               <View
                 style={styles.sortNotice}
                 accessibilityRole="alert"
