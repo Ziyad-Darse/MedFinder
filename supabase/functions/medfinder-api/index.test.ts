@@ -313,14 +313,21 @@ function createMockDb(): DbClient {
         });
       }
       const now = new Date().toISOString();
+      const customerUser = users.find((u) => u.userId === customerId);
+      const pharmacyRecord = [...pharmacyOwnerMap.values()].find((p) => p.pharmacyId === pharmacyId);
       const res: ReservationResponseDto = {
         reservationId: nextResId++,
         customerId,
+        customerName: customerUser?.username,
         pharmacyId,
+        pharmacyName: pharmacyRecord?.name,
         status: "PENDING",
         createdAt: now,
         updatedAt: now,
-        items: resItems,
+        items: resItems.map((it) => ({
+          ...it,
+          medicineName: medicines.find((m) => m.medicineId === it.medicineId)?.medicineName,
+        })),
       };
       reservations.push(res);
       return res;
@@ -1255,4 +1262,95 @@ Deno.test("Reservation visibility: prototype pharmacy blocked (409); registered 
   const inv = await call("/api/pharmacy/inventory", "GET", undefined, kenemaToken);
   assertEquals(inv.json.find((i: { medicineId: number }) => i.medicineId === 10).quantityAvailable, 18);
   assertEquals(inv.json.find((i: { medicineId: number }) => i.medicineId === 11).quantityAvailable, 12);
+});
+
+Deno.test("PostgREST reservation mapping: returns safe display names only and handles missing joins", async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedSelect = "";
+  let capturedPath = "";
+
+  globalThis.fetch = ((input: string | URL | Request) => {
+    const u = new URL(typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url);
+    capturedPath = u.pathname;
+    capturedSelect = u.searchParams.get("select") ?? "";
+    if (u.searchParams.get("reservation_id") === "eq.216") {
+      return Promise.resolve(
+        new Response(
+          JSON.stringify([
+            {
+              reservation_id: 216,
+              customer_id: 559,
+              pharmacy_id: 385,
+              status: "PENDING",
+              created_at: "2026-12-29T07:06:34Z",
+              updated_at: "2026-12-29T07:06:34Z",
+              pharmacies: { pharmacy_name: "Bole Pharmacy" },
+              customer_profiles: { users: { username: "Ziyad1" } },
+              reservation_items: [
+                {
+                  item_id: 1,
+                  medicine_id: 145,
+                  quantity: 1,
+                  unit_price: 120,
+                  medicines: { medicine_name: "Paracetamol (Acetaminophen) 500 mg" },
+                },
+              ],
+            },
+          ]),
+          { status: 200 },
+        ),
+      );
+    }
+    // Simulate missing/null joined objects -> graceful fallback (fields omitted, IDs preserved)
+    return Promise.resolve(
+      new Response(
+        JSON.stringify([
+          {
+            reservation_id: 217,
+            customer_id: 560,
+            pharmacy_id: 385,
+            status: "PENDING",
+            created_at: "2026-12-29T07:10:00Z",
+            updated_at: "2026-12-29T07:10:00Z",
+            pharmacies: null,
+            customer_profiles: { users: null },
+            reservation_items: [
+              { item_id: 2, medicine_id: 145, quantity: 2, unit_price: 120, medicines: null },
+            ],
+          },
+        ]),
+        { status: 200 },
+      ),
+    );
+  }) as typeof fetch;
+
+  try {
+    const client = createPostgrestDbClient("https://proj.supabase.co", "unused-test-key");
+    const full = await client.getReservationById(216);
+    assertEquals(capturedPath, "/rest/v1/reservations");
+    assert(capturedSelect.includes("pharmacies!reservations_pharmacy_id_fkey(pharmacy_name)"), "pharmacy FK join");
+    assert(
+      capturedSelect.includes("customer_profiles!reservations_customer_id_fkey(users!fk_customer_profiles_user_role(username))"),
+      "customer username-only FK join",
+    );
+    assert(
+      capturedSelect.includes("medicines!reservation_items_medicine_id_fkey(medicine_name)"),
+      "medicine FK join",
+    );
+    assert(!capturedSelect.includes("email") && !capturedSelect.includes("phone") && !capturedSelect.includes("password"), "no private fields in select");
+    assert(full !== null, "full reservation loaded");
+    assertEquals(full!.pharmacyName, "Bole Pharmacy");
+    assertEquals(full!.customerName, "Ziyad1");
+    assertEquals(full!.items[0].medicineName, "Paracetamol (Acetaminophen) 500 mg");
+    assertEquals(full!.items[0].totalPrice, 120);
+
+    const fallback = await client.getPharmacyReservations(385, "PENDING");
+    assertEquals(fallback.length, 1);
+    assertEquals(fallback[0].pharmacyName, undefined);
+    assertEquals(fallback[0].customerName, undefined);
+    assertEquals(fallback[0].items[0].medicineName, undefined);
+    assertEquals(fallback[0].items[0].totalPrice, 240);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });

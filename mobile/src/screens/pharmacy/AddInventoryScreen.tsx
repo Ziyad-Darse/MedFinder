@@ -112,7 +112,7 @@ export function AddInventoryScreen({ navigation, route }: Props) {
       <ErrorBanner message={serverError} />
 
       <FormInput
-        label="Selling Price"
+        label="Selling Price (ETB)"
         placeholder="e.g. 35.50"
         keyboardType="decimal-pad"
         editable={!isSubmitting}

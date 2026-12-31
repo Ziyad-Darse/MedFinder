@@ -17,6 +17,11 @@ import { pharmacyReservationService } from '../../services/pharmacyReservationSe
 import { COLORS } from '../../theme/colors';
 import { ReservationResponse, ReservationStatus } from '../../types/api';
 import { PharmacyStackParamList } from '../../types/navigation';
+import {
+  formatCustomerLabel,
+  formatEtb,
+  formatMedicineLabel,
+} from '../../utils/formatting';
 
 type Props = NativeStackScreenProps<
   PharmacyStackParamList,
@@ -98,7 +103,22 @@ export function PharmacyReservationDetailsScreen({ route }: Props) {
               token,
               reservationId
             );
-      setReservation(updated);
+      setReservation((prev) =>
+        prev
+          ? {
+              ...updated,
+              customerName: updated.customerName ?? prev.customerName,
+              pharmacyName: updated.pharmacyName ?? prev.pharmacyName,
+              items: updated.items.map((line) => ({
+                ...line,
+                medicineName:
+                  line.medicineName ??
+                  prev.items.find((prevLine) => prevLine.medicineId === line.medicineId)
+                    ?.medicineName,
+              })),
+            }
+          : updated
+      );
       setSuccessMessage(
         action === 'approve'
           ? 'Reservation approved and inventory updated by the backend.'
@@ -205,12 +225,15 @@ export function PharmacyReservationDetailsScreen({ route }: Props) {
 
         <View style={styles.card}>
           <View style={styles.topRow}>
-            <View>
+            <View style={styles.headerMetaWrap}>
               <Text style={styles.title}>
                 Reservation #{reservation.reservationId}
               </Text>
               <Text style={styles.metaText}>
-                Customer #{reservation.customerId}
+                {formatCustomerLabel(
+                  reservation.customerId,
+                  reservation.customerName
+                )}
               </Text>
             </View>
             <View style={[styles.badge, { backgroundColor: badge.bg }]}>
@@ -240,22 +263,22 @@ export function PharmacyReservationDetailsScreen({ route }: Props) {
             <View key={line.itemId} style={styles.itemCard}>
               <View style={styles.itemHeader}>
                 <Text style={styles.itemTitle}>
-                  Medicine #{line.medicineId}
+                  {formatMedicineLabel(line.medicineId, line.medicineName)}
                 </Text>
                 <Text style={styles.itemTotal}>
-                  {line.totalPrice.toFixed(2)}
+                  {formatEtb(line.totalPrice)}
                 </Text>
               </View>
               <Text style={styles.itemMeta}>
                 Quantity: {line.quantity} • Unit Price:{' '}
-                {line.unitPrice.toFixed(2)}
+                {formatEtb(line.unitPrice)}
               </Text>
             </View>
           ))}
 
           <View style={styles.totalRow}>
             <Text style={styles.totalLabel}>Total</Text>
-            <Text style={styles.totalValue}>{orderTotal.toFixed(2)}</Text>
+            <Text style={styles.totalValue}>{formatEtb(orderTotal)}</Text>
           </View>
         </View>
 
@@ -330,6 +353,10 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 10,
   },
+  headerMetaWrap: {
+    flex: 1,
+    minWidth: 0,
+  },
   title: {
     fontSize: 20,
     fontWeight: '700',
@@ -376,9 +403,13 @@ const styles = StyleSheet.create({
   itemHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: 10,
     marginBottom: 4,
   },
   itemTitle: {
+    flex: 1,
+    minWidth: 0,
     fontSize: 15,
     fontWeight: '700',
     color: COLORS.text,
